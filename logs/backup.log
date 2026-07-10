@@ -1,0 +1,52 @@
+Usage: bench  backup [OPTIONS]
+Try 'bench  backup --help' for help.
+
+Error: Please specify --site sitename
+set -o pipefail; /usr/bin/mariadb-dump --user=_7fccae84ece1f7b7 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _7fccae84ece1f7b7 | /usr/bin/gzip >> ./local.com/private/backups/20260625_173004-local_com-database.sql.gz
+
+Backup Summary for local.com at 2026-06-25 17:30:12.528781
+Config  : /home/uvtech/frappe-bench/sites/local.com/private/backups/20260625_173004-local_com-site_config_backup.json 215.0B
+Database: /home/uvtech/frappe-bench/sites/local.com/private/backups/20260625_173004-local_com-database.sql.gz 923.8KiB
+Backup for Site local.com has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_7fccae84ece1f7b7 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _7fccae84ece1f7b7 | /usr/bin/gzip >> ./local.com/private/backups/20260626_173003-local_com-database.sql.gz
+
+Backup Summary for local.com at 2026-06-26 17:30:07.096365
+Config  : /home/uvtech/frappe-bench/sites/local.com/private/backups/20260626_173003-local_com-site_config_backup.json 193.0B
+Database: /home/uvtech/frappe-bench/sites/local.com/private/backups/20260626_173003-local_com-database.sql.gz 942.8KiB
+Backup for Site local.com has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_7fccae84ece1f7b7 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _7fccae84ece1f7b7 | /usr/bin/gzip >> ./local.com/private/backups/20260701_173003-local_com-database.sql.gz
+
+Backup Summary for local.com at 2026-07-01 17:30:12.333605
+Config  : /home/uvtech/frappe-bench/sites/local.com/private/backups/20260701_173003-local_com-site_config_backup.json 193.0B
+Database: /home/uvtech/frappe-bench/sites/local.com/private/backups/20260701_173003-local_com-database.sql.gz 954.3KiB
+Backup for Site local.com has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_7fccae84ece1f7b7 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _7fccae84ece1f7b7 | /usr/bin/gzip >> ./local.com/private/backups/20260702_173003-local_com-database.sql.gz
+
+Backup Summary for local.com at 2026-07-02 17:30:12.599993
+Config  : /home/uvtech/frappe-bench/sites/local.com/private/backups/20260702_173003-local_com-site_config_backup.json 215.0B
+Database: /home/uvtech/frappe-bench/sites/local.com/private/backups/20260702_173003-local_com-database.sql.gz 963.1KiB
+Backup for Site local.com has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_7fccae84ece1f7b7 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _7fccae84ece1f7b7 | /usr/bin/gzip >> ./local.com/private/backups/20260703_173002-local_com-database.sql.gz
+
+Backup Summary for local.com at 2026-07-03 17:30:07.145524
+Config  : /home/uvtech/frappe-bench/sites/local.com/private/backups/20260703_173002-local_com-site_config_backup.json 215.0B
+Database: /home/uvtech/frappe-bench/sites/local.com/private/backups/20260703_173002-local_com-database.sql.gz 969.0KiB
+Backup for Site local.com has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_7fccae84ece1f7b7 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _7fccae84ece1f7b7 | /usr/bin/gzip >> ./local.com/private/backups/20260706_173003-local_com-database.sql.gz
+
+Backup Summary for local.com at 2026-07-06 17:30:10.029168
+Config  : /home/uvtech/frappe-bench/sites/local.com/private/backups/20260706_173003-local_com-site_config_backup.json 228.0B
+Database: /home/uvtech/frappe-bench/sites/local.com/private/backups/20260706_173003-local_com-database.sql.gz 975.0KiB
+Backup for Site local.com has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_7fccae84ece1f7b7 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _7fccae84ece1f7b7 | /usr/bin/gzip >> ./local.com/private/backups/20260708_173006-local_com-database.sql.gz
+
+Backup Summary for local.com at 2026-07-08 17:30:15.387671
+Config  : /home/uvtech/frappe-bench/sites/local.com/private/backups/20260708_173006-local_com-site_config_backup.json 228.0B
+Database: /home/uvtech/frappe-bench/sites/local.com/private/backups/20260708_173006-local_com-database.sql.gz 997.6KiB
+Backup for Site local.com has been successfully completed
+set -o pipefail; /usr/bin/mariadb-dump --user=_7fccae84ece1f7b7 --host=127.0.0.1 --port=3306 --password=********** --single-transaction --quick --lock-tables=false _7fccae84ece1f7b7 | /usr/bin/gzip >> ./local.com/private/backups/20260709_173004-local_com-database.sql.gz
+
+Backup Summary for local.com at 2026-07-09 17:30:21.044844
+Config  : /home/uvtech/frappe-bench/sites/local.com/private/backups/20260709_173004-local_com-site_config_backup.json 228.0B
+Database: /home/uvtech/frappe-bench/sites/local.com/private/backups/20260709_173004-local_com-database.sql.gz 1004.9KiB
+Backup for Site local.com has been successfully completed
