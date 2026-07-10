@@ -10,16 +10,17 @@ app_license = "mit"
 
 # required_apps = []
 
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "draftly",
-# 		"logo": "/assets/draftly/logo.png",
-# 		"title": "Draftly",
-# 		"route": "/draftly",
-# 		"has_permission": "draftly.api.permission.has_app_permission"
-# 	}
-# ]
+app_logo_url = "/assets/draftly/images/draftly-logo.png"
+
+
+add_to_apps_screen = [
+	{
+		"name": "draftly",
+		"logo": "/assets/draftly/images/draftly-logo.png",
+		"title": "Draftly",
+		"route": "/app/draftly",
+	}
+]
 
 # Includes in <head>
 # ------------------
@@ -86,7 +87,7 @@ app_license = "mit"
 # ------------
 
 # before_install = "draftly.install.before_install"
-# after_install = "draftly.install.after_install"
+after_install = "draftly.install.after_install"
 
 # Uninstallation
 # ------------
