@@ -1,7 +1,7 @@
 {
  "app": "draftly",
  "charts": [],
- "content": "[{\"id\":\"IrOt5HZhhB\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Welcome to the Draftly workspace</span>\",\"col\":12}},{\"id\":\"LGsl0jTRil\",\"type\":\"paragraph\",\"data\":{\"text\":\"Click on \\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t to edit\",\"col\":12}},{\"id\":\"5dO8LvLx9M\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Template Maker\",\"col\":3}}]",
+ "content": "[{\"id\":\"IrOt5HZhhB\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Welcome to the Draftly workspace</span>\",\"col\":12}},{\"id\":\"LGsl0jTRil\",\"type\":\"paragraph\",\"data\":{\"text\":\"Click on \\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t to edit\",\"col\":12}},{\"id\":\"VKuV-HDh-L\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Letter Category\",\"col\":3}},{\"id\":\"LBtTkwx-2X\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Letter\",\"col\":3}},{\"id\":\"5dO8LvLx9M\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Template Maker\",\"col\":3}}]",
  "creation": "2026-07-08 18:35:47.860266",
  "custom_blocks": [],
  "docstatus": 0,
@@ -14,7 +14,7 @@
  "label": "Draftly",
  "link_type": "DocType",
  "links": [],
- "modified": "2026-07-09 16:43:28.603852",
+ "modified": "2026-07-10 17:16:56.196923",
  "modified_by": "Administrator",
  "module": "Draftly",
  "name": "Draftly",
@@ -26,10 +26,26 @@
  "sequence_id": 0.0,
  "shortcuts": [
   {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Letter Category",
+   "link_to": "Letter Category",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
    "color": "Green",
    "doc_view": "List",
    "label": "Template Maker",
    "link_to": "Template",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "List",
+   "label": "Letter",
+   "link_to": "Letter",
    "stats_filter": "[]",
    "type": "DocType"
   }
