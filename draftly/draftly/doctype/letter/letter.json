@@ -9,6 +9,8 @@
  "field_order": [
   "new_letter_section",
   "title",
+  "reference_doctype",
+  "reference_name",
   "letter_template",
   "content"
  ],
@@ -20,6 +22,18 @@
    "label": "Title",
    "reqd": 1,
    "unique": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Reference Document Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Reference Document",
+   "options": "reference_doctype"
   },
   {
    "fieldname": "letter_template",
