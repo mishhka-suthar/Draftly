@@ -31,10 +31,14 @@ def _wrap_letter_doc(doc):
 @frappe.whitelist()
 def render_letter_content(template, reference_doctype=None, reference_name=None):
     template_doc = frappe.get_doc("Template", template)
+    template_doc.check_permission("read")
 
     context = {"doc": frappe._dict()}
     if reference_doctype and reference_name:
-        context["doc"] = _wrap_letter_doc(frappe.get_doc(reference_doctype, reference_name))
+        reference_doc = frappe.get_doc(reference_doctype, reference_name)
+        reference_doc.check_permission("read")
+        reference_doc.apply_fieldlevel_read_permissions()
+        context["doc"] = _wrap_letter_doc(reference_doc)
 
     return frappe.render_template(template_doc.draft_of_letter, context)
 
@@ -45,6 +49,7 @@ def render_letter_content_from_fields(template, doc):
     (e.g. Recipient/Separation Details fetched from the linked Employee),
     rather than a separate reference_doctype/reference_name lookup."""
     template_doc = frappe.get_doc("Template", template)
+    template_doc.check_permission("read")
     doc = frappe.parse_json(doc) if isinstance(doc, str) else doc
 
     context = {"doc": _wrap_letter_doc(doc or {})}

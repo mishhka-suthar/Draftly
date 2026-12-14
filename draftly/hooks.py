@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 app_logo_url = "/assets/draftly/images/draftly-logo.png"
 

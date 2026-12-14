@@ -1,4 +1,46 @@
+// Letter fields that start from the Employee record but can be edited on the letter.
+const EMPLOYEE_FIELD_MAP = {
+    designation: 'designation',
+    date_of_joining: 'date_of_joining',
+    department: 'department',
+    reports_to: 'reports_to',
+    branch: 'branch',
+    company: 'company',
+    resignation_date: 'resignation_letter_date',
+    reason_for_leaving: 'reason_for_leaving'
+};
+
 frappe.ui.form.on('Letter', {
+    setup: function(frm) {
+        frm.set_query('letter_template', () => ({ filters: { status: 'Active' } }));
+    },
+
+    refresh: function(frm) {
+        frm.__previous_employee = frm.doc.employee;
+    },
+
+    employee: function(frm) {
+        const previous = frm.__previous_employee;
+        const employee = frm.doc.employee;
+        frm.__previous_employee = employee;
+
+        // On the first selection fetch_from fills the empty fields. When switching
+        // employees, replace the values so none carry over from the previous one.
+        if (!previous || previous === employee) return;
+
+        const load = employee
+            ? frappe.db.get_value('Employee', employee, Object.values(EMPLOYEE_FIELD_MAP))
+                  .then(r => r.message || {})
+            : Promise.resolve({});
+
+        load.then(values => {
+            if (frm.doc.employee !== employee) return;
+            Object.entries(EMPLOYEE_FIELD_MAP).forEach(([field, source]) => {
+                frm.set_value(field, values[source] || null);
+            });
+        });
+    },
+
     letter_template: function(frm) {
         if (!frm.doc.letter_template) return;
 
