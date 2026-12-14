@@ -9,8 +9,12 @@
  "field_order": [
   "create_template_section",
   "template_name",
+  "status",
   "module",
-  "draft_of_letter"
+  "allow_past_dates",
+  "draft_of_letter",
+  "hide_signatory",
+  "field_group"
  ],
  "fields": [
   {
@@ -40,12 +44,42 @@
    "fieldname": "create_template_section",
    "fieldtype": "Section Break",
    "label": "Create Template"
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nActive\nArchived"
+  },
+  {
+   "default": "0",
+   "description": "Enable for letters that record past employment history (e.g. Experience Letter), where Date of Joining / Relieving Date are expected to be in the past. Leave off for forward-looking letters (Offer, Appointment, Promotion), where these dates must be today or later.",
+   "fieldname": "allow_past_dates",
+   "fieldtype": "Check",
+   "label": "Allow Past Dates"
+  },
+  {
+   "default": "0",
+   "description": "When checked, letters using this template will omit the signatory name/title block in the printed letterhead (e.g. Relieving Letter).",
+   "fieldname": "hide_signatory",
+   "fieldtype": "Check",
+   "label": "Hide Signatory on Print"
+  },
+  {
+   "description": "Controls which section (Recipient Details / Separation Details) shows on the Letter form when this template is selected.",
+   "fieldname": "field_group",
+   "fieldtype": "Select",
+   "label": "Letter Field Group",
+   "options": "\nRecipient Details\nSeparation Details\nBoth"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-07-06 17:53:06.167261",
+ "modified": "2026-08-03 16:23:32.170014",
  "modified_by": "Administrator",
  "module": "Draftly",
  "name": "Template",

@@ -16,7 +16,8 @@ def _with_placeholders(value):
 
 
 def _wrap_letter_doc(doc):
-    data = doc.as_dict() if hasattr(doc, "as_dict") else dict(doc)
+    as_dict = getattr(doc, "as_dict", None)
+    data = as_dict() if callable(as_dict) else dict(doc)
     wrapped = frappe._dict()
 
     for key, value in data.items():
@@ -35,4 +36,16 @@ def render_letter_content(template, reference_doctype=None, reference_name=None)
     if reference_doctype and reference_name:
         context["doc"] = _wrap_letter_doc(frappe.get_doc(reference_doctype, reference_name))
 
+    return frappe.render_template(template_doc.draft_of_letter, context)
+
+
+@frappe.whitelist()
+def render_letter_content_from_fields(template, doc):
+    """Re-render the template using the Letter form's own current field values
+    (e.g. Recipient/Separation Details fetched from the linked Employee),
+    rather than a separate reference_doctype/reference_name lookup."""
+    template_doc = frappe.get_doc("Template", template)
+    doc = frappe.parse_json(doc) if isinstance(doc, str) else doc
+
+    context = {"doc": _wrap_letter_doc(doc or {})}
     return frappe.render_template(template_doc.draft_of_letter, context)
