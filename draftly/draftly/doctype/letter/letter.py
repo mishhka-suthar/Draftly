@@ -5,7 +5,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
-from draftly.draftly.api import EMPTY_PLACEHOLDER
+from draftly.draftly.rendering import EMPTY_PLACEHOLDER
 
 
 class Letter(Document):
