@@ -1,0 +1,457 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Corporate Letterhead — A4 print-ready stylesheet
+   Palette:
+     --navy-deep   #101A3D  (side bar / primary ink accents)
+     --navy        #1A2A5E  (headings, rule)
+     --gold        #C99A3D  (pill accent, corner block)
+     --gold-dark   #A97B22  (high-contrast small text on light ground)
+     --ink         #232323  (body copy)
+     --paper       #FFFFFF
+   ========================================================================== */
+
+:root {
+  --navy-deep: #101A3D;
+  --navy: #1A2A5E;
+  --gold: #C99A3D;
+  --gold-dark: #A97B22;
+  --ink: #262626;
+  --ink-soft: #55596B;
+  --paper: #FFFFFF;
+  --rule-hair: #E4E1D6;
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  color-adjust: exact;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ECEBE6;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Page frame (screen preview) --------------------------------------- */
+
+.page {
+  position: relative;
+  width: 210mm;
+  min-height: auto;
+  margin: 12mm auto;
+  background: var(--paper);
+  box-shadow: 0 0.6mm 4mm rgba(16, 26, 61, 0.18);
+  overflow: hidden;
+}
+
+/* ---- Decorative elements ------------------------------------------------ */
+
+/* Full-height navy vertical bar, far-left edge */
+.side-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9mm;
+  height: 100%;
+  background: #101A3D;
+  z-index: 2;
+}
+
+/* Rounded vertical gold pill, adjacent to top-left, overlapping the bar */
+.pill-accent {
+  position: absolute;
+  top: 14mm;
+  left: 6.2mm;
+  width: 5.5mm;
+  height: 34mm;
+  background: #C99A3D;
+  border-radius: 999px;
+  box-shadow: 0 0.4mm 1.2mm rgba(16, 26, 61, 0.25);
+  z-index: 3;
+}
+
+/* Gold block accent, bottom-right corner */
+.corner-accent {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26mm;
+  height: 12mm;
+  background: #C99A3D;
+  z-index: 2;
+}
+.corner-accent::before {
+  content: "";
+  position: absolute;
+  right: 26mm;
+  bottom: 0;
+  width: 12mm;
+  height: 12mm;
+  background: #101A3D;
+}
+
+/* ---- Sheet / content column --------------------------------------------- */
+
+.sheet {
+  position: relative;
+  z-index: 4;
+  margin-left: 9mm;
+  padding: 10mm 18mm 8mm 15mm;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* ---- Header -------------------------------------------------------------- */
+
+.letter-header {
+  width: 100%;
+  border-collapse: collapse;
+}
+.letter-header td {
+  padding: 0;
+  vertical-align: bottom;
+}
+.letter-header .contact-cell {
+  text-align: right;
+}
+
+.brand-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 21pt;
+  letter-spacing: 0.3px;
+  color: var(--navy-deep);
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  margin: 2mm 0 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 8.5pt;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+.contact {
+  text-align: right;
+  font-size: 8.3pt;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  font-weight: 500;
+  max-width: 62mm;
+  overflow-wrap: break-word;
+}
+.contact p { margin: 0; }
+
+/* Thin accent line separating header, gold tip on the right */
+.accent-rule {
+  position: relative;
+  margin-top: 6mm;
+  height: 1px;
+  background: var(--rule-hair);
+}
+.accent-rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 1px;
+  width: 70%;
+  background: var(--navy);
+}
+.accent-rule::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -1.5px;
+  width: 14mm;
+  height: 4px;
+  background: #C99A3D;
+  border-radius: 2px;
+}
+
+/* ---- Metadata ------------------------------------------------------------ */
+
+.metadata {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8mm;
+  margin-top: 5mm;
+}
+
+.meta-block p {
+  margin: 0.6mm 0;
+  font-size: 9.5pt;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.meta-label {
+  display: block;
+  font-size: 7.6pt;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 1.5mm;
+}
+
+.meta-name {
+  font-weight: 600;
+  color: var(--navy-deep);
+  font-size: 10.2pt;
+}
+
+.meta-to { text-align: left; max-width: 62mm; }
+.meta-date { text-align: right; }
+
+.subject-line { margin-top: 4mm; }
+
+/* ---- Body ----------------------------------------------------------------- */
+
+/* Fix: Quill's base .ql-editor CSS (bundled into every print format via
+   print.bundle.scss) sets overflow-y:auto for the live editor. The
+   .read-mode override only unsets height, not overflow, so wkhtmltopdf's
+   layout engine treats the letter body as a fixed-height scroll viewport
+   during pagination -- clipping it and dumping all content onto page 2+
+   while page 1 renders blank. */
+.letter-body .ql-editor {
+  overflow: visible !important;
+  height: auto !important;
+  max-height: none !important;
+}
+
+.letter-body,
+.letter-body .ql-editor {
+  font-family: var(--font-sans) !important;
+}
+
+.letter-body {
+  margin-top: 6mm;
+  flex: 1;
+  font-size: 10.5pt;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+.salutation {
+  margin: 0 0 5mm;
+  font-weight: 600;
+  color: var(--navy-deep);
+}
+
+.letter-body p {
+  margin: 0 0 3mm;
+  text-align: left;
+}
+
+/* ---- Footer / signature ---------------------------------------------------- */
+
+.letter-footer {
+  position: relative;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin-top: 0mm;
+  padding-top: 8mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8mm;
+}
+
+.signature-block {
+  width: 62mm;
+}
+
+.footer-website {
+  position: absolute;
+  right: 40mm;
+  bottom: 4mm;
+  z-index: 2;
+  margin: 0;
+  font-size: 8.5pt;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: var(--gold-dark);
+}
+
+.signature-script {
+  margin: 0 0 1mm;
+  font-family: 'Dancing Script', cursive;
+  font-weight: 600;
+  font-size: 16pt;
+  color: var(--navy-deep);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.signature-line {
+  width: 100%;
+  height: 1px;
+  background: var(--navy);
+  margin-bottom: 3mm;
+}
+
+.sig-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13pt;
+  color: var(--navy-deep);
+}
+
+.sig-title {
+  margin: 1mm 0 0;
+  font-size: 8.5pt;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: var(--gold-dark);
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    background: var(--paper);
+    width: 210mm;
+    height: 297mm;
+  }
+
+  .page {
+    margin: 0;
+    box-shadow: none;
+    width: 210mm;
+    min-height: 297mm;
+  }
+
+  a[href]::after { content: ""; }
+}
+
+/* The Print button opens the browser's own native print engine (not our
+   PDF pipeline), which has no way to know the letter's page count ahead
+   of time. position:fixed elements repeat at the same spot on every
+   physical printed page and size against the real page box, so the side
+   bar / corner accent naturally reach the true bottom of every page with
+   no server-side involvement needed.
+   The "Download PDF" pipeline (wkhtmltopdf) also matches @media print,
+   but its older layout engine handles position:fixed incorrectly
+   (renders once, vanishes on later pages) -- it already solves this
+   itself by measuring real page count and stretching .page's height, so
+   it opts back into position:absolute via this marker class. */
+@media print {
+  .side-bar,
+  .corner-accent,
+  .footer-website {
+    position: absolute;
+  }
+}
+
+.pdf-autosize-render .side-bar,
+.pdf-autosize-render .corner-accent,
+.pdf-autosize-render .footer-website {
+  position: absolute;
+}
+
+.print-format { margin-top: 0mm; margin-bottom: 0mm; margin-left: 0mm; margin-right: 0mm; }
+</style>
+{%- set recipient_name = doc.employee_name or doc.title -%}
+{%- set recipient_sub = doc.designation or "" -%}
+{%- set signatory_name = "" -%}
+{%- set signatory_title = "" if doc.hide_signatory else "Authorised Signatory" -%}
+
+
+<div class="page">
+
+  <!-- Decorative structure -->
+  <div class="side-bar" aria-hidden="true"></div>
+  <div class="pill-accent" aria-hidden="true"></div>
+  <div class="corner-accent" aria-hidden="true"></div>
+  <p class="footer-website" aria-hidden="true">www.uvtechglobal.com</p>
+
+  <div class="sheet">
+
+    <!-- HEADER -->
+    <table class="letter-header">
+      <tr>
+        <td class="brand-cell">
+          <div class="brand">
+            <img class="brand-logo" src="/files/uvtech-global-logo.png" alt="UVTech Global" style="width: 200px; height: auto;">
+            <p class="brand-tagline">A Leading ERP and Automation Company</p>
+          </div>
+        </td>
+        <td class="contact-cell">
+          <div class="contact">
+            <p>+91 7984175153</p>
+            <p>Uvtech Global, Amee City Center</p>
+            <p>Opp. SPU Girls Hostel, Nana Bazaar</p>
+            <p>Vallabh Vidyanagar, Anand, Gujarat - 388120</p>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="accent-rule" role="separator" aria-hidden="true"></div>
+
+    <!-- METADATA -->
+    <section class="metadata">
+      <div class="meta-block meta-to">
+        <span class="meta-label">To</span>
+        <p class="meta-name">{{ recipient_name }}</p>
+        {% if recipient_sub %}<p>{{ recipient_sub }}</p>{% endif %}
+      </div>
+     <div class="meta-block meta-date"> 
+  <span class="meta-label">Date</span> 
+  <p class="meta-name"> 
+    {{ frappe.utils.formatdate(doc.creation, "dd MMMM yyyy") }}
+  </p> 
+</div>
+    </section>
+
+    {% if doc.subject %}
+    <section class="subject-line">
+      <span class="meta-label">Subject</span>
+      <p class="meta-name">{{ doc.subject }}</p>
+    </section>
+    {% endif %}
+
+    <!-- BODY -->
+    <main class="letter-body">
+      
+
+      {{ doc.content }}
+    </main>
+
+    <!-- FOOTER / SIGNATURE -->
+    <footer class="letter-footer">
+      <div class="signature-block">
+        <p class="signature-script">{{ signatory_name }}</p>
+        <div class="signature-line" aria-hidden="true"></div>
+        <p class="sig-name">{{ signatory_name }}</p>
+        <p class="sig-title">{{ signatory_title }}</p>
+      </div>
+    </footer>
+
+  </div>
+</div>
