@@ -3,3 +3,13 @@ __pycache__/
 .frappe
 node_modules/
 *.log
+Procfile
+/config/
+/logs/
+/sites/
+/apps/
+query_db.py
+update_db.py
+__pycache__/
+*.pyc
+*.log
