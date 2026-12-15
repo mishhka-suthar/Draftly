@@ -1,5 +1,13 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Self-hosted fonts: the preview, browser print and PDF download all load the same files. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('/assets/draftly/fonts/Inter-400.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; src: url('/assets/draftly/fonts/Inter-500.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: url('/assets/draftly/fonts/Inter-600.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('/assets/draftly/fonts/Inter-700.ttf') format('truetype'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; src: url('/assets/draftly/fonts/CormorantGaramond-500.ttf') format('truetype'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 600; src: url('/assets/draftly/fonts/CormorantGaramond-600.ttf') format('truetype'); }
+@font-face { font-family: 'Dancing Script'; font-style: normal; font-weight: 600; src: url('/assets/draftly/fonts/DancingScript-600.ttf') format('truetype'); }
+</style>
 <style>
 /* ==========================================================================
    Corporate Letterhead — A4 print-ready stylesheet
@@ -37,8 +45,8 @@ html, body {
   margin: 0;
   padding: 0;
   background: #ECEBE6;
-  font-family: var(--font-sans);
-  color: var(--ink);
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  color: #262626;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -49,7 +57,7 @@ html, body {
   width: 210mm;
   min-height: auto;
   margin: 12mm auto;
-  background: var(--paper);
+  background: #FFFFFF;
   box-shadow: 0 0.6mm 4mm rgba(16, 26, 61, 0.18);
   overflow: hidden;
 }
@@ -127,29 +135,29 @@ html, body {
 
 .brand-name {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
   font-weight: 600;
   font-size: 21pt;
   letter-spacing: 0.3px;
-  color: var(--navy-deep);
+  color: #101A3D;
   line-height: 1.1;
 }
 
 .brand-tagline {
   margin: 2mm 0 0;
-  font-family: var(--font-sans);
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 500;
   font-size: 8.5pt;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: var(--gold-dark);
+  color: #A97B22;
 }
 
 .contact {
   text-align: right;
   font-size: 8.3pt;
   line-height: 1.55;
-  color: var(--ink-soft);
+  color: #55596B;
   font-weight: 500;
   max-width: 62mm;
   overflow-wrap: break-word;
@@ -161,7 +169,7 @@ html, body {
   position: relative;
   margin-top: 6mm;
   height: 1px;
-  background: var(--rule-hair);
+  background: #E4E1D6;
 }
 .accent-rule::before {
   content: "";
@@ -170,7 +178,7 @@ html, body {
   top: 0;
   height: 1px;
   width: 70%;
-  background: var(--navy);
+  background: #1A2A5E;
 }
 .accent-rule::after {
   content: "";
@@ -197,7 +205,7 @@ html, body {
   margin: 0.6mm 0;
   font-size: 9.5pt;
   line-height: 1.5;
-  color: var(--ink);
+  color: #262626;
 }
 
 .meta-label {
@@ -206,13 +214,13 @@ html, body {
   font-weight: 700;
   letter-spacing: 1.8px;
   text-transform: uppercase;
-  color: var(--gold-dark);
+  color: #A97B22;
   margin-bottom: 1.5mm;
 }
 
 .meta-name {
   font-weight: 600;
-  color: var(--navy-deep);
+  color: #101A3D;
   font-size: 10.2pt;
 }
 
@@ -220,6 +228,7 @@ html, body {
 .meta-date { text-align: right; }
 
 .subject-line { margin-top: 4mm; }
+.subject-line .meta-name { font-weight: 700; font-size: 10.6pt; }
 
 /* ---- Body ----------------------------------------------------------------- */
 
@@ -237,7 +246,7 @@ html, body {
 
 .letter-body,
 .letter-body .ql-editor {
-  font-family: var(--font-sans) !important;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif !important;
 }
 
 .letter-body {
@@ -245,13 +254,13 @@ html, body {
   flex: 1;
   font-size: 10.5pt;
   line-height: 1.85;
-  color: var(--ink);
+  color: #262626;
 }
 
 .salutation {
   margin: 0 0 5mm;
   font-weight: 600;
-  color: var(--navy-deep);
+  color: #101A3D;
 }
 
 .letter-body p {
@@ -266,7 +275,7 @@ html, body {
   page-break-inside: avoid;
   break-inside: avoid;
   margin-top: 0mm;
-  padding-top: 8mm;
+  padding-top: 4mm;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -286,7 +295,7 @@ html, body {
   font-size: 8.5pt;
   font-weight: 500;
   letter-spacing: 0.4px;
-  color: var(--gold-dark);
+  color: #A97B22;
 }
 
 .signature-script {
@@ -294,7 +303,7 @@ html, body {
   font-family: 'Dancing Script', cursive;
   font-weight: 600;
   font-size: 16pt;
-  color: var(--navy-deep);
+  color: #101A3D;
   line-height: 1.2;
   white-space: nowrap;
   overflow: visible;
@@ -303,16 +312,16 @@ html, body {
 .signature-line {
   width: 100%;
   height: 1px;
-  background: var(--navy);
+  background: #1A2A5E;
   margin-bottom: 3mm;
 }
 
 .sig-name {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
   font-weight: 600;
   font-size: 13pt;
-  color: var(--navy-deep);
+  color: #101A3D;
 }
 
 .sig-title {
@@ -320,7 +329,7 @@ html, body {
   font-size: 8.5pt;
   font-weight: 500;
   letter-spacing: 0.4px;
-  color: var(--gold-dark);
+  color: #A97B22;
 }
 
 /* ==========================================================================
@@ -334,7 +343,7 @@ html, body {
 
 @media print {
   html, body {
-    background: var(--paper);
+    background: #FFFFFF;
     width: 210mm;
     height: 297mm;
   }
