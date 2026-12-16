@@ -385,11 +385,14 @@ html, body {
 
 .print-format { margin-top: 0mm; margin-bottom: 0mm; margin-left: 0mm; margin-right: 0mm; }
 </style>
-{%- set recipient_name = doc.employee_name or doc.title -%}
-{%- set recipient_sub = doc.designation or "" -%}
-{%- set signatory_name = "" -%}
-{%- set signatory_title = "" if doc.hide_signatory else "Authorised Signatory" -%}
-
+{%- set recipient_name = doc.employee_name or doc.candidate_name or doc.title -%}
+{%- set recipient_sub = doc.designation or doc.candidate_position or "" -%}
+{%- set company_name = doc.company or frappe.db.get_default("company") -%}
+{%- set co = (frappe.db.get_value("Company", company_name, ["company_logo", "website", "phone_no", "company_description"], as_dict=True) if company_name else None) or {} -%}
+{%- set addr_links = frappe.get_all("Dynamic Link", filters={"link_doctype": "Company", "link_name": company_name, "parenttype": "Address"}, fields=["parent"], limit=1) if company_name else [] -%}
+{%- set addr = (frappe.db.get_value("Address", addr_links[0].parent, ["address_line1", "address_line2", "city", "state", "pincode"], as_dict=True) if addr_links else None) or {} -%}
+{%- set signatory_name = doc.signatory_name or "" -%}
+{%- set signatory_title = "" if doc.hide_signatory else (doc.signatory_designation or "Authorised Signatory") -%}
 
 <div class="page">
 
@@ -397,7 +400,7 @@ html, body {
   <div class="side-bar" aria-hidden="true"></div>
   <div class="pill-accent" aria-hidden="true"></div>
   <div class="corner-accent" aria-hidden="true"></div>
-  <p class="footer-website" aria-hidden="true">www.uvtechglobal.com</p>
+  {% if co.website %}<p class="footer-website" aria-hidden="true">{{ co.website|replace("https://","")|replace("http://","")|trim("/") }}</p>{% endif %}
 
   <div class="sheet">
 
@@ -406,16 +409,16 @@ html, body {
       <tr>
         <td class="brand-cell">
           <div class="brand">
-            <img class="brand-logo" src="/files/uvtech-global-logo.png" alt="UVTech Global" style="width: 200px; height: auto;">
-            <p class="brand-tagline">A Leading ERP and Automation Company</p>
+            {% if co.company_logo %}<img class="brand-logo" src="{{ co.company_logo }}" alt="{{ company_name }}" style="width: 200px; height: auto;">{% else %}<p class="meta-name">{{ company_name }}</p>{% endif %}
+            {% if co.company_description %}<p class="brand-tagline">{{ co.company_description }}</p>{% endif %}
           </div>
         </td>
         <td class="contact-cell">
           <div class="contact">
-            <p>+91 7984175153</p>
-            <p>Uvtech Global, Amee City Center</p>
-            <p>Opp. SPU Girls Hostel, Nana Bazaar</p>
-            <p>Vallabh Vidyanagar, Anand, Gujarat - 388120</p>
+            {% if co.phone_no %}<p>{{ co.phone_no }}</p>{% endif %}
+            {% if addr.address_line1 %}<p>{{ addr.address_line1 }}</p>{% endif %}
+            {% if addr.address_line2 %}<p>{{ addr.address_line2 }}</p>{% endif %}
+            {% if addr.city %}<p>{{ addr.city }}{% if addr.state %}, {{ addr.state }}{% endif %}{% if addr.pincode %} - {{ addr.pincode }}{% endif %}</p>{% endif %}
           </div>
         </td>
       </tr>

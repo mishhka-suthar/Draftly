@@ -60,6 +60,13 @@ frappe.ui.form.on('Letter', {
     refresh: function(frm) {
         frm.__rendered_text = null;
         frm.__previous_employee = frm.doc.employee;
+
+        // Printing, PDF download and email are only allowed for Finalized letters
+        // (also enforced on the server in letter.py).
+        if (frm.doc.status !== 'Finalized' && frm.perm) {
+            frm.perm.forEach(p => { p.print = 0; p.email = 0; });
+            frm.toolbar.refresh();
+        }
     },
 
     employee: function(frm) {
@@ -91,6 +98,10 @@ frappe.ui.form.on('Letter', {
     letter_template: function(frm) {
         auto_render(frm);
     },
+
+    candidate_name: function(frm) { if (!frm.doc.employee) auto_render(frm); },
+    candidate_position: function(frm) { if (!frm.doc.employee) auto_render(frm); },
+    candidate_start_date: function(frm) { if (!frm.doc.employee) auto_render(frm); },
 
     reference_name: function(frm) {
         if (frm.doc.reference_name) auto_render(frm);

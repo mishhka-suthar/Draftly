@@ -2,7 +2,7 @@
  "actions": [],
  "allow_bulk_edit": 1,
  "allow_rename": 1,
- "autoname": "field:title",
+ "autoname": "format:LTR-{YYYY}-{#####}",
  "creation": "2026-07-06 17:34:27.410853",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -32,9 +32,20 @@
   "column_break_separation",
   "reason_for_leaving",
   "exit_clearance_status",
+  "settlement_status",
   "service_duration",
   "additional_notes_section",
   "additional_remarks",
+  "signatory_section",
+  "signatory",
+  "signatory_name",
+  "signatory_designation",
+  "candidate_section",
+  "candidate_name",
+  "candidate_email",
+  "candidate_position",
+  "candidate_start_date",
+  "candidate_end_date",
   "section_break_rsdo",
   "content",
   "insert_field_values",
@@ -48,8 +59,9 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Title",
-   "reqd": 1,
-   "unique": 1
+   "reqd": 0,
+   "unique": 0,
+   "description": "Optional display name. Filled automatically from the template and recipient if left empty."
   },
   {
    "fieldname": "letter_template",
@@ -223,6 +235,12 @@
    "options": "\nPending\nCleared\nNot Applicable"
   },
   {
+   "fieldname": "settlement_status",
+   "fieldtype": "Select",
+   "label": "Full and Final Settlement",
+   "options": "\nPending\nProcessed\nNot Applicable"
+  },
+  {
    "description": "Auto-calculated from Date of Joining and Last Working Date.",
    "fieldname": "service_duration",
    "fieldtype": "Data",
@@ -239,6 +257,65 @@
    "fieldname": "additional_remarks",
    "fieldtype": "Small Text",
    "label": "Additional Remarks"
+  },
+  {
+   "fieldname": "signatory_section",
+   "fieldtype": "Section Break",
+   "label": "Signatory"
+  },
+  {
+   "fieldname": "signatory",
+   "fieldtype": "Link",
+   "label": "Signatory",
+   "options": "Employee",
+   "description": "Person who signs this letter. Defaults to the signing role holder; printed with name and title."
+  },
+  {
+   "fieldname": "signatory_name",
+   "fieldtype": "Data",
+   "label": "Signatory Name",
+   "fetch_from": "signatory.employee_name",
+   "read_only": 1,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "signatory_designation",
+   "fieldtype": "Data",
+   "label": "Signatory Title",
+   "fetch_from": "signatory.designation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "candidate_section",
+   "fieldtype": "Section Break",
+   "label": "Candidate (no Employee record yet)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "candidate_name",
+   "fieldtype": "Data",
+   "label": "Candidate Name"
+  },
+  {
+   "fieldname": "candidate_email",
+   "fieldtype": "Data",
+   "label": "Candidate Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "candidate_position",
+   "fieldtype": "Data",
+   "label": "Position Offered"
+  },
+  {
+   "fieldname": "candidate_start_date",
+   "fieldtype": "Date",
+   "label": "Start Date"
+  },
+  {
+   "fieldname": "candidate_end_date",
+   "fieldtype": "Date",
+   "label": "End Date"
   },
   {
    "fieldname": "section_break_rsdo",
@@ -282,10 +359,11 @@
  "modified_by": "Administrator",
  "module": "Draftly",
  "name": "Letter",
- "naming_rule": "By fieldname",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
+   "role": "System Manager",
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -293,14 +371,44 @@
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "role": "Draftly Manager",
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Draftly Approver",
+   "read": 1,
+   "write": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Draftly User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1
   }
  ],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title"
 }
