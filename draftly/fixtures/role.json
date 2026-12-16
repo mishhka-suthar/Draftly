@@ -1,0 +1,5 @@
+[
+ {"doctype": "Role", "name": "Draftly User", "role_name": "Draftly User", "desk_access": 1},
+ {"doctype": "Role", "name": "Draftly Approver", "role_name": "Draftly Approver", "desk_access": 1},
+ {"doctype": "Role", "name": "Draftly Manager", "role_name": "Draftly Manager", "desk_access": 1}
+]
