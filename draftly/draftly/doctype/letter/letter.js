@@ -58,6 +58,24 @@ frappe.ui.form.on('Letter', {
     },
 
     refresh: function(frm) {
+        if (frm.doc.docstatus === 1 && frm.doc.status === 'Finalized') {
+            frm.add_custom_button(__('Send by Email'), () => {
+                const d = new frappe.ui.Dialog({
+                    title: __('Send Letter'),
+                    fields: [{ fieldname: 'email', fieldtype: 'Data', options: 'Email', label: __('Send to'),
+                        default: frm.doc.sent_to || frm.doc.candidate_email, reqd: 1,
+                        description: __('Confirm the address before sending.') }],
+                    primary_action_label: __('Send'),
+                    primary_action(v) {
+                        frappe.call({ method: 'draftly.draftly.doctype.letter.letter.send_letter',
+                            args: { name: frm.doc.name, email: v.email }, freeze: true,
+                            callback(r) { d.hide(); frappe.show_alert({ message: __('Sent to {0}', [r.message]), indicator: 'green' }); frm.reload_doc(); } });
+                    },
+                });
+                d.show();
+            });
+        }
+
         frm.__rendered_text = null;
         frm.__previous_employee = frm.doc.employee;
 

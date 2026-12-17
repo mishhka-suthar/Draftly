@@ -8,6 +8,9 @@ from frappe.model.document import Document
 from draftly.draftly.rendering import EMPTY_PLACEHOLDER
 
 
+CHECKED_STATES = ("Pending Approval", "Finalized")
+
+
 class Letter(Document):
 	def before_insert(self):
 		if not self.title:
@@ -33,18 +36,41 @@ class Letter(Document):
 			)
 
 	def validate_content(self):
-		if self.status == "Finalized" and not frappe.utils.strip_html(self.content or "").replace("&nbsp;", " ").strip():
-			frappe.throw(_("The letter content is empty. Add the content before marking it Finalized."))
+		if self.status in CHECKED_STATES and not frappe.utils.strip_html(self.content or "").replace("&nbsp;", " ").strip():
+			frappe.throw(_("The letter content is empty. Add the content before sending it for approval."))
 
-		if self.status == "Finalized" and self.content and EMPTY_PLACEHOLDER in self.content:
+		if self.status in CHECKED_STATES and self.content and EMPTY_PLACEHOLDER in self.content:
 			frappe.throw(
-				_("This letter still has unfilled {0} placeholders. Fill in the missing details before marking it Finalized.").format(
+				_("This letter still has unfilled {0} placeholders. Fill in the missing details before sending it for approval.").format(
 					frappe.bold(EMPTY_PLACEHOLDER)
 				)
 			)
 
-		if self.status == "Finalized" and self.exit_clearance_status == "Pending":
-			frappe.throw(_("Exit clearance is still Pending. Complete it before marking this letter Finalized."))
+		if self.status in CHECKED_STATES and self.exit_clearance_status == "Pending":
+			frappe.throw(_("Exit clearance is still Pending. Complete it before sending this letter for approval."))
+
+	def before_submit(self):
+		if self.status != "Finalized":
+			frappe.throw(_("Only an approved letter can be submitted."))
+		if frappe.session.user == self.owner and frappe.session.user != "Administrator":
+			frappe.throw(_("You cannot approve a letter you created yourself."))
+
+	def on_submit(self):
+		self.archive_pdf()
+
+	def archive_pdf(self):
+		"""Attach the issued PDF to the letter. A failure is logged and never blocks issuing."""
+		try:
+			pf = frappe.db.get_value("Print Format", "Letter Print Format", "name")
+			out = frappe.attach_print("Letter", self.name, print_format=pf, file_name=self.name)
+			f = frappe.get_doc({
+				"doctype": "File", "file_name": out["fname"], "content": out["fcontent"],
+				"attached_to_doctype": "Letter", "attached_to_name": self.name,
+				"attached_to_field": "issued_pdf", "is_private": 1,
+			}).insert(ignore_permissions=True)
+			self.db_set("issued_pdf", f.file_url)
+		except Exception:
+			frappe.log_error(title=f"Draftly: PDF archive failed for {self.name}")
 
 	def before_print(self, settings=None):
 		if self.status != "Finalized":
@@ -52,6 +78,39 @@ class Letter(Document):
 				_("Letter {0} can only be printed or downloaded after its status is set to Finalized.").format(self.name),
 				frappe.PermissionError,
 			)
+
+
+def recipient_email(doc):
+	if doc.employee:
+		return frappe.db.get_value("Employee", doc.employee, "personal_email") or frappe.db.get_value(
+			"Employee", doc.employee, "company_email"
+		)
+	return doc.candidate_email
+
+
+@frappe.whitelist()
+def send_letter(name, email=None):
+	"""Email the issued letter with its PDF attached and record who/when."""
+	doc = frappe.get_doc("Letter", name)
+	doc.check_permission("email")
+	if doc.docstatus != 1 or doc.status != "Finalized":
+		frappe.throw(_("Only an issued (submitted) letter can be sent."))
+	to = email or recipient_email(doc)
+	if not to:
+		frappe.throw(_("No email address found for this recipient. Enter one to send the letter."))
+	pf = frappe.db.get_value("Print Format", "Letter Print Format", "name")
+	frappe.sendmail(
+		recipients=[to],
+		subject=doc.subject or doc.title or doc.name,
+		message=_("Dear {0},<br><br>Please find your letter attached.").format(
+			frappe.utils.escape_html(doc.employee_name or doc.candidate_name or "")
+		),
+		attachments=[frappe.attach_print("Letter", doc.name, print_format=pf, file_name=doc.name)],
+		reference_doctype="Letter",
+		reference_name=doc.name,
+	)
+	doc.db_set({"sent_to": to, "sent_on": frappe.utils.now_datetime()})
+	return to
 
 
 def has_permission(doc, ptype=None, user=None, **kwargs):
