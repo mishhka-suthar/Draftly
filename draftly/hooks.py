@@ -263,4 +263,9 @@ has_permission = {
 	"Letter": "draftly.draftly.doctype.letter.letter.has_permission",
 }
 
-fixtures = [{"dt": "Role", "filters": [["name", "in", ["Draftly User", "Draftly Approver", "Draftly Manager"]]]}]
+fixtures = [
+	{"dt": "Role", "filters": [["name", "in", ["Draftly User", "Draftly Approver", "Draftly Manager"]]]},
+	{"dt": "Workflow", "filters": [["name", "=", "Letter Approval"]]},
+	{"dt": "Workflow State", "filters": [["name", "in", ["Draft", "Pending Approval", "Finalized", "Rejected", "Cancelled"]]]},
+	{"dt": "Workflow Action Master", "filters": [["name", "in", ["Submit for Approval", "Approve", "Reject", "Revise", "Cancel Letter"]]]},
+]

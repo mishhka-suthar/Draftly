@@ -5,3 +5,4 @@
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
 draftly.patches.create_letter_print_format
+draftly.patches.submit_finalized_letters
