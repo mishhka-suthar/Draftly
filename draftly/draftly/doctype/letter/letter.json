@@ -9,8 +9,6 @@
  "field_order": [
   "new_letter_section",
   "title",
-  "reference_doctype",
-  "reference_name",
   "status",
   "employee",
   "letter_template",
@@ -40,12 +38,6 @@
   "signatory",
   "signatory_name",
   "signatory_designation",
-  "candidate_section",
-  "candidate_name",
-  "candidate_email",
-  "candidate_position",
-  "candidate_start_date",
-  "candidate_end_date",
   "section_break_rsdo",
   "content",
   "insert_field_values",
@@ -104,7 +96,8 @@
    "fieldname": "employee",
    "fieldtype": "Link",
    "label": "Employee",
-   "options": "Employee"
+   "options": "Employee",
+   "reqd": 1
   },
   {
    "description": "Fetched automatically from the Letter Template's Module (Letter Category).",
@@ -116,19 +109,6 @@
    "label": "Category",
    "options": "Letter Category",
    "read_only": 1
-  },
-  {
-   "description": "Optional: link this letter to any other document for reference. Not used to fetch employee details \u2014 use the Employee field above for that.",
-   "fieldname": "reference_doctype",
-   "fieldtype": "Link",
-   "label": "Reference Document Type",
-   "options": "DocType"
-  },
-  {
-   "fieldname": "reference_name",
-   "fieldtype": "Dynamic Link",
-   "label": "Reference Document",
-   "options": "reference_doctype"
   },
   {
    "depends_on": "eval:doc.field_group==\"Recipient Details\" || doc.field_group==\"Both\"",
@@ -292,38 +272,6 @@
    "label": "Signatory Title",
    "fetch_from": "signatory.designation",
    "read_only": 1
-  },
-  {
-   "fieldname": "candidate_section",
-   "fieldtype": "Section Break",
-   "label": "Candidate (no Employee record yet)",
-   "collapsible": 1
-  },
-  {
-   "fieldname": "candidate_name",
-   "fieldtype": "Data",
-   "label": "Candidate Name"
-  },
-  {
-   "fieldname": "candidate_email",
-   "fieldtype": "Data",
-   "label": "Candidate Email",
-   "options": "Email"
-  },
-  {
-   "fieldname": "candidate_position",
-   "fieldtype": "Data",
-   "label": "Position Offered"
-  },
-  {
-   "fieldname": "candidate_start_date",
-   "fieldtype": "Date",
-   "label": "Start Date"
-  },
-  {
-   "fieldname": "candidate_end_date",
-   "fieldtype": "Date",
-   "label": "End Date"
   },
   {
    "fieldname": "section_break_rsdo",

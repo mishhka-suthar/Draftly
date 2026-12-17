@@ -13,13 +13,6 @@ from frappe.utils import escape_html, formatdate, getdate
 EMPTY_PLACEHOLDER = "[none]"
 DATE_FORMAT = "dd MMMM yyyy"
 
-# Candidate field -> Letter field it stands in for when there is no Employee record.
-CANDIDATE_FIELD_MAP = {
-	"candidate_name": "employee_name",
-	"candidate_position": "designation",
-	"candidate_start_date": "date_of_joining",
-}
-
 # Letter field -> Employee field used when the Letter field is empty.
 EMPLOYEE_FIELD_MAP = {
 	"employee_name": "employee_name",
@@ -84,14 +77,10 @@ def _read_dict(doctype, name):
 def build_context(letter):
 	"""letter: the Letter's current field values, saved or not.
 
-	Precedence: values on the Letter, then the linked Employee, then the
-	reference document.
+	Precedence: values on the Letter, then the linked Employee.
 	"""
 	letter = {key: value for key, value in letter.items() if not is_empty(value)}
 	values = {}
-
-	if letter.get("reference_doctype") and letter.get("reference_name"):
-		values.update(_read_dict(letter["reference_doctype"], letter["reference_name"]))
 
 	if letter.get("employee"):
 		employee = _read_dict("Employee", letter["employee"])
@@ -101,10 +90,6 @@ def build_context(letter):
 
 	values.update(letter)
 
-	if not letter.get("employee"):
-		for source, target in CANDIDATE_FIELD_MAP.items():
-			if not is_empty(letter.get(source)) and is_empty(letter.get(target)):
-				values[target] = letter[source]
 
 	if values.get("reports_to"):
 		values["reports_to"] = (

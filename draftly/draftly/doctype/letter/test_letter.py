@@ -32,22 +32,22 @@ class IntegrationTestLetterRules(IntegrationTestCase):
 		data = {
 			"doctype": "Letter",
 			"letter_template": frappe.db.get_value("Template", {"status": "Active"}, "name"),
-			"candidate_name": "Test Candidate",
-			"content": "<p>Dear Test Candidate</p>",
+			"employee": frappe.db.get_value("Employee", {"status": "Active"}, "name"),
+			"content": "<p>Dear Test</p>",
 		}
 		data.update(values)
 		return frappe.get_doc(data)
 
-	def test_needs_employee_or_candidate(self):
+	def test_needs_employee(self):
 		import frappe
 
-		letter = self.new_letter(candidate_name=None)
+		letter = self.new_letter(employee=None)
 		self.assertRaises(frappe.ValidationError, letter.insert)
 
 	def test_name_comes_from_series_and_title_is_filled(self):
 		letter = self.new_letter().insert()
 		self.assertTrue(letter.name.startswith("LTR-"))
-		self.assertIn("Test Candidate", letter.title)
+		self.assertIn(letter.employee_name, letter.title)
 
 	def test_cannot_finalize_with_placeholder(self):
 		import frappe
@@ -69,15 +69,9 @@ class IntegrationTestLetterRules(IntegrationTestCase):
 
 		letter = self.new_letter().insert()
 		self.assertRaises(frappe.PermissionError, letter.before_print)
-		letter.status = "Finalized"
-		letter.save()
+		letter.db_set("status", "Finalized")  # the workflow normally sets this on approval
 		letter.before_print()
 		self.assertTrue(frappe.has_permission("Letter", "print", letter, user="Administrator"))
-
-	def test_candidate_fills_template_fields(self):
-		context = build_context({"candidate_name": "Asha", "candidate_position": "Intern"})
-		self.assertEqual(context.employee_name, "Asha")
-		self.assertEqual(context.designation, "Intern")
 
 	def test_signatory_needs_signing_role(self):
 		import frappe

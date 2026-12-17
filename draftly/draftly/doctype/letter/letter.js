@@ -63,7 +63,7 @@ frappe.ui.form.on('Letter', {
                 const d = new frappe.ui.Dialog({
                     title: __('Send Letter'),
                     fields: [{ fieldname: 'email', fieldtype: 'Data', options: 'Email', label: __('Send to'),
-                        default: frm.doc.sent_to || frm.doc.candidate_email, reqd: 1,
+                        default: frm.doc.sent_to, reqd: 1,
                         description: __('Confirm the address before sending.') }],
                     primary_action_label: __('Send'),
                     primary_action(v) {
@@ -115,14 +115,6 @@ frappe.ui.form.on('Letter', {
 
     letter_template: function(frm) {
         auto_render(frm);
-    },
-
-    candidate_name: function(frm) { if (!frm.doc.employee) auto_render(frm); },
-    candidate_position: function(frm) { if (!frm.doc.employee) auto_render(frm); },
-    candidate_start_date: function(frm) { if (!frm.doc.employee) auto_render(frm); },
-
-    reference_name: function(frm) {
-        if (frm.doc.reference_name) auto_render(frm);
     },
 
     insert_field_values: function(frm) {

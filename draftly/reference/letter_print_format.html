@@ -385,8 +385,8 @@ html, body {
 
 .print-format { margin-top: 0mm; margin-bottom: 0mm; margin-left: 0mm; margin-right: 0mm; }
 </style>
-{%- set recipient_name = doc.employee_name or doc.candidate_name or doc.title -%}
-{%- set recipient_sub = doc.designation or doc.candidate_position or "" -%}
+{%- set recipient_name = doc.employee_name or doc.title -%}
+{%- set recipient_sub = doc.designation or "" -%}
 {%- set company_name = doc.company or frappe.db.get_default("company") -%}
 {%- set co = (frappe.db.get_value("Company", company_name, ["company_logo", "website", "phone_no", "company_description"], as_dict=True) if company_name else None) or {} -%}
 {%- set addr_links = frappe.get_all("Dynamic Link", filters={"link_doctype": "Company", "link_name": company_name, "parenttype": "Address"}, fields=["parent"], limit=1) if company_name else [] -%}

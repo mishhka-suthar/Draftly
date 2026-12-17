@@ -15,8 +15,7 @@ API_URL = "https://openrouter.ai/api/v1/chat/completions"
 PLACEHOLDERS = (
 	"{{ doc.employee_name }}, {{ doc.designation }}, {{ doc.department }}, {{ doc.date_of_joining }}, "
 	"{{ doc.relieving_date }}, {{ doc.last_working_date }}, {{ doc.resignation_date }}, {{ doc.company }}, "
-	"{{ doc.branch }}, {{ doc.reports_to }}, {{ doc.service_duration }}, {{ doc.candidate_start_date }}, "
-	"{{ doc.candidate_end_date }}"
+	"{{ doc.branch }}, {{ doc.reports_to }}, {{ doc.service_duration }}"
 )
 
 SYSTEM = (
@@ -62,3 +61,4 @@ def generate_drafts(prompt, count=3):
 	if not drafts:
 		frappe.throw(_("Could not read drafts from the AI response. Try again."))
 	return drafts
+

@@ -14,12 +14,10 @@ CHECKED_STATES = ("Pending Approval", "Finalized")
 class Letter(Document):
 	def before_insert(self):
 		if not self.title:
-			who = self.employee_name or self.candidate_name or self.employee or ""
+			who = self.employee_name or self.employee or ""
 			self.title = f"{self.letter_template} - {who}".strip(" -")
 
 	def validate(self):
-		if not self.employee and not self.candidate_name:
-			frappe.throw(_("Select an Employee, or enter a Candidate Name for people without an Employee record."))
 		self.validate_signatory()
 		self.validate_content()
 
@@ -81,11 +79,9 @@ class Letter(Document):
 
 
 def recipient_email(doc):
-	if doc.employee:
-		return frappe.db.get_value("Employee", doc.employee, "personal_email") or frappe.db.get_value(
-			"Employee", doc.employee, "company_email"
-		)
-	return doc.candidate_email
+	return frappe.db.get_value("Employee", doc.employee, "personal_email") or frappe.db.get_value(
+		"Employee", doc.employee, "company_email"
+	)
 
 
 @frappe.whitelist()
@@ -103,7 +99,7 @@ def send_letter(name, email=None):
 		recipients=[to],
 		subject=doc.subject or doc.title or doc.name,
 		message=_("Dear {0},<br><br>Please find your letter attached.").format(
-			frappe.utils.escape_html(doc.employee_name or doc.candidate_name or "")
+			frappe.utils.escape_html(doc.employee_name or "")
 		),
 		attachments=[frappe.attach_print("Letter", doc.name, print_format=pf, file_name=doc.name)],
 		reference_doctype="Letter",
