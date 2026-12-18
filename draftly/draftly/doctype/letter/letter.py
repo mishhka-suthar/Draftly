@@ -19,6 +19,7 @@ class Letter(Document):
 
 	def validate(self):
 		self.validate_signatory()
+		self.validate_template_rules()
 		self.validate_content()
 
 	def validate_signatory(self):
@@ -30,6 +31,28 @@ class Letter(Document):
 			frappe.throw(
 				_("{0} cannot sign letters: the Employee needs a linked user with the Draftly Approver role.").format(
 					frappe.bold(self.signatory)
+				)
+			)
+
+	def validate_template_rules(self):
+		"""Rules driven by the template's checkboxes. Checked when a letter is sent for approval or approved."""
+		if self.status not in CHECKED_STATES or not self.letter_template:
+			return
+		allow_past = frappe.db.get_value("Template", self.letter_template, "allow_past_dates")
+		if not allow_past:
+			today = frappe.utils.getdate()
+			for fieldname in ("date_of_joining", "relieving_date"):
+				value = self.get(fieldname)
+				if value and frappe.utils.getdate(value) < today:
+					frappe.throw(
+						_("{0} is in the past. The template {1} does not allow past dates, so this letter cannot be submitted.").format(
+							frappe.bold(self.meta.get_label(fieldname)), frappe.bold(self.letter_template)
+						)
+					)
+		if not self.hide_signatory and not self.signatory:
+			frappe.throw(
+				_("Select a Signatory. The template {0} prints the signatory, so the letter cannot be submitted without one.").format(
+					frappe.bold(self.letter_template)
 				)
 			)
 

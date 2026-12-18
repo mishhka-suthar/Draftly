@@ -59,6 +59,32 @@ frappe.ui.form.on('Letter', {
 
     refresh: function(frm) {
         if (frm.doc.docstatus === 1 && frm.doc.status === 'Finalized') {
+            frm.add_custom_button(__('Send via WhatsApp'), () => {
+                // open the tab synchronously (inside the click) so popup blockers allow it
+                const tab = window.open('', '_blank');
+                frappe.call({
+                    method: 'draftly.draftly.api.get_whatsapp_link',
+                    args: { name: frm.doc.name },
+                    freeze: true,
+                    callback(r) {
+                        if (r.message && tab) {
+                            tab.location = r.message;
+                            frm.reload_doc();
+                        } else {
+                            if (tab) tab.close();
+                            if (r.message) frappe.msgprint({ title: __('Popup blocked'), indicator: 'orange',
+                                message: __('Allow popups for this site, then try again.') });
+                        }
+                    },
+                    error() { if (tab) tab.close(); },
+                });
+            });
+            if (frm.doc.whatsapp_status === 'Link Opened') {
+                frm.add_custom_button(__('Mark as Sent'), () => {
+                    frappe.call({ method: 'draftly.draftly.api.mark_whatsapp_sent', args: { name: frm.doc.name },
+                        callback() { frm.reload_doc(); } });
+                });
+            }
             frm.add_custom_button(__('Send by Email'), () => {
                 const d = new frappe.ui.Dialog({
                     title: __('Send Letter'),

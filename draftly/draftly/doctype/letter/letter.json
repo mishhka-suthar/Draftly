@@ -49,6 +49,9 @@
   "column_break_delivery",
   "sent_to",
   "sent_on",
+  "whatsapp_status",
+  "share_token",
+  "share_expiry",
   "amended_from"
  ],
  "fields": [
@@ -340,6 +343,36 @@
    "read_only": 1,
    "allow_on_submit": 1,
    "no_copy": 1
+  },
+  {
+   "fieldname": "whatsapp_status",
+   "fieldtype": "Select",
+   "label": "WhatsApp Status",
+   "options": "Not Sent\nLink Opened\nMarked Sent",
+   "default": "Not Sent",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "share_token",
+   "fieldtype": "Data",
+   "label": "Share Token",
+   "hidden": 1,
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "share_expiry",
+   "fieldtype": "Datetime",
+   "label": "Share Expiry",
+   "hidden": 1,
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "print_hide": 1
   },
   {
    "fieldname": "amended_from",
