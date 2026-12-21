@@ -38,8 +38,9 @@ class TestLayouts(unittest.TestCase):
 	def test_parameters_outside_the_vocabulary_are_replaced(self):
 		t = themes.resolve_theme("modern", {"font_pair": "Comic; x", "density": "huge", "rule": "</style>", "ornament": "javascript:1"})
 		self.assertEqual(t["params"], themes.PRESETS["modern"])
-		t = themes.resolve_theme("elegant", {"font_pair": "serif", "density": "compact", "ornament": "none", "extra": "x"})
-		self.assertEqual((t["params"]["font_pair"], t["params"]["density"], t["params"]["ornament"]), ("serif", "compact", "none"))
+		t = themes.resolve_theme("elegant", {"density": "compact", "ornament": "none", "extra": "x", "font_pair": "serif"})
+		self.assertEqual((t["params"]["density"], t["params"]["ornament"]), ("compact", "none"))
+		self.assertNotIn("font_pair", t["params"])
 		self.assertNotIn("extra", t["params"])
 
 	def test_each_layout_renders_the_letter(self):
@@ -83,3 +84,72 @@ class TestLayouts(unittest.TestCase):
 		self.assertTrue(all(len(t.strip()) > 40 for t in text))
 		joined = " ".join(text)
 		self.assertTrue(all(f"Para {i}:" in joined for i in range(1, 36)))
+
+
+class TestDesignQuality(unittest.TestCase):
+	def tearDown(self):
+		frappe.local.form_dict.pop("draftly_layout", None)
+		frappe.db.rollback()
+
+	def pdf(self, name, layout):
+		import fitz
+		frappe.local.form_dict["draftly_layout"] = layout
+		data = frappe.get_print("Letter", name, "Letter Print Format", as_pdf=True, no_letterhead=1)
+		frappe.local.form_dict.pop("draftly_layout", None)
+		return fitz.open(stream=data, filetype="pdf")
+
+	def issued(self):
+		return frappe.get_all("Letter", filters={"docstatus": 1, "status": "Finalized"}, limit=1)[0].name
+
+	def test_tidy_and_split_do_not_touch_saved_content(self):
+		name = self.issued()
+		before = frappe.db.get_value("Letter", name, "content")
+		wrapped = '<div class="ql-editor read-mode"><p>Dear A</p><p><br></p><p>Body</p><p>Regards<br>HR</p></div>'
+		clean = themes.tidy_content(wrapped)
+		self.assertNotIn("ql-editor", clean)
+		self.assertNotIn("<p><br></p>", clean)
+		head, tail = themes.split_tail(clean)
+		self.assertEqual(tail, "<p>Regards<br>HR</p>")
+		self.assertEqual(themes.split_tail("<ul><li>x</li></ul>"), ("<ul><li>x</li></ul>", ""))
+		self.assertEqual(frappe.db.get_value("Letter", name, "content"), before)
+
+	def test_brand_colours_are_made_legible(self):
+		for primary in ("#F8DE6E", "#FFFFFF", "#101A46", "#FFE600"):
+			t = themes.resolve_theme("modern", None, {"primary": primary, "secondary": "#112233", "accent": "#FFEE00"})
+			self.assertGreaterEqual(themes._contrast_white(t["c"]["fill"]), 4.4, primary)
+			self.assertGreaterEqual(themes._contrast_white(t["c"]["ink"]), 6.9, primary)
+			self.assertGreaterEqual(themes._contrast_white(t["c"]["accent_ink"]), 4.4)
+
+	def test_web_fonts_embed_with_distinct_weights(self):
+		name = self.issued()
+		fonts = lambda lay: {f[3] for p in self.pdf(name, lay) for f in p.get_fonts()}  # noqa: E731
+		self.assertTrue({"Manrope-Bold", "Manrope-Regular"} <= fonts("modern"))
+		self.assertTrue({"Lora-Regular", "PlayfairDisplay-SemiBold"} <= fonts("elegant"))
+		self.assertTrue(any(f.startswith("Inter") for f in fonts("minimal")))
+		for lay in ("minimal", "modern", "elegant"):
+			self.assertFalse(any("DejaVu" in f for f in fonts(lay)), lay + " fell back to a system font")
+
+	def test_every_page_has_a_footer_with_page_numbers(self):
+		name = self.issued()
+		for lay, pattern in (("minimal", r"Page\s+{p}\s+of\s+{n}"), ("modern", r"{p}\s*/\s*{n}"), ("elegant", r"{p}\s*/\s*{n}")):
+			doc = self.pdf(name, lay)
+			for i, page in enumerate(doc, 1):
+				self.assertRegex(page.get_text(), pattern.format(p=i, n=len(doc)), f"{lay} page {i}")
+
+	def test_no_signature_block_when_there_is_no_signatory(self):
+		name = self.issued()
+		d = frappe.get_doc("Letter", name)
+		self.assertFalse(d.signatory_name and d.signatory_title)  # legacy letter: hidden signatory
+		d.db_set({"hide_signatory": 1, "signatory_name": "", "signatory_designation": ""}, update_modified=False)
+		for lay in ("minimal", "modern", "elegant"):
+			text = " ".join(p.get_text() for p in self.pdf(name, lay)).lower()
+			self.assertNotIn("authorised signatory", text, lay)
+
+	def test_text_stays_inside_the_page_margins(self):
+		name = self.issued()
+		for lay, side in (("minimal", 15), ("modern", 20), ("elegant", 22)):
+			for page in self.pdf(name, lay):
+				width = page.rect.width
+				for x0, y0, x1, y1, *_ in page.get_text("blocks"):
+					self.assertGreaterEqual(x0, side * 72 / 25.4 - 2, lay)
+					self.assertLessEqual(x1, width - side * 72 / 25.4 + 2, lay)

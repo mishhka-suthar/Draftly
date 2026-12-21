@@ -59,51 +59,23 @@ frappe.ui.form.on('Letter', {
 
     refresh: function(frm) {
         if (frm.doc.docstatus === 1 && frm.doc.status === 'Finalized') {
-            frm.add_custom_button(__('Send via WhatsApp'), () => {
-                // open the tab synchronously (inside the click) so popup blockers allow it
-                const tab = window.open('', '_blank');
-                frappe.call({
-                    method: 'draftly.draftly.api.get_whatsapp_link',
-                    args: { name: frm.doc.name },
-                    freeze: true,
-                    callback(r) {
-                        if (r.message && tab) {
-                            tab.location = r.message;
-                            frm.reload_doc();
-                        } else {
-                            if (tab) tab.close();
-                            if (r.message) frappe.msgprint({ title: __('Popup blocked'), indicator: 'orange',
-                                message: __('Allow popups for this site, then try again.') });
-                        }
-                    },
-                    error() { if (tab) tab.close(); },
-                });
-            });
+            // One entry point: the design chooser also holds Print, Download, WhatsApp and Email.
+            // Its look (icon, colours) is applied by the app bundle, public/js/draftly.bundle.js.
+            frm.add_custom_button(__('Print & Send'), () => draftly.open_design_dialog(frm));
             if (frm.doc.whatsapp_status === 'Link Opened') {
                 frm.add_custom_button(__('Mark as Sent'), () => {
                     frappe.call({ method: 'draftly.draftly.api.mark_whatsapp_sent', args: { name: frm.doc.name },
                         callback() { frm.reload_doc(); } });
                 });
             }
-            frm.add_custom_button(__('Send by Email'), () => {
-                const d = new frappe.ui.Dialog({
-                    title: __('Send Letter'),
-                    fields: [{ fieldname: 'email', fieldtype: 'Data', options: 'Email', label: __('Send to'),
-                        default: frm.doc.sent_to, reqd: 1,
-                        description: __('Confirm the address before sending.') }],
-                    primary_action_label: __('Send'),
-                    primary_action(v) {
-                        frappe.call({ method: 'draftly.draftly.doctype.letter.letter.send_letter',
-                            args: { name: frm.doc.name, email: v.email }, freeze: true,
-                            callback(r) { d.hide(); frappe.show_alert({ message: __('Sent to {0}', [r.message]), indicator: 'green' }); frm.reload_doc(); } });
-                    },
-                });
-                d.show();
-            });
         }
 
         frm.__rendered_text = null;
         frm.__previous_employee = frm.doc.employee;
+
+        // The Print icon opens the design chooser (Finalized letters only; see below).
+        if (!draftly.original_print_doc) draftly.original_print_doc = frappe.ui.form.Form.prototype.print_doc;
+        frm.print_doc = () => draftly.open_design_dialog(frm);
 
         // Printing, PDF download and email are only allowed for Finalized letters
         // (also enforced on the server in letter.py).

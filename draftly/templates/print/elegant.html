@@ -2,55 +2,97 @@
 {% include "draftly/templates/print/_content.html" %}
 <style>
 html, body { margin: 0; padding: 0; background: #FFFFFF; }
-.print-format { margin-top: 14mm; margin-right: {{ t.side }}mm; margin-bottom: 12mm; margin-left: {{ t.side }}mm; }
-.in { font-family: {{ t.font_body }}; font-size: {{ t.size }}pt; line-height: {{ t.leading }}; color: #2A2A2A; }
+.print-format { margin-top: 10mm; margin-right: {{ 23 + t.mx }}mm; margin-bottom: 22mm; margin-left: {{ 23 + t.mx }}mm; }
+div.print-format { margin: 0 !important; }
+.in { font-family: {{ t.font_body }}; font-size: {{ t.size }}pt; line-height: {{ t.leading }}; color: #2A2A2E; }
 .in p { margin: 0 0 {{ t.gap }}mm 0; }
-.ctr { text-align: center; }
-.logo { height: 16mm; width: auto; }
-.co-name { font-family: {{ t.font_heading }}; font-size: 20pt; font-weight: 600; letter-spacing: 0.08em; color: {{ t.c.primary }}; margin: 0; }
-.co-tag { font-size: 7pt; letter-spacing: 0.3em; text-transform: uppercase; color: #6B6F7B; margin: 2mm 0 0 0; }
-.orn { width: 100%; border-collapse: collapse; margin: 4.5mm 0 6mm 0; }
-.orn td { padding: 0; vertical-align: middle; font-size: 0; line-height: 0; }
-.orn .ln { border-top: {{ t.rule_mm }}mm solid {{ t.c.primary }}; height: 0; }
-.orn .mk { width: 9mm; text-align: center; }
-.dia { display: inline-block; width: 2.2mm; height: 2.2mm; background: {{ t.c.accent }}; -webkit-transform: rotate(45deg); transform: rotate(45deg); }
-.sqr { display: inline-block; width: 2mm; height: 2mm; background: {{ t.c.accent }}; }
-.dbl { border-top: {{ t.rule_mm }}mm solid {{ t.c.primary }}; border-bottom: 0.35mm solid {{ t.c.accent }}; height: 1mm; margin: 4.5mm 0 6mm 0; }
-.meta { width: 100%; border-collapse: collapse; margin-bottom: 5mm; }
+.in td, .in th { padding: 0; }
+.letter-text { text-align: left; padding-right: 3.5mm; }
+
+/* Centred letterhead */
+.lh { text-align: center; }
+.lh img { height: 14mm; width: auto; }
+.lh .nm { font-family: {{ t.font_label }}; font-weight: 600; font-size: 19pt; letter-spacing: 0.24em; text-transform: uppercase; color: {{ t.c.ink }}; margin: 0; line-height: 1.1; }
+.lh .tg { font-family: {{ t.font_label }}; font-weight: 600; font-size: 8pt; letter-spacing: 0.26em; text-transform: uppercase; color: {{ t.c.accent_ink }}; margin: 1.4mm 0 0 0; }
+.orn { width: 100%; border-collapse: collapse; margin: 3mm 0 1.8mm 0; }
+.orn td { padding: 0; vertical-align: middle; }
+.orn .ln { height: 0; border-top: {{ t.rule_mm }}mm solid {{ t.c.accent }}; font-size: 0; line-height: 0; }
+.orn .mid { width: 9mm; text-align: center; }
+.dia { display: inline-block; width: 2mm; height: 2mm; background: {{ t.c.accent }}; -webkit-transform: rotate(45deg); }
+.cl { font-family: {{ t.font_label }}; font-weight: 600; text-align: center; font-size: 7.4pt; letter-spacing: 0.1em; text-transform: uppercase; color: #6C6A66; margin: 0; line-height: 1.6; }
+
+/* Recipient / date */
+.meta { width: 100%; border-collapse: collapse; margin: 5mm 0 0 0; }
 .meta td { vertical-align: top; }
-.lab { font-size: 6.8pt; letter-spacing: 0.22em; text-transform: uppercase; color: #8A8F9C; margin: 0 0 0.6mm 0; }
-.nm { font-family: {{ t.font_heading }}; font-size: 12pt; font-weight: 600; margin: 0; }
-.sub { text-align: center; font-family: {{ t.font_heading }}; font-weight: 700; font-size: 13pt; letter-spacing: 0.04em; color: {{ t.c.primary }}; margin: 2mm 0 6mm 0; }
-.sig { margin-top: 13mm; page-break-inside: avoid; }
-.sig-script { font-family: 'Dancing Script', cursive; font-weight: 600; font-size: 19pt; color: {{ t.c.primary }}; margin: 0; line-height: 1.2; }
-.sig-line { width: 46mm; border-top: 0.35mm solid {{ t.c.accent }}; margin: 1mm 0 1.5mm 0; }
-.sig-name { font-family: {{ t.font_heading }}; font-weight: 600; font-size: 11pt; margin: 0; }
-.sig-title { font-size: 8.8pt; color: #6B6F7B; margin: 0; }
-.foot { margin-top: 12mm; text-align: center; font-size: 7.4pt; letter-spacing: 0.08em; color: #6B6F7B; border-top: 0.35mm solid {{ t.c.accent }}; padding-top: 3mm; page-break-inside: avoid; }
+.lab { font-family: {{ t.font_label }}; font-weight: 600; font-size: 8.6pt; letter-spacing: 0.2em; text-transform: uppercase; color: {{ t.c.accent_ink }}; margin: 0 0 0.8mm 0; }
+.who { font-weight: 600; font-size: 10.6pt; color: #1F1F23; margin: 0; line-height: 1.35; }
+.role { font-size: 9pt; color: #6C6A66; margin: 0.4mm 0 0 0; line-height: 1.4; }
+
+/* Subject */
+.subj { text-align: center; margin: 5mm 0 5mm 0; }
+.subj .box { display: inline-block; border-top: 0.35mm solid {{ t.c.accent }}; border-bottom: 0.35mm solid {{ t.c.accent }}; padding: 2.2mm 9mm; }
+.subj p { font-family: {{ t.font_heading }}; font-weight: 600; font-size: 14pt; letter-spacing: 0.01em; color: {{ t.c.ink }}; margin: 0; line-height: 1.25; }
+
+/* Signature */
+.sig { margin-top: 3mm; page-break-inside: avoid; }
+.sig-space { height: 7mm; }
+.sig-line { width: 56mm; height: 0; border-top: 0.35mm solid {{ t.c.ink }}; margin: 0 0 2.4mm 0; }
+.sig-name { font-family: {{ t.font_heading }}; font-weight: 600; font-size: 11pt; color: {{ t.c.ink }}; margin: 0; }
+.sig-title { font-family: {{ t.font_label }}; font-weight: 600; font-size: 8.4pt; letter-spacing: 0.17em; text-transform: uppercase; color: #6C6A66; margin: 0.8mm 0 0 0; }
+.tail { width: 100%; border-collapse: collapse; page-break-inside: avoid; }
+.tail td { padding: 0; }
 </style>
+
 <div class="in">
-  <div class="ctr">
-    {% if v.logo %}<img class="logo" src="{{ v.logo }}" alt="">{% else %}<p class="co-name">{{ v.company_name }}</p>{% endif %}
-    {% if v.tagline %}<p class="co-tag">{{ v.tagline }}</p>{% endif %}
+  <div class="lh">
+    {% if v.logo and t.show_logo %}<img src="{{ v.logo }}" alt="">{% else %}<p class="nm">{{ v.company_name }}</p>{% endif %}
+    {% if v.tagline %}<p class="tg">{{ v.tagline }}</p>{% endif %}
   </div>
-  {% set orn = t.params.ornament %}
-  {% if orn == "diamond" or orn == "square" %}
-  <table class="orn"><tr><td class="ln">&nbsp;</td><td class="mk"><span class="{{ 'dia' if orn == 'diamond' else 'sqr' }}"></span></td><td class="ln">&nbsp;</td></tr></table>
-  {% elif orn == "line" %}<div class="dbl"></div>
-  {% else %}<div style="height: 6mm;"></div>{% endif %}
-  <table class="meta"><tr>
-    <td><p class="lab">To</p><p class="nm">{{ v.recipient_name }}</p>{% if v.recipient_sub %}<p style="margin:0;">{{ v.recipient_sub }}</p>{% endif %}</td>
-    <td style="text-align: right; width: 50mm;"><p class="lab">Date</p><p class="nm">{{ v.date }}</p></td>
+  <table class="orn"><tr>
+    <td><div class="ln">&nbsp;</div></td>
+    <td class="mid">{% if t.params.ornament == "diamond" %}<span class="dia"></span>{% elif t.params.ornament == "square" %}<span style="display:inline-block;width:1.8mm;height:1.8mm;background:{{ t.c.accent }}"></span>{% else %}&nbsp;{% endif %}</td>
+    <td><div class="ln">&nbsp;</div></td>
   </tr></table>
-  {% if v.subject %}<p class="sub">{{ v.subject }}</p>{% endif %}
-  <div class="letter-text">{{ doc.content }}</div>
+  {% if t.params.closing_strip == "on" %}
+  {% set l1 = [v.website, v.phone]|select|list %}
+  {% if l1 %}<p class="cl">{{ l1|join("&nbsp;&nbsp;&middot;&nbsp;&nbsp;"|safe) }}</p>{% endif %}
+  {% if v.address %}<p class="cl">{{ v.address|join(", ") }}</p>{% endif %}
+  {% endif %}
+
+  <table class="meta"><tr>
+    <td><p class="lab">To</p><p class="who">{{ v.recipient_name }}</p>{% if v.recipient_sub %}<p class="role">{{ v.recipient_sub }}</p>{% endif %}</td>
+    <td style="text-align:right;width:62mm"><p class="lab">Date</p><p class="who">{{ v.date }}</p>{% if v.ref %}<p class="role" style="padding-right:1.2mm">Ref. {{ v.ref }}</p>{% endif %}</td>
+  </tr></table>
+
+  {% if v.subject %}<div class="subj"><div class="box"><p>{{ v.subject }}</p></div></div>{% else %}<div style="height:7mm"></div>{% endif %}
+  <div class="letter-text">{{ v.content_head }}</div>
+<table class="tail"><tr><td>
+<div class="letter-text">{{ v.content_tail }}</div>
+
+  {% if v.signatory_name or v.signatory_title %}
   <div class="sig">
-    <p class="sig-script">{{ v.signatory_name }}</p>
+    <div class="sig-space"></div>
     <div class="sig-line"></div>
-    <p class="sig-name">{{ v.signatory_name }}</p>
+    <p class="sig-name">{{ v.signatory_name or "&nbsp;"|safe }}</p>
     <p class="sig-title">{{ v.signatory_title }}</p>
   </div>
-  {% if v.website or v.phone or v.address %}
-  <div class="foot">{{ ([v.website, v.phone] + v.address)|select|join("   &nbsp;&#9670;&nbsp;   "|safe) }}</div>
   {% endif %}
+</td></tr></table>
+</div>
+
+<div id="footer-html" class="visible-pdf">
+  <style>
+    body { margin: 0 !important; padding: 8mm 0 0 0 !important; }
+    .print-format { margin: 0 !important; }
+    .fe { text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; }
+    .fe table { width: 100%; border-collapse: collapse; margin-bottom: 2mm; }
+    .fe td { padding: 0; vertical-align: middle; }
+    .fe .ln { height: 0; border-top: 0.35mm solid {{ t.c.accent }}; font-size: 0; line-height: 0; }
+    .fe .mid { width: 22mm; font-size: 9.5pt; font-weight: 600; letter-spacing: 0.12em; color: {{ t.c.ink }}; }
+    .fe .co { font-size: 7.4pt; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #6C6A66; margin: 0; }
+  </style>
+  <div class="fe">
+    <table><tr><td><div class="ln">&nbsp;</div></td><td class="mid"><span class="page"></span> &nbsp;/&nbsp; <span class="topage"></span></td><td><div class="ln">&nbsp;</div></td></tr></table>
+    {% if t.params.closing_strip == "on" %}<p class="co">{{ v.company_name }}{% if v.website %} &nbsp;&middot;&nbsp; {{ v.website }}{% endif %}</p>{% endif %}
+  </div>
 </div>

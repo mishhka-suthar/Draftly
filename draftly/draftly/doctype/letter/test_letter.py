@@ -1,4 +1,4 @@
-from frappe.tests import IntegrationTestCase
+import unittest
 
 from draftly.draftly.rendering import EMPTY_PLACEHOLDER, build_context
 
@@ -7,7 +7,7 @@ EXTRA_TEST_RECORD_DEPENDENCIES = []
 IGNORE_TEST_RECORD_DEPENDENCIES = ["Template", "Employee", "Department", "Designation", "Branch", "Company", "Letter Category", "DocType"]
 
 
-class IntegrationTestLetter(IntegrationTestCase):
+class IntegrationTestLetter(unittest.TestCase):
 	def test_missing_values_show_placeholder(self):
 		context = build_context({"employee_name": "  ", "designation": None})
 		self.assertEqual(context.employee_name, EMPTY_PLACEHOLDER)
@@ -23,7 +23,7 @@ class IntegrationTestLetter(IntegrationTestCase):
 		self.assertNotIn("<b>", context.reason_for_leaving)
 
 
-class IntegrationTestLetterRules(IntegrationTestCase):
+class IntegrationTestLetterRules(unittest.TestCase):
 	"""Business rules. These insert real documents, so run them with a rollback (see tests note)."""
 
 	def new_letter(self, **values):
