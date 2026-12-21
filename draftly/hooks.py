@@ -44,7 +44,7 @@ add_to_apps_screen = [
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-doctype_js = {"Employee": "public/js/employee.js"}
+doctype_js = {"Employee": "public/js/employee.js", "Company": "public/js/company.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -269,3 +269,10 @@ fixtures = [
 	{"dt": "Workflow State", "filters": [["name", "in", ["Draft", "Pending Approval", "Finalized", "Rejected", "Cancelled"]]]},
 	{"dt": "Workflow Action Master", "filters": [["name", "in", ["Submit for Approval", "Approve", "Reject", "Revise", "Cancel Letter"]]]},
 ]
+
+doc_events = {
+	"Company": {"validate": "draftly.themes.validate_brand_colours"},
+	"Letter": {"validate": "draftly.themes.validate_brand_colours"},
+}
+
+jinja = {"methods": ["draftly.themes.draftly_theme", "draftly.themes.draftly_view"]}

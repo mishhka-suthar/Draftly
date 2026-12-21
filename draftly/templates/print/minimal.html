@@ -1,0 +1,49 @@
+{% include "draftly/templates/print/_fonts.html" %}
+{% include "draftly/templates/print/_content.html" %}
+<style>
+html, body { margin: 0; padding: 0; background: #FFFFFF; }
+.print-format { margin-top: 14mm; margin-right: {{ t.side }}mm; margin-bottom: 12mm; margin-left: {{ t.side }}mm; }
+.in { font-family: {{ t.font_body }}; font-size: {{ t.size }}pt; line-height: {{ t.leading }}; color: #262626; }
+.in p { margin: 0 0 {{ t.gap }}mm 0; }
+.hd { width: 100%; border-collapse: collapse; }
+.hd td { vertical-align: bottom; }
+.logo { height: 14mm; width: auto; }
+.co-name { font-family: {{ t.font_heading }}; font-size: 15pt; font-weight: 600; color: {{ t.c.primary }}; margin: 0; }
+.co-tag { font-size: 7.6pt; color: #5A5F6B; margin: 1mm 0 0 0; }
+.contact { text-align: right; font-size: 7.8pt; line-height: 1.5; color: #5A5F6B; }
+.contact p { margin: 0; }
+.rule { border-bottom: {{ t.rule_mm }}mm solid {{ t.c.primary }}; margin: 3mm 0 5mm 0; height: 0; }
+.meta { width: 100%; border-collapse: collapse; margin-bottom: 4mm; }
+.meta td { vertical-align: top; }
+.lab { font-size: 7pt; letter-spacing: 0.12em; text-transform: uppercase; color: #8A8F9C; margin: 0 0 0.6mm 0; }
+.nm { font-weight: 600; margin: 0; }
+.sub { font-weight: 700; font-size: 10.8pt; color: {{ t.c.primary }}; margin: 0; }
+.body { margin-top: 5mm; }
+.sig { margin-top: 9mm; page-break-inside: avoid; }
+.sig-name { font-weight: 600; margin: 0; }
+.sig-title { font-size: 9pt; color: #5A5F6B; margin: 0; }
+.sig-line { width: 38mm; border-top: 0.35mm solid #262626; margin-bottom: 1.5mm; }
+</style>
+<div class="in">
+  <table class="hd"><tr>
+    <td>{% if v.logo %}<img class="logo" src="{{ v.logo }}" alt="">{% else %}<p class="co-name">{{ v.company_name }}</p>{% endif %}
+        {% if v.tagline %}<p class="co-tag">{{ v.tagline }}</p>{% endif %}</td>
+    <td class="contact">
+      {% if v.phone %}<p>{{ v.phone }}</p>{% endif %}
+      {% for l in v.address %}<p>{{ l }}</p>{% endfor %}
+      {% if v.website %}<p>{{ v.website }}</p>{% endif %}
+    </td>
+  </tr></table>
+  <div class="rule"></div>
+  <table class="meta"><tr>
+    <td><p class="lab">To</p><p class="nm">{{ v.recipient_name }}</p>{% if v.recipient_sub %}<p>{{ v.recipient_sub }}</p>{% endif %}</td>
+    <td style="text-align: right; width: 50mm;"><p class="lab">Date</p><p class="nm">{{ v.date }}</p></td>
+  </tr></table>
+  {% if v.subject %}<p class="lab" style="margin-top: 3mm;">Subject</p><p class="sub">{{ v.subject }}</p>{% endif %}
+  <div class="body letter-text">{{ doc.content }}</div>
+  <div class="sig">
+    <div class="sig-line"></div>
+    <p class="sig-name">{{ v.signatory_name }}</p>
+    <p class="sig-title">{{ v.signatory_title }}</p>
+  </div>
+</div>
