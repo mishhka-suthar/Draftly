@@ -62,3 +62,20 @@ def generate_drafts(prompt, count=3):
 		frappe.throw(_("Could not read drafts from the AI response. Try again."))
 	return drafts
 
+
+
+def chat(system, user, max_tokens=800, timeout=45):
+	"""Plain text completion for design helpers. Raises on any failure so callers can fall back.
+	The key is never logged; error bodies are truncated."""
+	if not AI_API_KEY:
+		raise RuntimeError("AI key not set")
+	r = requests.post(
+		API_URL,
+		headers={"Authorization": f"Bearer {AI_API_KEY}", "content-type": "application/json"},
+		json={"model": MODEL, "max_tokens": max_tokens,
+		      "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]},
+		timeout=timeout,
+	)
+	if r.status_code != 200:
+		raise RuntimeError(f"AI service error {r.status_code}")
+	return (r.json().get("choices") or [{}])[0].get("message", {}).get("content") or ""
