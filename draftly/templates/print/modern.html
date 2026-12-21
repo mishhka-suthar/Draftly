@@ -1,0 +1,60 @@
+{% include "draftly/templates/print/_fonts.html" %}
+{% include "draftly/templates/print/_content.html" %}
+<style>
+html, body { margin: 0; padding: 0; background: #FFFFFF; }
+.print-format { margin-top: 14mm; margin-right: {{ t.side }}mm; margin-bottom: 12mm; margin-left: {{ t.side }}mm; }
+.bnr { position: relative; height: 7mm; background: {{ t.c.primary }}; margin-bottom: 7mm; overflow: hidden; }
+.bnr-acc { position: absolute; top: 0; right: 0; width: 40mm; height: 7mm; background: {{ t.c.accent }}; }
+.bnr-cut { position: absolute; top: 0; right: 40mm; width: 0; height: 0; border-bottom: 7mm solid {{ t.c.accent }}; border-left: 8mm solid transparent; }
+.in { font-family: {{ t.font_body }}; font-size: {{ t.size }}pt; line-height: {{ t.leading }}; color: #262626; }
+.in p { margin: 0 0 {{ t.gap }}mm 0; }
+.hd { width: 100%; border-collapse: collapse; }
+.hd td { vertical-align: middle; }
+.logo { height: 15mm; width: auto; }
+.co-name { font-weight: 700; font-size: 16pt; color: {{ t.c.primary }}; margin: 0; }
+.co-tag { font-size: 7.6pt; color: #5A5F6B; margin: 1mm 0 0 0; }
+.contact { text-align: right; font-size: 7.8pt; line-height: 1.55; color: #3A3F4B; }
+.contact p { margin: 0; }
+.sq { display: inline-block; width: 1.5mm; height: 1.5mm; background: {{ t.c.accent }}; margin-left: 1.6mm; }
+.split { width: 100%; border-collapse: collapse; margin: 4mm 0 5mm 0; }
+.split td { height: {{ t.rule_mm }}mm; padding: 0; font-size: 0; line-height: 0; }
+.meta { width: 100%; border-collapse: collapse; background: {{ t.tint }}; margin-bottom: 4mm; }
+.meta td { padding: 3.2mm 4mm; vertical-align: top; }
+.lab { font-size: 6.8pt; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: {{ t.c.primary }}; margin: 0 0 0.6mm 0; }
+.nm { font-weight: 600; margin: 0; }
+.sub { font-weight: 700; font-size: 11.2pt; color: {{ t.c.primary }}; margin: 0 0 4mm 0; }
+.sub .sq { margin: 0 2mm 0.3mm 0; }
+.sig { margin-top: 11mm; page-break-inside: avoid; }
+.sig-bar { width: 18mm; height: 1.2mm; background: {{ t.c.accent }}; margin-bottom: 2mm; }
+.sig-name { font-weight: 700; margin: 0; color: {{ t.c.primary }}; }
+.sig-title { font-size: 9pt; color: #5A5F6B; margin: 0; }
+.strip { width: 100%; border-collapse: collapse; margin-top: 10mm; background: {{ t.c.primary }}; page-break-inside: avoid; }
+.strip td { padding: 2.6mm 4mm; font-size: 7.6pt; color: #FFFFFF; text-align: center; letter-spacing: 0.03em; }
+</style>
+<div class="in">
+  <div class="bnr"><div class="bnr-cut"></div><div class="bnr-acc"></div></div>
+  <table class="hd"><tr>
+    <td>{% if v.logo %}<img class="logo" src="{{ v.logo }}" alt="">{% else %}<p class="co-name">{{ v.company_name }}</p>{% endif %}
+        {% if v.tagline %}<p class="co-tag">{{ v.tagline }}</p>{% endif %}</td>
+    <td class="contact">
+      {% if v.phone %}<p>{{ v.phone }}<span class="sq"></span></p>{% endif %}
+      {% for l in v.address %}<p>{{ l }}<span class="sq"></span></p>{% endfor %}
+      {% if v.website %}<p>{{ v.website }}<span class="sq"></span></p>{% endif %}
+    </td>
+  </tr></table>
+  <table class="split"><tr><td style="width: 72%; background: {{ t.c.primary }};">&nbsp;</td><td style="width: 28%; background: {{ t.c.accent }};">&nbsp;</td></tr></table>
+  <table class="meta"><tr>
+    <td><p class="lab">To</p><p class="nm">{{ v.recipient_name }}</p>{% if v.recipient_sub %}<p style="margin:0;">{{ v.recipient_sub }}</p>{% endif %}</td>
+    <td style="text-align: right; width: 50mm;"><p class="lab">Date</p><p class="nm">{{ v.date }}</p></td>
+  </tr></table>
+  {% if v.subject %}<p class="sub"><span class="sq"></span>{{ v.subject }}</p>{% endif %}
+  <div class="letter-text">{{ doc.content }}</div>
+  <div class="sig">
+    <div class="sig-bar"></div>
+    <p class="sig-name">{{ v.signatory_name }}</p>
+    <p class="sig-title">{{ v.signatory_title }}</p>
+  </div>
+  {% if t.params.closing_strip == "on" and (v.website or v.phone or v.address) %}
+  <table class="strip"><tr><td>{{ ([v.website, v.phone] + v.address)|select|join("   |   ") }}</td></tr></table>
+  {% endif %}
+</div>

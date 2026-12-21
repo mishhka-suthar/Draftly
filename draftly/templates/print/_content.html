@@ -1,0 +1,10 @@
+<style>
+/* The letter text comes from the editor wrapped in Frappe's .ql-editor, which scrolls and
+   pads by default. Make it flow like normal text so it splits cleanly across pages. */
+.letter-text .ql-editor { overflow: visible !important; height: auto !important; max-height: none !important; padding: 0 !important; font-family: inherit !important; font-size: inherit !important; line-height: inherit !important; color: inherit !important; }
+.letter-text { font-family: inherit; }
+.letter-text p { margin: 0 0 {{ t.gap }}mm 0; text-align: left; }
+.letter-text ul, .letter-text ol { margin: 0 0 {{ t.gap }}mm 0; padding-left: 7mm; }
+.letter-text li { margin: 0 0 1.2mm 0; }
+.in td, .in th { padding: 0; }
+</style>
