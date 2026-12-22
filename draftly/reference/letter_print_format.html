@@ -1,0 +1,8 @@
+{#- Draftly letter print format: picks the layout family and includes its version-controlled template. -#}
+{%- set t = draftly_theme(doc) -%}
+{%- if t.layout == "classic" -%}
+{%- include "draftly/templates/print/classic.html" -%}
+{%- else -%}
+{%- set v = draftly_view(doc) -%}
+{%- include "draftly/templates/print/" ~ t.layout ~ ".html" -%}
+{%- endif -%}

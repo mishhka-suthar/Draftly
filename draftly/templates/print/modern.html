@@ -1,0 +1,90 @@
+{% include "draftly/templates/print/_fonts.html" %}
+{% include "draftly/templates/print/_content.html" %}
+<style>
+html, body { margin: 0; padding: 0; background: #FFFFFF; }
+.print-format { margin-top: 10mm; margin-right: {{ 21 + t.mx }}mm; margin-bottom: 29mm; margin-left: {{ 21 + t.mx }}mm; }
+div.print-format { margin: 0 !important; }
+.in { font-family: {{ t.font_body }}; font-size: {{ t.size }}pt; line-height: {{ t.leading }}; color: #262A34; }
+.in p { margin: 0 0 {{ t.gap }}mm 0; }
+.in td, .in th { padding: 0; }
+.in td.card { padding: 2.4mm 4mm; }
+
+/* Hero: rounded brand block with the logo on a white tile */
+.hero { background: {{ t.c.fill }}; border-radius: 3.2mm; padding: 5mm 7mm; }
+.hero table { width: 100%; border-collapse: collapse; }
+.hero td { vertical-align: middle; }
+.tile { display: inline-block; background: #FFFFFF; border-radius: 2.4mm; padding: 2.2mm 3mm; }
+.tile img { display: block; height: 11mm; width: auto; }
+.hname { font-weight: 800; font-size: 15pt; letter-spacing: -0.01em; color: #FFFFFF; margin: 0; line-height: 1.15; }
+.htag { font-size: 7.4pt; color: rgba(255,255,255,0.82); margin: 1.2mm 0 0 0; line-height: 1.4; }
+.hc { text-align: right; font-size: 7.6pt; line-height: 1.6; color: rgba(255,255,255,0.92); }
+.hc p { margin: 0; }
+.stripe { width: 100%; border-collapse: collapse; margin: 1.4mm 0 4mm 0; }
+.stripe td { height: {{ t.rule_mm * 1.6 }}mm; font-size: 0; line-height: 0; }
+
+/* Detail cards */
+.cards { width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 5mm; }
+.card { background: {{ t.tint }}; border-left: {{ t.rule_mm * 1.2 }}mm solid {{ t.c.accent }}; border-radius: 1.6mm; padding: 2.4mm 4mm; vertical-align: top; }
+.gapc { width: 3mm; }
+.k { font-size: 6.4pt; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; color: {{ t.c.accent_ink }}; margin: 0 0 0.8mm 0; line-height: 1.2; }
+.v { font-weight: 700; font-size: 9.6pt; color: #151922; margin: 0; line-height: 1.3; }
+.vs { font-size: 7.8pt; color: #5E6470; margin: 0.3mm 0 0 0; line-height: 1.35; }
+
+.kick { font-size: 6.6pt; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: {{ t.c.accent_ink }}; margin: 0 0 1.4mm 0; }
+.title { font-weight: 800; font-size: 18pt; line-height: 1.12; letter-spacing: -0.02em; color: {{ t.c.ink }}; margin: 0 0 5.5mm 0; }
+
+.sig { margin-top: 7mm; page-break-inside: avoid; border-left: {{ t.rule_mm * 1.2 }}mm solid {{ t.c.accent }}; padding: 1mm 0 1mm 4mm; }
+.sig-name { font-weight: 800; font-size: 11pt; color: {{ t.c.ink }}; margin: 0; }
+.sig-title { font-size: 8.4pt; color: #5E6470; margin: 0.5mm 0 0 0; }
+.tail { width: 100%; border-collapse: collapse; page-break-inside: avoid; }
+.tail td { padding: 0; }
+.letter-text p, .letter-text li { orphans: 3; widows: 3; }
+.letter-text { padding-right: 12mm; }
+</style>
+
+<div class="in">
+  <div class="hero"><table><tr>
+    <td>{% if v.logo and t.show_logo %}<div class="tile"><img src="{{ v.logo }}" alt=""></div>{% else %}<p class="hname">{{ v.company_name }}</p>{% endif %}</td>
+    <td class="hc">
+      {% if v.logo and t.show_logo %}<p class="hname" style="text-align:right;margin-bottom:1.2mm">{{ v.company_name }}</p>{% endif %}
+      {% if v.tagline %}<p class="htag" style="margin:0 0 1.6mm 0">{{ v.tagline }}</p>{% endif %}
+    </td>
+  </tr></table></div>
+  <table class="stripe"><tr><td style="width:30%;background:{{ t.c.accent }}">&nbsp;</td><td style="width:8%;background:{{ t.c.secondary }}">&nbsp;</td><td style="background:{{ t.tint3 }}">&nbsp;</td></tr></table>
+
+  <table class="cards"><tr>
+    <td class="card"><p class="k">To</p><p class="v">{{ v.recipient_name }}</p>{% if v.recipient_sub %}<p class="vs">{{ v.recipient_sub }}</p>{% endif %}</td>
+    <td class="gapc">&nbsp;</td>
+    <td class="card" style="width:45mm"><p class="k">Date</p><p class="v">{{ v.date }}</p></td>
+    {% if v.ref %}<td class="gapc">&nbsp;</td><td class="card" style="width:38mm"><p class="k">Reference</p><p class="v" style="font-size:8.4pt">{{ v.ref }}</p></td>{% endif %}
+  </tr></table>
+
+  {% if v.subject %}<p class="kick">Subject</p><p class="title">{{ v.subject }}</p>{% endif %}
+  <div class="letter-text">{{ v.content_head }}</div>
+<table class="tail"><tr><td>
+<div class="letter-text">{{ v.content_tail }}</div>
+  {% if v.signatory_name or v.signatory_title %}
+  <div class="sig">
+    <p class="sig-name">{{ v.signatory_name or "&nbsp;"|safe }}</p>
+    <p class="sig-title">{{ v.signatory_title }}</p>
+  </div>
+  {% endif %}
+</td></tr></table>
+</div>
+
+<div id="footer-html" class="visible-pdf">
+  <style>
+    body { margin: 0 !important; padding: 8mm 0 0 0 !important; }
+    .print-format { margin: 0 !important; }
+    .fb { font-family: 'Manrope', Arial, sans-serif; background: {{ t.c.fill }}; border-radius: 2.4mm; padding: 3mm 6mm; }
+    .fb table { width: 100%; border-collapse: collapse; }
+    .fb td { padding: 0; font-size: 7pt; line-height: 1.4; color: rgba(255,255,255,0.92); vertical-align: middle; }
+    .fb .pg { text-align: right; white-space: nowrap; width: 26mm; font-weight: 800; color: #FFFFFF; }
+    .fb i.d { -webkit-transform: rotate(45deg); }
+    .fb i { display: inline-block; width: 1.4mm; height: 1.4mm; background: {{ t.c.accent }}; margin: 0 2mm 0.3mm 2mm; }
+  </style>
+  <div class="fb"><table><tr>
+    <td>{% if t.params.closing_strip == "on" %}{% set parts = ([v.website, v.phone] + v.address)|select|list %}{% for x in parts %}{{ x }}{% if not loop.last %}{% if t.params.ornament == "none" %}&nbsp;&nbsp;&nbsp;{% elif t.params.ornament == "line" %}&nbsp;&nbsp;|&nbsp;&nbsp;{% elif t.params.ornament == "diamond" %}<i class="d"></i>{% else %}<i></i>{% endif %}{% endif %}{% endfor %}{% endif %}</td>
+    <td class="pg"><span class="page"></span> / <span class="topage"></span></td>
+  </tr></table></div>
+</div>

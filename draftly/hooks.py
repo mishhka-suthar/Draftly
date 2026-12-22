@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 app_logo_url = "/assets/draftly/images/draftly-logo.png"
 
@@ -27,7 +27,7 @@ add_to_apps_screen = [
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/draftly/css/draftly.css"
-# app_include_js = "/assets/draftly/js/draftly.js"
+app_include_js = "draftly.bundle.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/draftly/css/draftly.css"
@@ -44,7 +44,11 @@ add_to_apps_screen = [
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+	"Employee": "public/js/employee.js",
+	"Company": "public/js/company.js",
+	"Letter": "public/js/letter_design.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -257,3 +261,27 @@ after_install = "draftly.install.after_install"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+has_permission = {
+	"Letter": "draftly.draftly.doctype.letter.letter.has_permission",
+}
+
+fixtures = [
+	{"dt": "Role", "filters": [["name", "in", ["Draftly User", "Draftly Approver", "Draftly Manager"]]]},
+	{"dt": "Workflow", "filters": [["name", "=", "Letter Approval"]]},
+	{
+		"dt": "Workflow State",
+		"filters": [["name", "in", ["Draft", "Pending Approval", "Finalized", "Rejected", "Cancelled"]]],
+	},
+	{
+		"dt": "Workflow Action Master",
+		"filters": [["name", "in", ["Submit for Approval", "Approve", "Reject", "Revise", "Cancel Letter"]]],
+	},
+]
+
+doc_events = {
+	"Company": {"validate": "draftly.themes.validate_brand_colours"},
+	"Letter": {"validate": "draftly.themes.validate_brand_colours"},
+}
+
+jinja = {"methods": ["draftly.themes.draftly_theme", "draftly.themes.draftly_view"]}
