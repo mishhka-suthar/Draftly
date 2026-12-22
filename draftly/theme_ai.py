@@ -2,6 +2,7 @@
 words are sent. Never letter content, employee data or the logo. The AI returns parameter values
 from fixed lists; everything is validated and anything else is discarded. Any failure falls back to
 built-in presets, so printing never depends on the AI service."""
+
 import hashlib
 import json
 import re
@@ -11,7 +12,12 @@ from frappe import _
 
 from draftly import ai
 from draftly.themes import (
-	DEFAULT_PALETTE, PRESETS, VOCAB, get_brand_colours, normalise_hex, resolve_theme,
+	DEFAULT_PALETTE,
+	PRESETS,
+	VOCAB,
+	get_brand_colours,
+	normalise_hex,
+	resolve_theme,
 )
 
 FAMILIES = ("minimal", "modern", "elegant")
@@ -102,14 +108,14 @@ def design_options(company=None, letter_type=None, refresh=0):
 			source = "ai"
 			cache.set_value(key, configs, expires_in_sec=CACHE_DAYS * 86400)
 		except Exception as e:
-			frappe.log_error(title="Draftly theme AI fallback", message=type(e).__name__ + ": " + str(e)[:200])
+			frappe.log_error(
+				title="Draftly theme AI fallback", message=type(e).__name__ + ": " + str(e)[:200]
+			)
 			configs, source = _fallback(), "preset"
 	return {
 		"source": source,
 		"colours": colours,
-		"options": [
-			{"key": f, "label": LABELS[f], "layout": f, "params": configs[f]} for f in FAMILIES
-		],
+		"options": [{"key": f, "label": LABELS[f], "layout": f, "params": configs[f]} for f in FAMILIES],
 	}
 
 

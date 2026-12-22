@@ -433,11 +433,11 @@ html, body {
         <p class="meta-name">{{ recipient_name }}</p>
         {% if recipient_sub %}<p>{{ recipient_sub }}</p>{% endif %}
       </div>
-     <div class="meta-block meta-date"> 
-  <span class="meta-label">Date</span> 
-  <p class="meta-name"> 
+     <div class="meta-block meta-date">
+  <span class="meta-label">Date</span>
+  <p class="meta-name">
     {{ frappe.utils.formatdate(doc.creation, "dd MMMM yyyy") }}
-  </p> 
+  </p>
 </div>
     </section>
 
@@ -450,7 +450,7 @@ html, body {
 
     <!-- BODY -->
     <main class="letter-body">
-      
+
 
       {{ doc.content }}
     </main>

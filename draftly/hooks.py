@@ -44,7 +44,11 @@ app_include_js = "draftly.bundle.js"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-doctype_js = {"Employee": "public/js/employee.js", "Company": "public/js/company.js", "Letter": "public/js/letter_design.js"}
+doctype_js = {
+	"Employee": "public/js/employee.js",
+	"Company": "public/js/company.js",
+	"Letter": "public/js/letter_design.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -258,7 +262,6 @@ after_install = "draftly.install.after_install"
 # ignore_translatable_strings_from = []
 
 
-
 has_permission = {
 	"Letter": "draftly.draftly.doctype.letter.letter.has_permission",
 }
@@ -266,8 +269,14 @@ has_permission = {
 fixtures = [
 	{"dt": "Role", "filters": [["name", "in", ["Draftly User", "Draftly Approver", "Draftly Manager"]]]},
 	{"dt": "Workflow", "filters": [["name", "=", "Letter Approval"]]},
-	{"dt": "Workflow State", "filters": [["name", "in", ["Draft", "Pending Approval", "Finalized", "Rejected", "Cancelled"]]]},
-	{"dt": "Workflow Action Master", "filters": [["name", "in", ["Submit for Approval", "Approve", "Reject", "Revise", "Cancel Letter"]]]},
+	{
+		"dt": "Workflow State",
+		"filters": [["name", "in", ["Draft", "Pending Approval", "Finalized", "Rejected", "Cancelled"]]],
+	},
+	{
+		"dt": "Workflow Action Master",
+		"filters": [["name", "in", ["Submit for Approval", "Approve", "Reject", "Revise", "Cancel Letter"]]],
+	},
 ]
 
 doc_events = {

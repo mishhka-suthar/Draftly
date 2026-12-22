@@ -1,8 +1,8 @@
 import json
+import unittest
 from unittest.mock import patch
 
 import frappe
-import unittest
 
 from draftly import theme_ai
 from draftly.themes import PRESETS, VOCAB
@@ -16,17 +16,19 @@ class TestThemeAI(unittest.TestCase):
 	def setUp(self):
 		frappe.set_user("Administrator")
 		self.co = _company()
-		frappe.cache().delete_value(f"draftly_theme_ai:Administrator")
+		frappe.cache().delete_value("draftly_theme_ai:Administrator")
 
 	def _opts(self, **kw):
 		return theme_ai.design_options(self.co, "Test Letter " + frappe.generate_hash(length=6), **kw)
 
 	def test_valid_ai_response_is_used_and_cached(self):
-		reply = json.dumps({
-			"minimal": {"density": "airy", "rule": "thin", "ornament": "line"},
-			"modern": {"density": "compact", "rule": "bold", "ornament": "square", "closing_strip": "on"},
-			"elegant": {"density": "airy", "rule": "medium", "ornament": "diamond"},
-		})
+		reply = json.dumps(
+			{
+				"minimal": {"density": "airy", "rule": "thin", "ornament": "line"},
+				"modern": {"density": "compact", "rule": "bold", "ornament": "square", "closing_strip": "on"},
+				"elegant": {"density": "airy", "rule": "medium", "ornament": "diamond"},
+			}
+		)
 		lt = "Cache Test " + frappe.generate_hash(length=6)
 		with patch("draftly.ai.chat", return_value=reply) as m:
 			a = theme_ai.design_options(self.co, lt)
@@ -38,10 +40,18 @@ class TestThemeAI(unittest.TestCase):
 		self.assertEqual(a["options"][0]["params"]["density"], "airy")
 
 	def test_hostile_values_are_discarded(self):
-		reply = json.dumps({
-			"minimal": {"font_pair": "<script>", "density": "airy; x", "rule": "url(http://x)", "ornament": 5},
-			"modern": "not an object", "elegant": {"font_pair": "serif", "evil": "<b>"},
-		})
+		reply = json.dumps(
+			{
+				"minimal": {
+					"font_pair": "<script>",
+					"density": "airy; x",
+					"rule": "url(http://x)",
+					"ornament": 5,
+				},
+				"modern": "not an object",
+				"elegant": {"font_pair": "serif", "evil": "<b>"},
+			}
+		)
 		with patch("draftly.ai.chat", return_value=reply):
 			r = self._opts()
 		for o in r["options"]:
@@ -77,16 +87,32 @@ class TestThemeAI(unittest.TestCase):
 		m.assert_not_called()
 
 	def test_palette_validation(self):
-		with patch("draftly.ai.chat", return_value='{"primary":"#112244","secondary":"#88AACC","accent":"#C99A3D"}'):
+		with patch(
+			"draftly.ai.chat", return_value='{"primary":"#112244","secondary":"#88AACC","accent":"#C99A3D"}'
+		):
 			self.assertEqual(theme_ai.suggest_palette("calm blue")["source"], "ai")
-		for bad in ('{"primary":"#FFFFFF","secondary":"#000000","accent":"#C99A3D"}', '{"primary":"red"}', "nope"):
+		for bad in (
+			'{"primary":"#FFFFFF","secondary":"#000000","accent":"#C99A3D"}',
+			'{"primary":"red"}',
+			"nope",
+		):
 			with patch("draftly.ai.chat", return_value=bad):
 				self.assertEqual(theme_ai.suggest_palette("x")["source"], "default")
 
 	def test_theme_doctype_validates_and_single_default(self):
 		def mk(default, cfg):
-			return frappe.get_doc({"doctype": "Letter Theme", "theme_name": "T", "company": self.co, "theme_type": "Custom",
-				"layout": "modern", "is_default": default, "config": json.dumps(cfg)}).insert()
+			return frappe.get_doc(
+				{
+					"doctype": "Letter Theme",
+					"theme_name": "T",
+					"company": self.co,
+					"theme_type": "Custom",
+					"layout": "modern",
+					"is_default": default,
+					"config": json.dumps(cfg),
+				}
+			).insert()
+
 		a = mk(1, {"density": "airy", "evil": "x", "rule": "zzz"})
 		self.assertEqual(json.loads(a.config)["density"], "airy")
 		self.assertNotIn("evil", json.loads(a.config))
@@ -95,8 +121,15 @@ class TestThemeAI(unittest.TestCase):
 		self.assertEqual(frappe.db.get_value("Letter Theme", a.name, "is_default"), 0)
 		self.assertEqual(frappe.db.get_value("Letter Theme", b.name, "is_default"), 1)
 		with self.assertRaises(frappe.ValidationError):
-			frappe.get_doc({"doctype": "Letter Theme", "theme_name": "X", "company": self.co, "theme_type": "Custom",
-				"layout": "classic"}).insert()
+			frappe.get_doc(
+				{
+					"doctype": "Letter Theme",
+					"theme_name": "X",
+					"company": self.co,
+					"theme_type": "Custom",
+					"layout": "classic",
+				}
+			).insert()
 
 	def test_permissions(self):
 		frappe.set_user("Guest")

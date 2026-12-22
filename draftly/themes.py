@@ -56,7 +56,7 @@ def _hex(rgb):
 
 
 def _distance(a, b):
-	return sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5
+	return sum((x - y) ** 2 for x, y in zip(a, b, strict=True)) ** 0.5
 
 
 def extract_palette(image_bytes):
@@ -73,7 +73,7 @@ def extract_palette(image_bytes):
 	for r, g, b, a in img.getdata():
 		if a < 200:
 			continue
-		h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+		_h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
 		if v > 0.94 and s < 0.12:  # background white
 			continue
 		pixels.append((r, g, b))
@@ -89,7 +89,7 @@ def extract_palette(image_bytes):
 	cands = []
 	for count, idx in counts:
 		rgb = tuple(pal[idx * 3 : idx * 3 + 3])
-		h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in rgb))
+		_h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in rgb))
 		cands.append({"rgb": rgb, "count": count, "s": s, "v": v})
 
 	chosen = []
@@ -105,7 +105,11 @@ def extract_palette(image_bytes):
 	rest = sorted(chosen[1:], key=lambda c: c["s"], reverse=True)
 	accent = rest[0] if rest else primary
 	secondary = rest[1] if len(rest) > 1 else primary
-	return {"primary": _hex(primary["rgb"]), "secondary": _hex(secondary["rgb"]), "accent": _hex(accent["rgb"])}
+	return {
+		"primary": _hex(primary["rgb"]),
+		"secondary": _hex(secondary["rgb"]),
+		"accent": _hex(accent["rgb"]),
+	}
 
 
 def _logo_bytes(company):
@@ -153,8 +157,11 @@ def validate_brand_colours(doc, method=None):
 			continue
 		clean = normalise_hex(value)
 		if not clean:
-			frappe.throw(_("{0}: '{1}' is not a valid colour. Use a HEX code such as #1A2A5E.").format(
-				frappe.bold(doc.meta.get_label(fieldname)), frappe.utils.escape_html(str(value))[:20]))
+			frappe.throw(
+				_("{0}: '{1}' is not a valid colour. Use a HEX code such as #1A2A5E.").format(
+					frappe.bold(doc.meta.get_label(fieldname)), frappe.utils.escape_html(str(value))[:20]
+				)
+			)
 		doc.set(fieldname, clean)
 
 
@@ -171,9 +178,21 @@ LAYOUTS = ("classic", "minimal", "modern", "elegant")
 # Each family has its own typography, chosen for that design; the AI/editor only picks the
 # options below, so there is no way to inject fonts, CSS or markup.
 FAMILY_FONTS = {
-	"minimal": {"heading": "'Inter', Arial, sans-serif", "body": "'Inter', Arial, sans-serif", "label": "'Inter', Arial, sans-serif"},
-	"modern": {"heading": "'Manrope', Arial, sans-serif", "body": "'Manrope', Arial, sans-serif", "label": "'Manrope', Arial, sans-serif"},
-	"elegant": {"heading": "'Playfair Display', Georgia, serif", "body": "'Lora', Georgia, serif", "label": "'Cormorant Garamond', Georgia, serif"},
+	"minimal": {
+		"heading": "'Inter', Arial, sans-serif",
+		"body": "'Inter', Arial, sans-serif",
+		"label": "'Inter', Arial, sans-serif",
+	},
+	"modern": {
+		"heading": "'Manrope', Arial, sans-serif",
+		"body": "'Manrope', Arial, sans-serif",
+		"label": "'Manrope', Arial, sans-serif",
+	},
+	"elegant": {
+		"heading": "'Playfair Display', Georgia, serif",
+		"body": "'Lora', Georgia, serif",
+		"label": "'Cormorant Garamond', Georgia, serif",
+	},
 }
 VOCAB = {
 	"density": ("compact", "normal", "airy"),
@@ -194,9 +213,33 @@ DENSITY = {  # body size (pt), line height, paragraph gap (mm)
 RULE_MM = {"thin": 0.35, "medium": 0.7, "bold": 1.2}
 
 PRESETS = {
-	"minimal": {"density": "normal", "rule": "medium", "ornament": "line", "closing_strip": "on", "text_size": "normal", "margins": "normal", "logo": "show"},
-	"modern": {"density": "normal", "rule": "bold", "ornament": "square", "closing_strip": "on", "text_size": "normal", "margins": "normal", "logo": "show"},
-	"elegant": {"density": "normal", "rule": "thin", "ornament": "diamond", "closing_strip": "on", "text_size": "normal", "margins": "normal", "logo": "show"},
+	"minimal": {
+		"density": "normal",
+		"rule": "medium",
+		"ornament": "line",
+		"closing_strip": "on",
+		"text_size": "normal",
+		"margins": "normal",
+		"logo": "show",
+	},
+	"modern": {
+		"density": "normal",
+		"rule": "bold",
+		"ornament": "square",
+		"closing_strip": "on",
+		"text_size": "normal",
+		"margins": "normal",
+		"logo": "show",
+	},
+	"elegant": {
+		"density": "normal",
+		"rule": "thin",
+		"ornament": "diamond",
+		"closing_strip": "on",
+		"text_size": "normal",
+		"margins": "normal",
+		"logo": "show",
+	},
 	"classic": {},
 }
 
@@ -211,6 +254,7 @@ def _lum(hex_colour):
 	def ch(v):
 		v /= 255
 		return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+
 	r, g, b = (ch(int(hex_colour[i : i + 2], 16)) for i in (1, 3, 5))
 	return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
@@ -222,7 +266,7 @@ def _contrast_white(hex_colour):
 def _legible(hex_colour, ratio=4.5):
 	"""Darken a colour until white text on it (or it as text on white) reaches the contrast ratio."""
 	rgb = [int(hex_colour[i : i + 2], 16) for i in (1, 3, 5)]
-	for _ in range(40):
+	for _attempt in range(40):
 		cur = _hex(tuple(rgb))
 		if _contrast_white(cur) >= ratio:
 			return cur
@@ -249,16 +293,28 @@ def resolve_theme(layout, params=None, colours=None):
 	colours["ink"] = _legible(colours["primary"], 7)
 	colours["fill"] = _legible(colours["primary"], 4.5)
 	colours["accent_ink"] = _legible(colours["accent"], 4.5)
-	theme = {"layout": layout, "params": clean, "c": colours,
-	         "tint": _mix(colours["fill"], 94), "tint2": _mix(colours["accent"], 80), "tint3": _mix(colours["fill"], 88)}
+	theme = {
+		"layout": layout,
+		"params": clean,
+		"c": colours,
+		"tint": _mix(colours["fill"], 94),
+		"tint2": _mix(colours["accent"], 80),
+		"tint3": _mix(colours["fill"], 88),
+	}
 	if layout != "classic":
 		fonts = FAMILY_FONTS[layout]
 		size, leading, gap = DENSITY[clean["density"]]
 		size += TEXT_SIZE_PT[clean["text_size"]]
 		theme.update(
-			mx=MARGIN_MM[clean["margins"]], show_logo=clean["logo"] == "show",
-			font_heading=fonts["heading"], font_body=fonts["body"], font_label=fonts["label"],
-			size=size, leading=leading, gap=gap, rule_mm=RULE_MM[clean["rule"]],
+			mx=MARGIN_MM[clean["margins"]],
+			show_logo=clean["logo"] == "show",
+			font_heading=fonts["heading"],
+			font_body=fonts["body"],
+			font_label=fonts["label"],
+			size=size,
+			leading=leading,
+			gap=gap,
+			rule_mm=RULE_MM[clean["rule"]],
 		)
 	return theme
 
@@ -303,8 +359,15 @@ def draftly_theme(doc):
 def has_branding(company, letter=None):
 	"""True when this letter or its company has at least one brand colour set."""
 	letter = letter or {}
-	row = frappe.db.get_value("Company", company, list(COMPANY_FIELDS.values()), as_dict=True) if company else {}
-	return any(normalise_hex(letter.get(LETTER_FIELDS[k])) or normalise_hex((row or {}).get(COMPANY_FIELDS[k])) for k in KEYS)
+	row = (
+		frappe.db.get_value("Company", company, list(COMPANY_FIELDS.values()), as_dict=True)
+		if company
+		else {}
+	)
+	return any(
+		normalise_hex(letter.get(LETTER_FIELDS[k])) or normalise_hex((row or {}).get(COMPANY_FIELDS[k]))
+		for k in KEYS
+	)
 
 
 @frappe.whitelist()
@@ -325,7 +388,11 @@ def get_design_dialog_data(letter):
 		"category": doc.get("category") or "",
 		"has_branding": has_branding(company, doc),
 		"colours": get_brand_colours(company, doc),
-		"current": {"layout": doc.get("design_layout") or "", "params": _parse_params(doc.get("design_params")), "theme": doc.get("design_theme") or ""},
+		"current": {
+			"layout": doc.get("design_layout") or "",
+			"params": _parse_params(doc.get("design_params")),
+			"theme": doc.get("design_theme") or "",
+		},
 		"custom_themes": custom,
 	}
 
@@ -357,7 +424,7 @@ def set_letter_colours(letter, primary, secondary, accent):
 	vals = [normalise_hex(v) for v in (primary, secondary, accent)]
 	if not all(vals):
 		frappe.throw(_("Enter colours as 6-digit HEX codes, for example #101A46."))
-	doc.db_set(dict(zip(LETTER_FIELDS.values(), vals)), update_modified=False)
+	doc.db_set(dict(zip(LETTER_FIELDS.values(), vals, strict=True)), update_modified=False)
 	return get_brand_colours(doc.company, doc)
 
 
@@ -387,18 +454,29 @@ def draftly_view(doc):
 	"""Company, recipient and signatory details for the non-Classic layouts."""
 	company = doc.get("company") or frappe.db.get_default("company")
 	co = (
-		frappe.db.get_value("Company", company, ["company_logo", "website", "phone_no", "company_description"], as_dict=True)
+		frappe.db.get_value(
+			"Company", company, ["company_logo", "website", "phone_no", "company_description"], as_dict=True
+		)
 		if company
 		else None
 	) or {}
-	link = frappe.get_all(
-		"Dynamic Link",
-		filters={"link_doctype": "Company", "link_name": company, "parenttype": "Address"},
-		fields=["parent"],
-		limit=1,
-	) if company else []
+	link = (
+		frappe.get_all(
+			"Dynamic Link",
+			filters={"link_doctype": "Company", "link_name": company, "parenttype": "Address"},
+			fields=["parent"],
+			limit=1,
+		)
+		if company
+		else []
+	)
 	addr = (
-		frappe.db.get_value("Address", link[0].parent, ["address_line1", "address_line2", "city", "state", "pincode"], as_dict=True)
+		frappe.db.get_value(
+			"Address",
+			link[0].parent,
+			["address_line1", "address_line2", "city", "state", "pincode"],
+			as_dict=True,
+		)
 		if link
 		else None
 	) or {}
@@ -424,7 +502,9 @@ def draftly_view(doc):
 		content_head=split_tail(tidy_content(doc.get("content")))[0],
 		content_tail=split_tail(tidy_content(doc.get("content")))[1],
 		signatory_name=e(doc.get("signatory_name") or ""),
-		signatory_title=e("" if doc.get("hide_signatory") else (doc.get("signatory_designation") or "Authorised Signatory")),
+		signatory_title=e(
+			"" if doc.get("hide_signatory") else (doc.get("signatory_designation") or "Authorised Signatory")
+		),
 	)
 
 
@@ -439,11 +519,23 @@ def save_custom_theme(company, theme_name, layout, params=None, make_default=0):
 		frappe.throw(_("Company {0} does not exist.").format(company))
 	if frappe.db.exists("Letter Theme", {"company": company, "theme_name": theme_name}):
 		frappe.throw(_("A theme named {0} already exists for this company.").format(theme_name))
-	doc = frappe.get_doc({
-		"doctype": "Letter Theme", "theme_name": theme_name, "company": company, "theme_type": "Custom",
-		"layout": layout, "config": json.dumps(_parse_params(params)), "is_default": 1 if int(make_default or 0) else 0,
-	}).insert()
-	return {"name": doc.name, "theme_name": doc.theme_name, "layout": doc.layout, "params": json.loads(doc.config)}
+	doc = frappe.get_doc(
+		{
+			"doctype": "Letter Theme",
+			"theme_name": theme_name,
+			"company": company,
+			"theme_type": "Custom",
+			"layout": layout,
+			"config": json.dumps(_parse_params(params)),
+			"is_default": 1 if int(make_default or 0) else 0,
+		}
+	).insert()
+	return {
+		"name": doc.name,
+		"theme_name": doc.theme_name,
+		"layout": doc.layout,
+		"params": json.loads(doc.config),
+	}
 
 
 PREVIEW_TTL = 600  # seconds a rendered preview PDF is reused
@@ -460,17 +552,31 @@ def _preview_bytes(letter, layout, params):
 	layout = layout if layout in LAYOUTS else "classic"
 	theme = resolve_theme(layout, _parse_params(params), get_brand_colours(doc.get("company"), doc))
 	company_mod = frappe.db.get_value("Company", doc.get("company"), "modified") if doc.get("company") else ""
-	raw = json.dumps([doc.name, str(doc.modified), str(company_mod), layout, theme["params"], theme["c"],
-		doc.get("signatory"), doc.get("hide_signatory")], sort_keys=True, default=str)
+	raw = json.dumps(
+		[
+			doc.name,
+			str(doc.modified),
+			str(company_mod),
+			layout,
+			theme["params"],
+			theme["c"],
+			doc.get("signatory"),
+			doc.get("hide_signatory"),
+		],
+		sort_keys=True,
+		default=str,
+	)
 	key = "draftly_preview:" + hashlib.sha256(raw.encode()).hexdigest()
 	pdf = frappe.cache().get_value(key)
 	if not pdf:
 		prev = (frappe.form_dict.get("draftly_layout"), frappe.form_dict.get("draftly_params"))
 		frappe.form_dict.update({"draftly_layout": layout, "draftly_params": json.dumps(theme["params"])})
 		try:
-			pdf = frappe.get_print("Letter", doc.name, "Letter Print Format", doc=doc, as_pdf=True, no_letterhead=1)
+			pdf = frappe.get_print(
+				"Letter", doc.name, "Letter Print Format", doc=doc, as_pdf=True, no_letterhead=1
+			)
 		finally:
-			for k, v in zip(("draftly_layout", "draftly_params"), prev):
+			for k, v in zip(("draftly_layout", "draftly_params"), prev, strict=True):
 				frappe.form_dict.pop(k, None) if v is None else frappe.form_dict.update({k: v})
 		frappe.cache().set_value(key, pdf, expires_in_sec=PREVIEW_TTL)
 	return key, pdf

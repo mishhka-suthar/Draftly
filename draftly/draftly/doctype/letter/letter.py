@@ -7,7 +7,6 @@ from frappe.model.document import Document
 
 from draftly.draftly.rendering import EMPTY_PLACEHOLDER
 
-
 CHECKED_STATES = ("Pending Approval", "Finalized")
 
 
@@ -29,9 +28,9 @@ class Letter(Document):
 		roles = frappe.get_roles(user) if user else []
 		if not {"Draftly Approver", "System Manager"} & set(roles):
 			frappe.throw(
-				_("{0} cannot sign letters: the Employee needs a linked user with the Draftly Approver role.").format(
-					frappe.bold(self.signatory)
-				)
+				_(
+					"{0} cannot sign letters: the Employee needs a linked user with the Draftly Approver role."
+				).format(frappe.bold(self.signatory))
 			)
 
 	def validate_template_rules(self):
@@ -45,30 +44,37 @@ class Letter(Document):
 				value = self.get(fieldname)
 				if value and frappe.utils.getdate(value) < today:
 					frappe.throw(
-						_("{0} is in the past. The template {1} does not allow past dates, so this letter cannot be submitted.").format(
+						_(
+							"{0} is in the past. The template {1} does not allow past dates, so this letter cannot be submitted."
+						).format(
 							frappe.bold(self.meta.get_label(fieldname)), frappe.bold(self.letter_template)
 						)
 					)
 		if not self.hide_signatory and not self.signatory:
 			frappe.throw(
-				_("Select a Signatory. The template {0} prints the signatory, so the letter cannot be submitted without one.").format(
-					frappe.bold(self.letter_template)
-				)
+				_(
+					"Select a Signatory. The template {0} prints the signatory, so the letter cannot be submitted without one."
+				).format(frappe.bold(self.letter_template))
 			)
 
 	def validate_content(self):
-		if self.status in CHECKED_STATES and not frappe.utils.strip_html(self.content or "").replace("&nbsp;", " ").strip():
+		if (
+			self.status in CHECKED_STATES
+			and not frappe.utils.strip_html(self.content or "").replace("&nbsp;", " ").strip()
+		):
 			frappe.throw(_("The letter content is empty. Add the content before sending it for approval."))
 
 		if self.status in CHECKED_STATES and self.content and EMPTY_PLACEHOLDER in self.content:
 			frappe.throw(
-				_("This letter still has unfilled {0} placeholders. Fill in the missing details before sending it for approval.").format(
-					frappe.bold(EMPTY_PLACEHOLDER)
-				)
+				_(
+					"This letter still has unfilled {0} placeholders. Fill in the missing details before sending it for approval."
+				).format(frappe.bold(EMPTY_PLACEHOLDER))
 			)
 
 		if self.status in CHECKED_STATES and self.exit_clearance_status == "Pending":
-			frappe.throw(_("Exit clearance is still Pending. Complete it before sending this letter for approval."))
+			frappe.throw(
+				_("Exit clearance is still Pending. Complete it before sending this letter for approval.")
+			)
 
 	def before_submit(self):
 		if self.status != "Finalized":
@@ -84,11 +90,17 @@ class Letter(Document):
 		try:
 			pf = frappe.db.get_value("Print Format", "Letter Print Format", "name")
 			out = frappe.attach_print("Letter", self.name, print_format=pf, file_name=self.name)
-			f = frappe.get_doc({
-				"doctype": "File", "file_name": out["fname"], "content": out["fcontent"],
-				"attached_to_doctype": "Letter", "attached_to_name": self.name,
-				"attached_to_field": "issued_pdf", "is_private": 1,
-			}).insert(ignore_permissions=True)
+			f = frappe.get_doc(
+				{
+					"doctype": "File",
+					"file_name": out["fname"],
+					"content": out["fcontent"],
+					"attached_to_doctype": "Letter",
+					"attached_to_name": self.name,
+					"attached_to_field": "issued_pdf",
+					"is_private": 1,
+				}
+			).insert(ignore_permissions=True)
 			self.db_set("issued_pdf", f.file_url)
 		except Exception:
 			frappe.log_error(title=f"Draftly: PDF archive failed for {self.name}")
@@ -96,7 +108,9 @@ class Letter(Document):
 	def before_print(self, settings=None):
 		if self.status != "Finalized":
 			frappe.throw(
-				_("Letter {0} can only be printed or downloaded after its status is set to Finalized.").format(self.name),
+				_(
+					"Letter {0} can only be printed or downloaded after its status is set to Finalized."
+				).format(self.name),
 				frappe.PermissionError,
 			)
 

@@ -51,9 +51,7 @@ def is_empty(value):
 def to_template_value(value, fieldtype=None):
 	if is_empty(value):
 		return EMPTY_PLACEHOLDER
-	if fieldtype == "Date" or (
-		isinstance(value, datetime.date) and not isinstance(value, datetime.datetime)
-	):
+	if fieldtype == "Date" or (isinstance(value, datetime.date) and not isinstance(value, datetime.datetime)):
 		date = getdate(value)
 		return LetterDate(date.year, date.month, date.day)
 	if isinstance(value, str):
@@ -89,7 +87,6 @@ def build_context(letter):
 				values[field] = employee[source]
 
 	values.update(letter)
-
 
 	if values.get("reports_to"):
 		values["reports_to"] = (

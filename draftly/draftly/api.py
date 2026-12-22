@@ -32,7 +32,9 @@ def _clean_phone(raw):
 	if len(digits) == 10:
 		digits = COUNTRY_CODE + digits
 	if not (len(digits) == 12 and digits.startswith(COUNTRY_CODE) and digits[2] in "6789"):
-		frappe.throw(_("The Mobile field (Employee > Address & Contacts) is empty or not a valid 10-digit number."))
+		frappe.throw(
+			_("The Mobile field (Employee > Address & Contacts) is empty or not a valid 10-digit number.")
+		)
 	return digits
 
 
@@ -77,7 +79,13 @@ def download_letter(token=None):
 	row = frappe.db.get_value(
 		"Letter", {"share_token": token}, ["name", "share_expiry", "status", "docstatus"], as_dict=True
 	)
-	if not row or row.docstatus != 1 or row.status != "Finalized" or not row.share_expiry or get_datetime(row.share_expiry) < now_datetime():
+	if (
+		not row
+		or row.docstatus != 1
+		or row.status != "Finalized"
+		or not row.share_expiry
+		or get_datetime(row.share_expiry) < now_datetime()
+	):
 		raise frappe.PermissionError
 	# token verified: render the PDF without the visitor's permissions
 	pf = frappe.db.get_value("Print Format", "Letter Print Format", "name")
