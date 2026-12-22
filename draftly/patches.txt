@@ -10,3 +10,7 @@ draftly.patches.create_brand_fields
 draftly.patches.use_layout_dispatcher
 draftly.patches.add_extract_colours_button
 draftly.patches.add_print_design_fields
+draftly.patches.setup_dashboard
+draftly.patches.set_sidebar_icons
+draftly.patches.set_sidebar_icons_v2
+draftly.patches.add_sidebar_entries

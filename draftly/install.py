@@ -8,6 +8,9 @@ PRINT_FORMAT = "Letter Print Format"
 def after_install():
 	create_print_format()
 	create_brand_fields()
+	from draftly.dashboard_setup import setup_dashboard
+
+	setup_dashboard()
 
 
 def create_brand_fields():
