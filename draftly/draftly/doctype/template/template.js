@@ -56,6 +56,7 @@ frappe.ui.form.on("Template", {
 				},
 			});
 			d.show();
+			d.$wrapper.addClass("draftly-dialog");
 		});
 	},
 });

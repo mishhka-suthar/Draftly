@@ -26,7 +26,7 @@ add_to_apps_screen = [
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/draftly/css/draftly.css"
+app_include_css = "draftly.bundle.css"
 app_include_js = "draftly.bundle.js"
 
 # include js, css files in header of web template

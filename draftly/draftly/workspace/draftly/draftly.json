@@ -1,15 +1,32 @@
 {
  "app": "draftly",
- "charts": [],
- "content": "[{\"id\":\"IrOt5HZhhB\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Welcome to the Draftly workspace</span>\",\"col\":12}},{\"id\":\"LGsl0jTRil\",\"type\":\"paragraph\",\"data\":{\"text\":\"Click on \\n\\t\\t\\t\\n\\t\\t\\t\\n\\t\\t to edit\",\"col\":12}},{\"id\":\"VKuV-HDh-L\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Letter Category\",\"col\":3}},{\"id\":\"LBtTkwx-2X\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Letter\",\"col\":3}},{\"id\":\"5dO8LvLx9M\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Template Maker\",\"col\":3}}]",
+ "charts": [
+  {
+   "doctype": "Workspace Chart",
+   "chart_name": "Letters Issued per Month",
+   "label": "Letters Issued per Month"
+  },
+  {
+   "doctype": "Workspace Chart",
+   "chart_name": "Letters by Status",
+   "label": "Letters by Status"
+  }
+ ],
+ "content": "[{\"id\": \"HBNOMXGUeW\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Draftly Hero\", \"col\": 12}}, {\"id\": \"HlhPJMiaIV\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"c8SJebfuhz\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>At a glance</b></span>\", \"col\": 12}}, {\"id\": \"3hx8188NYz\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Letters in Draft\", \"col\": 3}}, {\"id\": \"YZZHYGntIM\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Awaiting My Approval\", \"col\": 3}}, {\"id\": \"vVnC2LE0XN\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Finalized Letters\", \"col\": 3}}, {\"id\": \"SItfhAovQu\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Issued This Month\", \"col\": 3}}, {\"id\": \"028AdhT8M4\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"XUy42DRkKL\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Activity</b></span>\", \"col\": 12}}, {\"id\": \"AuZTm7i2Fa\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Letters Issued per Month\", \"col\": 6}}, {\"id\": \"6Hr5u0Ax4f\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Letters by Status\", \"col\": 6}}, {\"id\": \"fwm4ejCdBR\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cC7uLWVn8b\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Jump to</b></span>\", \"col\": 12}}, {\"id\": \"98pYAvWiGl\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Letters\", \"col\": 3}}, {\"id\": \"9XUmkUafRu\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Template Maker\", \"col\": 3}}, {\"id\": \"77z2zujLob\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Letter Categories\", \"col\": 3}}, {\"id\": \"mciyXpBL5Z\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Letter Designs\", \"col\": 3}}, {\"id\": \"S6C1Yhj07L\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"52IMS7KxDV\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Recent letters</b></span>\", \"col\": 12}}, {\"id\": \"DFsJiK1cJk\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Recent Letters\", \"col\": 12}}]",
  "creation": "2026-07-08 18:35:47.860266",
- "custom_blocks": [],
+ "custom_blocks": [
+  {
+   "doctype": "Workspace Custom Block",
+   "custom_block_name": "Draftly Hero",
+   "label": "Draftly Hero"
+  }
+ ],
  "docstatus": 0,
  "doctype": "Workspace",
  "hide_custom": 0,
  "icon": "file",
  "idx": 0,
- "indicator_color": "green",
+ "indicator_color": "blue",
  "is_hidden": 0,
  "label": "Draftly",
  "link_type": "DocType",
@@ -18,23 +35,53 @@
  "modified_by": "Administrator",
  "module": "Draftly",
  "name": "Draftly",
- "number_cards": [],
+ "number_cards": [
+  {
+   "doctype": "Workspace Number Card",
+   "number_card_name": "Letters in Draft",
+   "label": "Letters in Draft"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "number_card_name": "Awaiting My Approval",
+   "label": "Awaiting My Approval"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "number_card_name": "Finalized Letters",
+   "label": "Finalized Letters"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "number_card_name": "Issued This Month",
+   "label": "Issued This Month"
+  }
+ ],
  "owner": "Administrator",
  "public": 1,
- "quick_lists": [],
+ "quick_lists": [
+  {
+   "doctype": "Workspace Quick List",
+   "document_type": "Letter",
+   "label": "Recent Letters",
+   "quick_list_filter": "[]"
+  }
+ ],
  "roles": [],
  "sequence_id": 0.0,
  "shortcuts": [
   {
+   "doctype": "Workspace Shortcut",
    "color": "Blue",
    "doc_view": "List",
-   "label": "Letter Category",
-   "link_to": "Letter Category",
+   "label": "Letters",
+   "link_to": "Letter",
    "stats_filter": "[]",
    "type": "DocType"
   },
   {
-   "color": "Green",
+   "doctype": "Workspace Shortcut",
+   "color": "Blue",
    "doc_view": "List",
    "label": "Template Maker",
    "link_to": "Template",
@@ -42,10 +89,20 @@
    "type": "DocType"
   },
   {
-   "color": "Yellow",
+   "doctype": "Workspace Shortcut",
+   "color": "Blue",
    "doc_view": "List",
-   "label": "Letter",
-   "link_to": "Letter",
+   "label": "Letter Categories",
+   "link_to": "Letter Category",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Letter Designs",
+   "link_to": "Letter Theme",
    "stats_filter": "[]",
    "type": "DocType"
   }

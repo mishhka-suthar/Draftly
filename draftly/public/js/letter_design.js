@@ -189,6 +189,7 @@ draftly.open_editor = function (frm, data, start, on_done) {
 		}, 800);
 	}
 	d.show();
+	d.$wrapper.addClass("draftly-dialog");
 	d.$wrapper.find(".modal-dialog").css("max-width", "1250px");
 	refresh();
 };
@@ -251,6 +252,7 @@ draftly.share_email = function (frm) {
 		},
 	});
 	d.show();
+	d.$wrapper.addClass("draftly-dialog");
 };
 
 draftly.open_design_dialog = function (frm) {
@@ -321,10 +323,11 @@ draftly.open_design_dialog = function (frm) {
 					<a class="dl-refresh">${__("Suggest new designs")}</a>
 				</div>`);
 			d.show();
+			d.$wrapper.addClass("draftly-dialog");
 
 			function card(o, i, extra) {
 				const sel = state.choice && state.choice.key === o.key;
-				return `<div class="dl-card" data-i="${i}" style="border:2px solid ${
+				return `<div class="dl-card${sel ? " dl-selected" : ""}" data-i="${i}" role="button" tabindex="0" aria-pressed="${sel ? "true" : "false"}" style="border:2px solid ${
 					sel ? "var(--primary)" : "var(--border-color)"
 				};border-radius:8px;padding:6px;cursor:pointer">
 					<div style="font-weight:600;margin-bottom:4px">${frappe.utils.escape_html(o.label)}</div>
@@ -396,6 +399,13 @@ draftly.open_design_dialog = function (frm) {
 						state.choice = o;
 						render();
 					});
+				});
+				$g.find(".dl-card").on("keydown", function (e) {
+					if (e.key === "Enter" || e.key === " ") {
+						if ($(e.target).is("select, button, input, a")) return;
+						e.preventDefault();
+						$(this).trigger("click");
+					}
 				});
 				$g.find(".dl-card").on("click", function (e) {
 					if ($(e.target).is("select, button")) return;
