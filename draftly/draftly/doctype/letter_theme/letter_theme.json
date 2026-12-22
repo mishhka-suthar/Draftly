@@ -1,0 +1,32 @@
+{
+ "actions": [],
+ "autoname": "format:THEME-{#####}",
+ "creation": "2026-12-21 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["theme_name", "company", "theme_type", "layout", "is_default", "config"],
+ "fields": [
+  {"fieldname": "theme_name", "fieldtype": "Data", "in_list_view": 1, "label": "Theme Name", "reqd": 1},
+  {"fieldname": "company", "fieldtype": "Link", "in_list_view": 1, "label": "Company", "options": "Company", "reqd": 1},
+  {"fieldname": "theme_type", "fieldtype": "Select", "in_list_view": 1, "label": "Theme Type", "options": "Minimal\nModern\nElegant\nCustom", "reqd": 1},
+  {"fieldname": "layout", "fieldtype": "Select", "label": "Layout", "options": "minimal\nmodern\nelegant", "reqd": 1},
+  {"default": "0", "fieldname": "is_default", "fieldtype": "Check", "in_list_view": 1, "label": "Company Default"},
+  {"fieldname": "config", "fieldtype": "JSON", "label": "Design Settings", "description": "Validated on save. Only approved options are kept."}
+ ],
+ "links": [],
+ "modified": "2026-12-21 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Draftly",
+ "name": "Letter Theme",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {"role": "System Manager", "create": 1, "delete": 1, "read": 1, "write": 1, "report": 1, "export": 1},
+  {"role": "Draftly Manager", "create": 1, "delete": 1, "read": 1, "write": 1, "report": 1},
+  {"role": "Draftly Approver", "read": 1},
+  {"role": "Draftly User", "read": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

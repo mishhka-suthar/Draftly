@@ -2,24 +2,17 @@
  "actions": [],
  "allow_bulk_edit": 1,
  "allow_rename": 1,
- "autoname": "field:title",
+ "autoname": "format:LTR-{YYYY}-{#####}",
  "creation": "2026-07-06 17:34:27.410853",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "new_letter_section",
   "title",
-<<<<<<< Updated upstream
-  "reference_doctype",
-  "reference_name",
-=======
   "status",
   "employee",
->>>>>>> Stashed changes
   "letter_template",
   "category",
-  "reference_doctype",
-  "reference_name",
   "recipient_details_section",
   "employee_name",
   "designation",
@@ -37,15 +30,29 @@
   "column_break_separation",
   "reason_for_leaving",
   "exit_clearance_status",
+  "settlement_status",
   "service_duration",
   "additional_notes_section",
   "additional_remarks",
+  "signatory_section",
+  "signatory",
+  "signatory_name",
+  "signatory_designation",
   "section_break_rsdo",
   "content",
   "insert_field_values",
   "hide_signatory",
   "subject",
-  "field_group"
+  "field_group",
+  "delivery_section",
+  "issued_pdf",
+  "column_break_delivery",
+  "sent_to",
+  "sent_on",
+  "whatsapp_status",
+  "share_token",
+  "share_expiry",
+  "amended_from"
  ],
  "fields": [
   {
@@ -53,20 +60,9 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Title",
-   "reqd": 1,
-   "unique": 1
-  },
-  {
-   "fieldname": "reference_doctype",
-   "fieldtype": "Link",
-   "label": "Reference Document Type",
-   "options": "DocType"
-  },
-  {
-   "fieldname": "reference_name",
-   "fieldtype": "Dynamic Link",
-   "label": "Reference Document",
-   "options": "reference_doctype"
+   "reqd": 0,
+   "unique": 0,
+   "description": "Optional display name. Filled automatically from the template and recipient if left empty."
   },
   {
    "fieldname": "letter_template",
@@ -94,14 +90,17 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Status",
-   "options": "Draft\nFinalized\nArchived"
+   "options": "Draft\nPending Approval\nFinalized\nRejected\nCancelled\nArchived",
+   "allow_on_submit": 1,
+   "read_only": 1
   },
   {
    "description": "Select the Employee this letter is about. Recipient and separation details are fetched from here automatically.",
    "fieldname": "employee",
    "fieldtype": "Link",
    "label": "Employee",
-   "options": "Employee"
+   "options": "Employee",
+   "reqd": 1
   },
   {
    "description": "Fetched automatically from the Letter Template's Module (Letter Category).",
@@ -115,25 +114,14 @@
    "read_only": 1
   },
   {
-   "description": "Optional: link this letter to any other document for reference. Not used to fetch employee details \u2014 use the Employee field above for that.",
-   "fieldname": "reference_doctype",
-   "fieldtype": "Link",
-   "label": "Reference Document Type",
-   "options": "DocType"
-  },
-  {
-   "fieldname": "reference_name",
-   "fieldtype": "Dynamic Link",
-   "label": "Reference Document",
-   "options": "reference_doctype"
-  },
-  {
    "depends_on": "eval:doc.field_group==\"Recipient Details\" || doc.field_group==\"Both\"",
    "fieldname": "recipient_details_section",
    "fieldtype": "Section Break",
    "label": "Recipient Details"
   },
   {
+   "fetch_from": "employee.employee_name",
+   "fetch_if_empty": 1,
    "fieldname": "employee_name",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -141,6 +129,7 @@
   },
   {
    "fetch_from": "employee.designation",
+   "fetch_if_empty": 1,
    "fieldname": "designation",
    "fieldtype": "Link",
    "label": "Designation",
@@ -148,12 +137,14 @@
   },
   {
    "fetch_from": "employee.date_of_joining",
+   "fetch_if_empty": 1,
    "fieldname": "date_of_joining",
    "fieldtype": "Date",
    "label": "Date of Joining"
   },
   {
    "fetch_from": "employee.department",
+   "fetch_if_empty": 1,
    "fieldname": "department",
    "fieldtype": "Link",
    "label": "Department",
@@ -170,6 +161,7 @@
   },
   {
    "fetch_from": "employee.reports_to",
+   "fetch_if_empty": 1,
    "fieldname": "reports_to",
    "fieldtype": "Link",
    "label": "Reports To",
@@ -177,6 +169,7 @@
   },
   {
    "fetch_from": "employee.branch",
+   "fetch_if_empty": 1,
    "fieldname": "branch",
    "fieldtype": "Link",
    "label": "Branch",
@@ -184,6 +177,7 @@
   },
   {
    "fetch_from": "employee.company",
+   "fetch_if_empty": 1,
    "fieldname": "company",
    "fieldtype": "Link",
    "label": "Company",
@@ -197,7 +191,8 @@
   },
   {
    "description": "Not on the Employee master yet at drafting time \u2014 entered here as part of issuing the letter.",
-   "fetch_from": "employee.date_of_retirement",
+   "fetch_from": "employee.resignation_letter_date",
+   "fetch_if_empty": 1,
    "fieldname": "resignation_date",
    "fieldtype": "Date",
    "label": "Resignation Date"
@@ -219,6 +214,7 @@
   },
   {
    "fetch_from": "employee.reason_for_leaving",
+   "fetch_if_empty": 1,
    "fieldname": "reason_for_leaving",
    "fieldtype": "Small Text",
    "label": "Reason for Leaving"
@@ -228,6 +224,12 @@
    "fieldtype": "Select",
    "label": "Exit Clearance Status",
    "options": "\nPending\nCleared\nNot Applicable"
+  },
+  {
+   "fieldname": "settlement_status",
+   "fieldtype": "Select",
+   "label": "Full and Final Settlement",
+   "options": "\nPending\nProcessed\nNot Applicable"
   },
   {
    "description": "Auto-calculated from Date of Joining and Last Working Date.",
@@ -246,6 +248,33 @@
    "fieldname": "additional_remarks",
    "fieldtype": "Small Text",
    "label": "Additional Remarks"
+  },
+  {
+   "fieldname": "signatory_section",
+   "fieldtype": "Section Break",
+   "label": "Signatory"
+  },
+  {
+   "fieldname": "signatory",
+   "fieldtype": "Link",
+   "label": "Signatory",
+   "options": "Employee",
+   "description": "Person who signs this letter. Defaults to the signing role holder; printed with name and title."
+  },
+  {
+   "fieldname": "signatory_name",
+   "fieldtype": "Data",
+   "label": "Signatory Name",
+   "fetch_from": "signatory.employee_name",
+   "read_only": 1,
+   "fetch_if_empty": 0
+  },
+  {
+   "fieldname": "signatory_designation",
+   "fieldtype": "Data",
+   "label": "Signatory Title",
+   "fetch_from": "signatory.designation",
+   "read_only": 1
   },
   {
    "fieldname": "section_break_rsdo",
@@ -280,19 +309,94 @@
    "fieldname": "insert_field_values",
    "fieldtype": "Button",
    "label": "Insert Field Values into Content"
+  },
+  {
+   "fieldname": "delivery_section",
+   "fieldtype": "Section Break",
+   "label": "Issue & Delivery",
+   "depends_on": "eval:doc.docstatus==1"
+  },
+  {
+   "fieldname": "issued_pdf",
+   "fieldtype": "Attach",
+   "label": "Issued PDF",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_delivery",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sent_to",
+   "fieldtype": "Data",
+   "label": "Sent To",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sent_on",
+   "fieldtype": "Datetime",
+   "label": "Sent On",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "whatsapp_status",
+   "fieldtype": "Select",
+   "label": "WhatsApp Status",
+   "options": "Not Sent\nLink Opened\nMarked Sent",
+   "default": "Not Sent",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "share_token",
+   "fieldtype": "Data",
+   "label": "Share Token",
+   "hidden": 1,
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "share_expiry",
+   "fieldtype": "Datetime",
+   "label": "Share Expiry",
+   "hidden": 1,
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Letter",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-09-29 10:03:40.042361",
+ "modified": "2026-12-14 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Draftly",
  "name": "Letter",
- "naming_rule": "By fieldname",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
+   "role": "System Manager",
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -300,14 +404,53 @@
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "System Manager",
    "share": 1,
-   "write": 1
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Draftly Manager",
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Draftly Approver",
+   "read": 1,
+   "write": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1,
+   "export": 1,
+   "submit": 1
+  },
+  {
+   "role": "Draftly User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "report": 1
   }
  ],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "is_submittable": 1,
+ "track_changes": 1
 }
