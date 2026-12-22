@@ -4,7 +4,16 @@ from draftly.draftly.rendering import EMPTY_PLACEHOLDER, build_context
 
 # Rendering needs no linked records, so skip auto-generated test data.
 EXTRA_TEST_RECORD_DEPENDENCIES = []
-IGNORE_TEST_RECORD_DEPENDENCIES = ["Template", "Employee", "Department", "Designation", "Branch", "Company", "Letter Category", "DocType"]
+IGNORE_TEST_RECORD_DEPENDENCIES = [
+	"Template",
+	"Employee",
+	"Department",
+	"Designation",
+	"Branch",
+	"Company",
+	"Letter Category",
+	"DocType",
+]
 
 
 class IntegrationTestLetter(unittest.TestCase):

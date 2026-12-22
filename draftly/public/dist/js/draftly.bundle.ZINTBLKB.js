@@ -1,4 +1,10 @@
-(()=>{(function(){if(!document.getElementById("draftly-style")){let t=document.createElement("style");t.id="draftly-style",t.textContent=`@font-face { font-family: "Playfair Display"; font-weight: 600; font-display: swap; src: url("/assets/draftly/fonts/PlayfairDisplay-600.ttf") format("truetype"); }
+(() => {
+  // ../draftly/draftly/public/js/draftly.bundle.js
+  (function() {
+    if (!document.getElementById("draftly-style")) {
+      const st = document.createElement("style");
+      st.id = "draftly-style";
+      st.textContent = `@font-face { font-family: "Playfair Display"; font-weight: 600; font-display: swap; src: url("/assets/draftly/fonts/PlayfairDisplay-600.ttf") format("truetype"); }
 .btn.draftly-print-send {
 	--ds-navy: #101a46; --ds-gold: #e3b54a;
 	display: inline-flex; align-items: center; gap: 10px;
@@ -30,5 +36,22 @@
 	.btn.draftly-print-send, .btn.draftly-print-send .ds-icon { transition: none; animation: none; }
 	.btn.draftly-print-send:hover, .btn.draftly-print-send:hover .ds-icon { transform: none; }
 }
-`,document.head.appendChild(t)}let a='<span class="ds-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></span>';function r(t){let e=__("Print & Send"),n=t.custom_buttons&&t.custom_buttons[e];!n||!n.length||n.hasClass("draftly-print-send")||n.addClass("draftly-print-send").attr("aria-label",__("Print and send this letter")).html(a+'<span class="ds-label">'+frappe.utils.escape_html(e)+"</span>")}frappe.ui.form.on("Letter",{refresh(t){setTimeout(()=>r(t),0)}})})();})();
-//# sourceMappingURL=draftly.bundle.NHPYOQGW.js.map
+`;
+      document.head.appendChild(st);
+    }
+    const ICON = '<span class="ds-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></span>';
+    function decorate(frm) {
+      const label = __("Print & Send");
+      const $b = frm.custom_buttons && frm.custom_buttons[label];
+      if (!$b || !$b.length || $b.hasClass("draftly-print-send"))
+        return;
+      $b.addClass("draftly-print-send").attr("aria-label", __("Print and send this letter")).html(ICON + '<span class="ds-label">' + frappe.utils.escape_html(label) + "</span>");
+    }
+    frappe.ui.form.on("Letter", {
+      refresh(frm) {
+        setTimeout(() => decorate(frm), 0);
+      }
+    });
+  })();
+})();
+//# sourceMappingURL=draftly.bundle.ZINTBLKB.js.map

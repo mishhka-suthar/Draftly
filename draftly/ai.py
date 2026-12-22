@@ -3,8 +3,8 @@ import re
 
 import frappe
 import requests
-from frappe.utils.html_utils import sanitize_html
 from frappe import _
+from frappe.utils.html_utils import sanitize_html
 
 # ---- Put your key here (do not commit it) -------------------------------
 AI_API_KEY = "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"
@@ -44,7 +44,10 @@ def generate_drafts(prompt, count=3):
 		json={
 			"model": MODEL,
 			"max_tokens": 3000,
-			"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": f"Write {count} different drafts for: {prompt[:2000]}"}],
+			"messages": [
+				{"role": "system", "content": SYSTEM},
+				{"role": "user", "content": f"Write {count} different drafts for: {prompt[:2000]}"},
+			],
 		},
 		timeout=90,
 	)
@@ -57,11 +60,14 @@ def generate_drafts(prompt, count=3):
 		drafts = json.loads(m.group(0)) if m else []
 	except ValueError:
 		drafts = []
-	drafts = [{"title": str(d.get("title", "Draft")), "html": sanitize_html(d.get("html", ""))} for d in drafts if isinstance(d, dict) and d.get("html")]
+	drafts = [
+		{"title": str(d.get("title", "Draft")), "html": sanitize_html(d.get("html", ""))}
+		for d in drafts
+		if isinstance(d, dict) and d.get("html")
+	]
 	if not drafts:
 		frappe.throw(_("Could not read drafts from the AI response. Try again."))
 	return drafts
-
 
 
 def chat(system, user, max_tokens=800, timeout=45):
@@ -72,8 +78,11 @@ def chat(system, user, max_tokens=800, timeout=45):
 	r = requests.post(
 		API_URL,
 		headers={"Authorization": f"Bearer {AI_API_KEY}", "content-type": "application/json"},
-		json={"model": MODEL, "max_tokens": max_tokens,
-		      "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]},
+		json={
+			"model": MODEL,
+			"max_tokens": max_tokens,
+			"messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+		},
 		timeout=timeout,
 	)
 	if r.status_code != 200:

@@ -30,13 +30,19 @@ class TestBranding(unittest.TestCase):
 			self.assertIsNone(themes.normalise_hex(bad))
 
 	def test_resolution_order(self):
-		frappe.db.set_value("Company", self.company, {"draftly_primary_colour": None, "draftly_secondary_colour": None, "draftly_accent_colour": None})
+		frappe.db.set_value(
+			"Company",
+			self.company,
+			{"draftly_primary_colour": None, "draftly_secondary_colour": None, "draftly_accent_colour": None},
+		)
 		self.assertEqual(themes.get_brand_colours(self.company), themes.DEFAULT_PALETTE)
 		frappe.db.set_value("Company", self.company, "draftly_primary_colour", "#112233")
 		got = themes.get_brand_colours(self.company)
 		self.assertEqual(got["primary"], "#112233")
 		self.assertEqual(got["accent"], themes.DEFAULT_PALETTE["accent"])
-		got = themes.get_brand_colours(self.company, {"override_primary_colour": "#AABBCC", "override_accent_colour": "bad"})
+		got = themes.get_brand_colours(
+			self.company, {"override_primary_colour": "#AABBCC", "override_accent_colour": "bad"}
+		)
 		self.assertEqual(got["primary"], "#AABBCC")
 		self.assertEqual(got["accent"], themes.DEFAULT_PALETTE["accent"])  # invalid override ignored
 		# company default untouched by an override
@@ -54,8 +60,8 @@ class TestBranding(unittest.TestCase):
 			from PIL import ImageDraw
 
 			d = ImageDraw.Draw(img)
-			d.rectangle([0, 0, 119, 59], fill=(16, 26, 61, 255))      # navy
-			d.rectangle([0, 60, 59, 119], fill=(201, 154, 61, 255))   # gold
+			d.rectangle([0, 0, 119, 59], fill=(16, 26, 61, 255))  # navy
+			d.rectangle([0, 60, 59, 119], fill=(201, 154, 61, 255))  # gold
 			d.rectangle([60, 60, 119, 119], fill=(200, 30, 40, 255))  # red
 
 		p = themes.extract_palette(png(draw))
@@ -95,8 +101,15 @@ class TestBranding(unittest.TestCase):
 
 	def test_extract_endpoint_needs_company_write(self):
 		user = "brand_t@example.com"
-		frappe.get_doc({"doctype": "User", "email": user, "first_name": "b", "send_welcome_email": 0,
-		                "roles": [{"role": "Draftly User"}]}).insert()
+		frappe.get_doc(
+			{
+				"doctype": "User",
+				"email": user,
+				"first_name": "b",
+				"send_welcome_email": 0,
+				"roles": [{"role": "Draftly User"}],
+			}
+		).insert()
 		frappe.set_user(user)
 		with self.assertRaises(frappe.PermissionError):
 			themes.extract_logo_colours(self.company)
