@@ -3,7 +3,7 @@
 (function () {
 	const DOCTYPES = ["Letter", "Letter Category", "Letter Theme", "Template"];
 	function sync() {
-		const r = frappe.get_route ? frappe.get_route() : [];
+		const r = (frappe.get_route && frappe.get_route()) || [];
 		const on = (r[0] === "Workspaces" && /^draftly$/i.test(r[1] || "")) ||
 			((r[0] === "Form" || r[0] === "List" || r[0] === "Report") && DOCTYPES.includes(r[1]));
 		document.body.classList.toggle("draftly-ui", !!on);
