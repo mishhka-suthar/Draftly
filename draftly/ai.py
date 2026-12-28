@@ -6,11 +6,14 @@ import requests
 from frappe import _
 from frappe.utils.html_utils import sanitize_html
 
-# ---- Put your key here (do not commit it) -------------------------------
-AI_API_KEY = ""
+# The API key is never stored in this repo. Set it on each site with:
+#   bench --site <site> set-config draftly_ai_api_key "<key>"
 MODEL = "deepseek/deepseek-v4-flash-0731"  # OpenRouter model id
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
-# --------------------------------------------------------------------------
+
+def api_key():
+	return frappe.conf.get("draftly_ai_api_key")
+
 
 PLACEHOLDERS = (
 	"{{ doc.employee_name }}, {{ doc.designation }}, {{ doc.department }}, {{ doc.date_of_joining }}, "
@@ -31,8 +34,9 @@ SYSTEM = (
 def generate_drafts(prompt, count=3):
 	"""Only the typed prompt is sent to the AI service; no employee or letter data."""
 	frappe.only_for(["System Manager", "Draftly Manager"])
-	if not AI_API_KEY:
-		frappe.throw(_("AI key is not set. Add it to AI_API_KEY in draftly/ai.py."))
+	key = api_key()
+	if not key:
+		frappe.throw(_("AI key is not set. Add draftly_ai_api_key to the site config."))
 	prompt = (prompt or "").strip()
 	if not prompt:
 		frappe.throw(_("Describe the letter you want."))
@@ -40,7 +44,7 @@ def generate_drafts(prompt, count=3):
 
 	r = requests.post(
 		API_URL,
-		headers={"Authorization": f"Bearer {AI_API_KEY}", "content-type": "application/json"},
+		headers={"Authorization": f"Bearer {key}", "content-type": "application/json"},
 		json={
 			"model": MODEL,
 			"max_tokens": 3000,
@@ -73,11 +77,12 @@ def generate_drafts(prompt, count=3):
 def chat(system, user, max_tokens=800, timeout=45):
 	"""Plain text completion for design helpers. Raises on any failure so callers can fall back.
 	The key is never logged; error bodies are truncated."""
-	if not AI_API_KEY:
+	key = api_key()
+	if not key:
 		raise RuntimeError("AI key not set")
 	r = requests.post(
 		API_URL,
-		headers={"Authorization": f"Bearer {AI_API_KEY}", "content-type": "application/json"},
+		headers={"Authorization": f"Bearer {key}", "content-type": "application/json"},
 		json={
 			"model": MODEL,
 			"max_tokens": max_tokens,
