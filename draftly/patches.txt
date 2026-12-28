@@ -14,3 +14,4 @@ draftly.patches.setup_dashboard
 draftly.patches.set_sidebar_icons
 draftly.patches.set_sidebar_icons_v2
 draftly.patches.add_sidebar_entries
+draftly.patches.clear_chart_currency

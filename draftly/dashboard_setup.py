@@ -92,6 +92,8 @@ def setup_dashboard():
 			continue
 		frappe.get_doc({"doctype": "Dashboard Chart", "is_public": 1, "is_standard": 0, "module": MODULE,
 			**chart}).insert(ignore_permissions=True)
+		# Insert fills in the site currency, which would show a count of letters as money.
+		frappe.db.set_value("Dashboard Chart", chart["chart_name"], "currency", None)
 	name = "Draftly Hero"
 	values = {"html": HERO_HTML, "style": HERO_STYLE, "script": HERO_SCRIPT, "private": 0}
 	if frappe.db.exists("Custom HTML Block", name):
