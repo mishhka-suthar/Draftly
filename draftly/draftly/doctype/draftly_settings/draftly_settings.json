@@ -19,17 +19,16 @@
   },
   {
    "fieldname": "ai_provider",
-   "fieldtype": "Data",
+   "fieldtype": "Select",
    "label": "Provider",
-   "read_only": 1,
-   "description": "Chosen when the API key is set."
+   "options": "\nOpenRouter\nOpenAI\nAnthropic\nGoogle Gemini\nDeepSeek\nGroq\nMistral",
+   "description": "Each provider has its own API key."
   },
   {
    "fieldname": "ai_model",
-   "fieldtype": "Data",
+   "fieldtype": "Select",
    "label": "Model",
-   "read_only": 1,
-   "description": "Use Choose Model to pick from the models this key can use."
+   "description": "Lists the models your key for this provider can use. Save after choosing."
   },
   {
    "default": "No key set",
@@ -37,11 +36,11 @@
    "fieldtype": "Data",
    "label": "API Key",
    "read_only": 1,
-   "description": "The key is stored encrypted and is never shown. Use the buttons above to set, change or remove it."
+   "description": "Keys are stored encrypted and are never shown. Use the buttons above to set, change or remove the chosen provider's key."
   }
  ],
  "links": [],
- "modified": "2026-12-30 16:00:00.000000",
+ "modified": "2026-12-30 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Draftly",
  "name": "Draftly Settings",
@@ -49,11 +48,13 @@
  "permissions": [
   {
    "role": "System Manager",
-   "read": 1
+   "read": 1,
+   "write": 1
   },
   {
    "role": "Draftly Manager",
-   "read": 1
+   "read": 1,
+   "write": 1
   }
  ],
  "sort_field": "modified",

@@ -18,3 +18,4 @@ draftly.patches.clear_chart_currency
 draftly.patches.sync_icons
 draftly.patches.apply_soft_theme
 draftly.patches.apply_soft_theme #hero-light
+draftly.patches.store_keys_per_provider

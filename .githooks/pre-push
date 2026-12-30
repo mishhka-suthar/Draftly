@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Refuses a commit or push that contains an API key.
+# Switch on once in each clone:  git config core.hooksPath .githooks
+P="sk-or-v1-[A-Za-z0-9]{20,}|sk-(proj-|ant-)?[A-Za-z0-9_-]{32,}|AIza[0-9A-Za-z_-]{30,}|gsk_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{36}"
+block() { echo "BLOCKED: $1. Remove it before continuing." >&2; exit 1; }
+if [ "$(basename "$0")" = pre-commit ]; then
+  git diff --cached --name-only --diff-filter=AM | command grep -qE "(^|/)(site_config\.json|common_site_config\.json|\.env)$" && block "a config file with secrets is staged"
+  git diff --cached -U0 --text | command grep -E "^\+" | command grep -qE "$P" && block "an API key is in the staged changes"
+else
+  while read -r _ sha _ remote; do
+    [[ $sha =~ ^0+$ ]] && continue
+    if [[ $remote =~ ^0+$ ]] || ! git cat-file -e "$remote" 2>/dev/null; then range=("$sha" --not --remotes); else range=("$remote..$sha"); fi
+    git log -p --text --format= "${range[@]}" | command grep -E "^\+" | command grep -qE "$P" && block "an API key is in a commit being pushed"
+  done
+fi
+exit 0

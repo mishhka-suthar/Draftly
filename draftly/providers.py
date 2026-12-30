@@ -5,7 +5,6 @@ import re
 
 import requests
 
-DEFAULT = "OpenRouter"
 PROVIDERS = {
 	"OpenRouter": "https://openrouter.ai/api/v1",
 	"OpenAI": "https://api.openai.com/v1",
@@ -15,9 +14,6 @@ PROVIDERS = {
 	"Groq": "https://api.groq.com/openai/v1",
 	"Mistral": "https://api.mistral.ai/v1",
 }
-# used until a model is chosen; other providers require a choice
-DEFAULT_MODELS = {"OpenRouter": "deepseek/deepseek-v4-flash-0731"}
-
 # models that cannot write a letter (speech, pictures, search and so on)
 NOT_CHAT = re.compile(
 	r"embed|tts|whisper|transcri|audio|realtime|image|dall-e|sora|veo|moderation|rerank|ocr|guard|search"

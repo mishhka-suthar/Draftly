@@ -8,26 +8,16 @@ from frappe.utils.html_utils import sanitize_html
 
 from draftly import providers
 
-# The API key is never stored in this repo. Enter it in Draftly Settings, or set it in site config:
-#   bench --site <site> set-config draftly_ai_api_key "<key>"
-# A key from site config is an OpenRouter key; Draftly Settings records the provider with its key.
-
-def api_key():
-	"""The key saved in Draftly Settings, else the one in site config."""
-	from draftly.draftly.doctype.draftly_settings.draftly_settings import stored_api_key
-
-	return stored_api_key() or frappe.conf.get("draftly_ai_api_key")
+# The API key is never stored in this repo. Choose a provider and enter its key in Draftly Settings.
 
 
 def service():
-	"""(provider, key, model). The provider is the one saved together with the key."""
+	"""(provider, key, model) chosen in Draftly Settings. Each provider has its own saved key."""
 	from draftly.draftly.doctype.draftly_settings.draftly_settings import stored_api_key, stored_choice
 
-	if key := stored_api_key():
-		provider, model = stored_choice()
-	else:
-		provider, model, key = providers.DEFAULT, None, frappe.conf.get("draftly_ai_api_key")
-	return provider, key, model or providers.DEFAULT_MODELS.get(provider)
+	provider, model = stored_choice()
+	key = stored_api_key(provider)
+	return provider, key, model
 
 
 PLACEHOLDERS = (
@@ -50,6 +40,8 @@ def generate_drafts(prompt, count=3):
 	"""Only the typed prompt is sent to the AI service; no employee or letter data."""
 	frappe.only_for(["System Manager", "Draftly Manager"])
 	provider, key, model = service()
+	if not provider:
+		frappe.throw(_("Choose an AI provider in Draftly Settings."))
 	if not key:
 		frappe.throw(_("AI key is not set. Add it in Draftly Settings."))
 	if not model:
