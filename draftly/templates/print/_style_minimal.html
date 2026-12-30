@@ -1,0 +1,19 @@
+{# Alternative looks for the Minimal layout; "default" and "accent" need no extra CSS. #}
+{% if t.params.style == "soft" %}<style>
+.rail { width: 31mm; padding: 5mm 4.5mm 7mm 4.5mm; background: {{ t.tint3 }}; border-right: 0; border-radius: 3mm; }
+.rail .logo { max-width: 31mm; }
+.k { color: {{ t.c.accent_ink }}; }
+.title { background: {{ t.tint }}; border-radius: 2mm; padding: 3mm 4mm; }
+</style>{% elif t.params.style == "solid" %}<style>
+.rail { width: 31mm; padding: 5mm 4.5mm 9mm 4.5mm; background: {{ t.c.fill }}; border-right: 0; }
+.rail .logo { max-width: 27mm; background: #FFFFFF; padding: 2mm; border-radius: 1.5mm; }
+.rail .brand, .rail .val { color: #FFFFFF; }
+.rail .k, .rail .sub { color: rgba(255,255,255,0.75); }
+.title { text-transform: uppercase; letter-spacing: 0.06em; border-bottom: {{ t.rule_mm * 2 }}mm solid {{ t.c.accent }}; padding-bottom: 2.5mm; }
+.kick { display: none; }
+</style>{% elif t.params.style == "outline" %}<style>
+.rail { width: 31mm; padding: 5mm 4.5mm 7mm 4.5mm; border: {{ t.rule_mm }}mm solid {{ t.c.ink }}; }
+.rail .logo { max-width: 31mm; }
+.title { border: {{ t.rule_mm }}mm solid {{ t.c.ink }}; border-left-width: 3mm; padding: 3mm 4mm; }
+.kick { width: 100%; height: {{ t.rule_mm }}mm; }
+</style>{% endif %}

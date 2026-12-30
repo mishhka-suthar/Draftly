@@ -41,6 +41,7 @@ div.print-format { margin: 0 !important; }
 .letter-text p, .letter-text li { orphans: 3; widows: 3; }
 .letter-text { padding-right: 12mm; }
 </style>
+{% include "draftly/templates/print/_style_modern.html" %}
 
 <div class="in">
   <div class="hero"><table><tr>
@@ -82,6 +83,8 @@ div.print-format { margin: 0 !important; }
     .fb .pg { text-align: right; white-space: nowrap; width: 26mm; font-weight: 800; color: #FFFFFF; }
     .fb i.d { -webkit-transform: rotate(45deg); }
     .fb i { display: inline-block; width: 1.4mm; height: 1.4mm; background: {{ t.c.accent }}; margin: 0 2mm 0.3mm 2mm; }
+    {% if t.params.style in ("soft", "outline") %}.fb { background: {% if t.params.style == "soft" %}{{ t.tint3 }}{% else %}#FFFFFF; border: 0.35mm solid {{ t.c.ink }}; border-radius: 0{% endif %}; }
+    .fb td, .fb .pg { color: {{ t.c.ink }}; }{% elif t.params.style == "solid" %}.fb { border-radius: 0; border-top: 1.5mm solid {{ t.c.accent }}; }{% endif %}
   </style>
   <div class="fb"><table><tr>
     <td>{% if t.params.closing_strip == "on" %}{% set parts = ([v.website, v.phone] + v.address)|select|list %}{% for x in parts %}{{ x }}{% if not loop.last %}{% if t.params.ornament == "none" %}&nbsp;&nbsp;&nbsp;{% elif t.params.ornament == "line" %}&nbsp;&nbsp;|&nbsp;&nbsp;{% elif t.params.ornament == "diamond" %}<i class="d"></i>{% else %}<i></i>{% endif %}{% endif %}{% endfor %}{% endif %}</td>

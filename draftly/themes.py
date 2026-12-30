@@ -215,6 +215,7 @@ def _stack(family):
 
 VOCAB = {
 	"font": tuple(FONT_CHOICES),
+	"style": ("default", "accent", "soft", "solid", "outline"),
 	"density": ("compact", "normal", "airy"),
 	"rule": ("thin", "medium", "bold"),
 	"ornament": ("none", "line", "square", "diamond"),
@@ -235,6 +236,7 @@ RULE_MM = {"thin": 0.35, "medium": 0.7, "bold": 1.2}
 PRESETS = {
 	"minimal": {
 		"font": "default",
+		"style": "default",
 		"density": "normal",
 		"rule": "medium",
 		"ornament": "line",
@@ -245,6 +247,7 @@ PRESETS = {
 	},
 	"modern": {
 		"font": "default",
+		"style": "default",
 		"density": "normal",
 		"rule": "bold",
 		"ornament": "square",
@@ -255,6 +258,7 @@ PRESETS = {
 	},
 	"elegant": {
 		"font": "default",
+		"style": "default",
 		"density": "normal",
 		"rule": "thin",
 		"ornament": "diamond",
@@ -313,6 +317,8 @@ def resolve_theme(layout, params=None, colours=None):
 		if all(own.values()):
 			colours.update(own)
 			clean["colours"] = own
+	if clean.get("style") == "accent":  # the accent colour leads and the primary becomes the accent
+		colours["primary"], colours["accent"] = colours["accent"], colours["primary"]
 	colours["ink"] = _legible(colours["primary"], 7)
 	colours["fill"] = _legible(colours["primary"], 4.5)
 	colours["accent_ink"] = _legible(colours["accent"], 4.5)

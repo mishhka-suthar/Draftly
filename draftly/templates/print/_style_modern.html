@@ -1,0 +1,26 @@
+{# Alternative looks for the Modern layout; "default" and "accent" need no extra CSS. #}
+{% if t.params.style == "soft" %}<style>
+.hero { background: {{ t.tint3 }}; border-radius: 6mm; }
+.hname { color: {{ t.c.ink }}; }
+.htag, .hc { color: #4A505C; }
+.stripe td { background: #FFFFFF !important; }
+.card { background: transparent; border-left: 0; border-top: {{ t.rule_mm * 1.6 }}mm solid {{ t.c.accent }}; border-radius: 0; }
+</style>{% elif t.params.style == "solid" %}<style>
+.hero { border-radius: 0; border-bottom: 3mm solid {{ t.c.accent }}; padding: 8mm 7mm; }
+.stripe { margin-top: 0; }
+.stripe td { background: #FFFFFF !important; }
+.card { background: {{ t.c.fill }}; border-left: 0; border-radius: 0; }
+.card .k, .card .vs { color: rgba(255,255,255,0.78); }
+.card .v { color: #FFFFFF; }
+.title { text-transform: uppercase; letter-spacing: 0.04em; }
+</style>{% elif t.params.style == "outline" %}<style>
+.hero { background: #FFFFFF; border: 0.8mm solid {{ t.c.ink }}; border-radius: 0; }
+.tile { border-radius: 0; }
+.hname { color: {{ t.c.ink }}; }
+.htag, .hc { color: #4A505C; }
+.stripe td { background: #FFFFFF !important; }
+.card { background: #FFFFFF; border: 0.35mm solid {{ t.c.ink }}; border-radius: 0; }
+.kick { display: none; }
+.title { border-bottom: 0.35mm solid {{ t.c.ink }}; padding-bottom: 3mm; }
+.sig { border-left: 0; border-top: 0.35mm solid {{ t.c.ink }}; padding: 3mm 0 0 0; width: 56mm; }
+</style>{% endif %}

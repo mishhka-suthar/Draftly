@@ -5,6 +5,7 @@ built-in presets, so printing never depends on the AI service."""
 
 import hashlib
 import json
+import random
 import re
 
 import frappe
@@ -38,7 +39,7 @@ CACHE_VERSION = "2"
 
 
 def _system():
-	opts = "; ".join(f"{k}: {'|'.join(v)}" for k, v in VOCAB.items() if k != "font")
+	opts = "; ".join(f"{k}: {'|'.join(v)}" for k, v in VOCAB.items() if k not in ("font", "style"))
 	return (
 		"You choose print design settings for HR letters. Reply with ONLY a JSON object with keys "
 		'"minimal", "modern", "elegant". Each value is an object using exactly these keys and only these '
@@ -66,6 +67,22 @@ def _parse(text):
 	return out
 
 
+def _vary(configs, previous):
+	"""Spacing and line weight barely show in a thumbnail, so give each new suggestion a style, font
+	and ornament that differ from the ones on screen (style and font also differ between the three)."""
+	used = {"style": set(), "font": set()}
+	for fam in FAMILIES:
+		old = previous.get(fam) or {}
+		for key in ("style", "font", "ornament"):
+			choices = [v for v in VOCAB[key] if v not in (old.get(key), configs[fam].get(key))]
+			if key in used:
+				choices = [v for v in choices if v != "default" and v not in used[key]]
+			configs[fam][key] = random.choice(choices)
+			if key in used:
+				used[key].add(configs[fam][key])
+	return configs
+
+
 def _rate_ok():
 	key = f"draftly_theme_ai:{frappe.session.user}"
 	cache = frappe.cache()
@@ -80,7 +97,7 @@ def _rate_ok():
 
 
 @frappe.whitelist()
-def design_options(company=None, letter_type=None, refresh=0):
+def design_options(company=None, letter_type=None, refresh=0, previous=None):
 	"""Three validated design configurations (Minimal, Modern, Elegant) for a company and letter type."""
 	frappe.only_for(["System Manager", "Draftly Manager", "Draftly Approver", "Draftly User"])
 	company = company or frappe.db.get_default("company")
@@ -94,6 +111,10 @@ def design_options(company=None, letter_type=None, refresh=0):
 	key = f"draftly_theme_opts:{digest}"
 	cache = frappe.cache()
 	source, configs = "cache", None
+	previous = frappe.parse_json(previous) if previous else {}
+	if not isinstance(previous, dict):
+		previous = {}
+	previous = {f: resolve_theme(f, previous.get(f))["params"] for f in FAMILIES if isinstance(previous.get(f), dict)}
 	if not int(refresh or 0):
 		configs = cache.get_value(key)
 	if not configs:
@@ -104,14 +125,20 @@ def design_options(company=None, letter_type=None, refresh=0):
 				f"Brand colours: primary {colours['primary']}, secondary {colours['secondary']}, "
 				f"accent {colours['accent']}. Letter type: {letter_type or 'general HR letter'}."
 			)
+			if previous:
+				user += " Suggest settings clearly different from these: " + json.dumps(previous)
 			configs = _parse(ai.chat(_system(), user, max_tokens=1500))
 			source = "ai"
+			if int(refresh or 0):
+				configs = _vary(configs, previous)
 			cache.set_value(key, configs, expires_in_sec=CACHE_DAYS * 86400)
 		except Exception as e:
 			frappe.log_error(
 				title="Draftly theme AI fallback", message=type(e).__name__ + ": " + str(e)[:200]
 			)
 			configs, source = _fallback(), "preset"
+			if int(refresh or 0):
+				configs = _vary(configs, previous)
 	return {
 		"source": source,
 		"colours": colours,

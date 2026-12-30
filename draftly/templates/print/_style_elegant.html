@@ -1,0 +1,21 @@
+{# Alternative looks for the Elegant layout; "default" and "accent" need no extra CSS. #}
+{% if t.params.style == "soft" %}<style>
+.lh { background: {{ t.tint3 }}; border-radius: 4mm; padding: 5mm 4mm; }
+.orn .ln { border-top-style: dotted; }
+.subj .box { background: {{ t.tint3 }}; border: 0; border-radius: 8mm; }
+</style>{% elif t.params.style == "solid" %}<style>
+.lh { background: {{ t.c.fill }}; padding: 7mm 4mm; border-bottom: 2mm solid {{ t.c.accent }}; }
+.lh img { background: #FFFFFF; padding: 2mm 3mm; border-radius: 1.5mm; }
+.lh .nm { color: #FFFFFF; }
+.lh .tg { color: rgba(255,255,255,0.88); }
+.orn { display: none; }
+.cl { margin-top: 2mm; }
+.subj .box { background: {{ t.c.fill }}; border: 0; }
+.subj p { color: #FFFFFF; }
+</style>{% elif t.params.style == "outline" %}<style>
+.lh { border: 1.6mm double {{ t.c.accent }}; padding: 5mm 4mm; }
+.orn { display: none; }
+.cl { margin-top: 2mm; }
+.subj .box { border: 0; padding: 0; }
+.subj p { text-transform: uppercase; letter-spacing: 0.22em; text-decoration: underline; }
+</style>{% endif %}

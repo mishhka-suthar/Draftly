@@ -40,6 +40,7 @@ draftly.open_editor = function (frm, data, start, on_done) {
 			layout: "minimal",
 			density: "normal",
 			font: "default",
+			style: "default",
 			rule: "medium",
 			ornament: "line",
 			closing_strip: "on",
@@ -59,6 +60,19 @@ draftly.open_editor = function (frm, data, start, on_done) {
 	});
 	const fields = [
 		sel("layout", "Base layout", [["minimal"], ["modern"], ["elegant"]], p.layout),
+		{
+			fieldname: "style",
+			fieldtype: "Select",
+			label: __("Style"),
+			default: p.style,
+			options: [
+				{ value: "default", label: __("Layout default") },
+				{ value: "accent", label: __("Accent colour leads") },
+				{ value: "soft", label: __("Soft tints") },
+				{ value: "solid", label: __("Solid colour blocks") },
+				{ value: "outline", label: __("Outlined") },
+			],
+		},
 		{ fieldname: "primary", fieldtype: "Color", label: __("Primary"), default: c.primary },
 		{
 			fieldname: "secondary",
@@ -166,6 +180,7 @@ draftly.open_editor = function (frm, data, start, on_done) {
 		const params = {
 			density: v.density,
 			font: v.font,
+			style: v.style,
 			rule: v.rule,
 			ornament: v.ornament,
 			text_size: v.text_size,
@@ -459,6 +474,9 @@ draftly.open_design_dialog = function (frm) {
 						company: state.data.company,
 						letter_type: state.data.category,
 						refresh: refresh ? 1 : 0,
+						previous: refresh
+							? Object.fromEntries((state.options || []).map((o) => [o.key, o.params]))
+							: null,
 					},
 					callback(r) {
 						const res = r.message;
