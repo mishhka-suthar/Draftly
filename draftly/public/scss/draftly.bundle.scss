@@ -1,7 +1,8 @@
 /* Draftly design system. Every rule is scoped to body.draftly-ui, which the app bundle sets only on
    Draftly screens (its workspace and the Letter, Template, Letter Category and Letter Theme pages),
    so ERPNext and other apps are never restyled. Colours come from the Draftly icon:
-   indigo #181C9D -> blue #181ED9 on lavender #E6E6F1, with one warm amber accent. */
+   soft lavender with a peach accent, matching the envelope logo.
+   (Token names still say indigo/amber.) */
 
 @font-face { font-family: "Manrope"; font-weight: 400; font-display: swap; src: url("/assets/draftly/fonts/Manrope-400.ttf") format("truetype"); }
 @font-face { font-family: "Manrope"; font-weight: 500; font-display: swap; src: url("/assets/draftly/fonts/Manrope-500.ttf") format("truetype"); }
@@ -11,23 +12,23 @@
 
 body.draftly-ui {
 	/* brand tokens */
-	--dl-indigo: #181c9d;
-	--dl-blue: #181ed9;
-	--dl-grad: linear-gradient(135deg, #181c9d 0%, #181ed9 100%);
-	--dl-lav: #e6e6f1;
-	--dl-lav-1: #f3f3fa;
-	--dl-lav-2: #c9c9e8;
-	--dl-ink: #14143a;
-	--dl-amber: #f5a524;
-	--dl-amber-ink: #5c3a00;
+	--dl-indigo: #563f9a;
+	--dl-blue: #7259bb;
+	--dl-grad: linear-gradient(135deg, #563f9a 0%, #7259bb 100%);
+	--dl-lav: #e7e1f6;
+	--dl-lav-1: #f5f2fb;
+	--dl-lav-2: #d0c8e9;
+	--dl-ink: #201b33;
+	--dl-amber: #f98d6c;
+	--dl-amber-ink: #4a2414;
 	--dl-radius: 10px;
 	--dl-surface: #ffffff;
-	--dl-surface-2: #f6f6fb;
-	--dl-edge: #b9bcf0;
-	--dl-hover: #eef0ff;
-	--dl-shadow-1: 0 1px 2px rgba(24, 28, 157, 0.08);
-	--dl-shadow-2: 0 4px 14px rgba(24, 28, 157, 0.12);
-	--dl-shadow-3: 0 12px 28px rgba(24, 28, 157, 0.2);
+	--dl-surface-2: #f7f5fc;
+	--dl-edge: #c8bced;
+	--dl-hover: #f5f2fb;
+	--dl-shadow-1: 0 1px 2px rgba(86, 63, 154, 0.08);
+	--dl-shadow-2: 0 4px 14px rgba(86, 63, 154, 0.12);
+	--dl-shadow-3: 0 12px 28px rgba(86, 63, 154, 0.2);
 	--dl-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 	--dl-font: "Manrope", "Inter", system-ui, sans-serif;
 	--dl-font-display: "Playfair Display", Georgia, serif;
@@ -41,7 +42,7 @@ body.draftly-ui {
 	--navbar-bg: #ffffff;
 	--text-color: var(--dl-ink);
 	--heading-color: var(--dl-ink);
-	--border-color: #dcdcef;
+	--border-color: #e0d7f4;
 	--dark-border-color: var(--dl-lav-2);
 	--btn-primary: var(--dl-indigo);
 	--primary: var(--dl-indigo);
@@ -59,32 +60,32 @@ body.draftly-ui {
 }
 
 [data-theme="dark"] body.draftly-ui {
-	--dl-indigo: #9aa0ff;
-	--dl-blue: #aab0ff;
-	--dl-grad: linear-gradient(135deg, #2b30c9 0%, #4a50ff 100%);
-	--dl-lav: #22244a;
-	--dl-lav-1: #14152e;
-	--dl-lav-2: #34376a;
-	--dl-ink: #ecedff;
-	--dl-amber-ink: #ffe2a6;
-	--dl-surface: #1a1b3a;
-	--dl-surface-2: #14152e;
-	--dl-edge: #4a4fb0;
-	--dl-hover: #26285a;
+	--dl-indigo: #bba9f0;
+	--dl-blue: #c6b7f2;
+	--dl-grad: linear-gradient(135deg, #745bbc 0%, #8565e4 100%);
+	--dl-lav: #2d2547;
+	--dl-lav-1: #1b162c;
+	--dl-lav-2: #4d388a;
+	--dl-ink: #f3f0fb;
+	--dl-amber-ink: #4a2414;
+	--dl-surface: #231d37;
+	--dl-surface-2: #1b162c;
+	--dl-edge: #7760be;
+	--dl-hover: #412f74;
 	--dl-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
 	--dl-shadow-2: 0 4px 14px rgba(0, 0, 0, 0.45);
 	--dl-shadow-3: 0 12px 28px rgba(0, 0, 0, 0.55);
-	--bg-color: #0f1024;
-	--fg-color: #1a1b3a;
-	--card-bg: #1a1b3a;
-	--modal-bg: #1a1b3a;
-	--control-bg: #14152e;
-	--navbar-bg: #1a1b3a;
-	--border-color: #2d3060;
-	--dark-border-color: #3b3f7a;
-	--btn-default-bg: #26285a;
-	--btn-default-hover-bg: #34376a;
-	--text-muted: #a5a8d6;
+	--bg-color: #151122;
+	--fg-color: #231d37;
+	--card-bg: #231d37;
+	--modal-bg: #231d37;
+	--control-bg: #1b162c;
+	--navbar-bg: #231d37;
+	--border-color: #46337d;
+	--dark-border-color: #563f9a;
+	--btn-default-bg: #412f74;
+	--btn-default-hover-bg: #4d388a;
+	--text-muted: #b0a3d8;
 }
 
 /* Page surface and type */
@@ -109,13 +110,13 @@ body.draftly-ui .btn:hover::after, .draftly-dialog .btn:hover::after { transform
 
 /* primary: brand gradient, lifted */
 body.draftly-ui .btn-primary, .draftly-dialog .btn-primary, .draftly-dialog .btn-primary-dark {
-	background: linear-gradient(135deg, #181c9d 0%, #181ed9 100%); background-size: 160% 100%; background-position: 0 0;
+	background: linear-gradient(135deg, #563f9a 0%, #7259bb 100%); background-size: 160% 100%; background-position: 0 0;
 	color: #fff; border: 0;
-	box-shadow: 0 6px 14px rgba(24, 30, 217, 0.28), 0 1px 2px rgba(24, 28, 157, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+	box-shadow: 0 6px 14px rgba(114, 89, 187, 0.28), 0 1px 2px rgba(86, 63, 154, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 body.draftly-ui .btn-primary:hover, .draftly-dialog .btn-primary:hover {
 	background-position: 100% 0; color: #fff; transform: translateY(-2px);
-	box-shadow: 0 12px 24px rgba(24, 30, 217, 0.36), 0 1px 2px rgba(24, 28, 157, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+	box-shadow: 0 12px 24px rgba(114, 89, 187, 0.36), 0 1px 2px rgba(86, 63, 154, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 /* default / secondary: white with a lavender edge, indigo text; turns brand-tinted on hover */
 body.draftly-ui .btn-default, .draftly-dialog .btn-default, .draftly-dialog .btn-secondary, body.draftly-ui .btn-secondary {
@@ -124,11 +125,11 @@ body.draftly-ui .btn-default, .draftly-dialog .btn-default, .draftly-dialog .btn
 }
 body.draftly-ui .btn-default:hover, .draftly-dialog .btn-default:hover, .draftly-dialog .btn-secondary:hover {
 	background: linear-gradient(180deg, #ffffff 0%, var(--dl-lav) 100%); color: var(--dl-blue); border-color: var(--dl-blue);
-	transform: translateY(-1px); box-shadow: 0 6px 14px rgba(24, 30, 217, 0.16);
+	transform: translateY(-1px); box-shadow: 0 6px 14px rgba(114, 89, 187, 0.16);
 }
 /* danger */
 body.draftly-ui .btn-danger, .draftly-dialog .btn-danger {
-	background: linear-gradient(135deg, #c42b2b 0%, #e04747 100%); color: #fff; border: 0; box-shadow: 0 6px 14px rgba(196, 43, 43, 0.28);
+	background: linear-gradient(135deg, #f98d6c 0%, #f98d6c 100%); color: #fff; border: 0; box-shadow: 0 6px 14px rgba(249, 141, 108, 0.28);
 }
 /* small and icon buttons keep a tidy footprint */
 body.draftly-ui .btn-xs, body.draftly-ui .btn-sm, .draftly-dialog .btn-xs, .draftly-dialog .btn-sm { height: 28px; padding: 0 11px; font-size: 12px; border-radius: 8px; }
@@ -141,33 +142,33 @@ body.draftly-ui .dropdown-menu { border: 1px solid var(--dl-lav-2); border-radiu
 body.draftly-ui .dropdown-menu .dropdown-item { border-radius: 8px; font-weight: 600; transition: background 0.14s, color 0.14s; }
 body.draftly-ui .dropdown-menu .dropdown-item:hover { background: var(--dl-lav); color: var(--dl-indigo); }
 [data-theme="dark"] body.draftly-ui .btn-default, [data-theme="dark"] .draftly-dialog .btn-default {
-	background: linear-gradient(180deg, #26285a 0%, #1f2148 100%); color: #c5c8ff; border-color: #3b3f7a;
+	background: linear-gradient(180deg, #412f74 0%, #2b2344 100%); color: #dcd2f2; border-color: #563f9a;
 }
 
-/* Print & Send: the one amber call to action */
+/* Print & Send: the one peach call to action */
 body.draftly-ui .btn.draftly-print-send {
 	display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 22px 0 7px; margin-right: 6px;
 	border: 0; border-radius: 999px; white-space: nowrap; line-height: 1;
-	background: linear-gradient(135deg, #ffd27a 0%, #f5a524 55%, #de8a00 100%); background-size: 160% 100%; background-position: 0 0;
+	background: linear-gradient(135deg, #fbac93 0%, #f98d6c 55%, #f98d6c 100%); background-size: 160% 100%; background-position: 0 0;
 	color: var(--dl-amber-ink); font-family: var(--dl-font-display); font-weight: 600; font-size: 15px; letter-spacing: 0.03em;
-	box-shadow: 0 6px 16px rgba(222, 138, 0, 0.38), 0 1px 2px rgba(120, 70, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+	box-shadow: 0 6px 16px rgba(249, 141, 108, 0.38), 0 1px 2px rgba(255, 255, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
 	animation: dl-glow 2.4s ease-out 0.4s 1;
 }
 body.draftly-ui .btn.draftly-print-send .ds-icon {
 	display: inline-flex; width: 26px; height: 26px; align-items: center; justify-content: center; flex: none;
-	border-radius: 50%; background: var(--dl-grad); color: #ffd27a; box-shadow: 0 2px 5px rgba(24, 28, 157, 0.45); transition: transform 0.25s var(--dl-ease);
+	border-radius: 50%; background: var(--dl-grad); color: #fbac93; box-shadow: 0 2px 5px rgba(86, 63, 154, 0.45); transition: transform 0.25s var(--dl-ease);
 }
 body.draftly-ui .btn.draftly-print-send .ds-icon svg { width: 14px; height: 14px; }
 body.draftly-ui .btn.draftly-print-send:hover, body.draftly-ui .btn.draftly-print-send:focus-visible {
 	background-position: 100% 0; transform: translateY(-2px); color: var(--dl-amber-ink);
-	box-shadow: 0 10px 22px rgba(222, 138, 0, 0.45), 0 1px 2px rgba(120, 70, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+	box-shadow: 0 10px 22px rgba(249, 141, 108, 0.45), 0 1px 2px rgba(255, 255, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 body.draftly-ui .btn.draftly-print-send:hover .ds-icon { transform: translateX(2px) rotate(-8deg); }
-@keyframes dl-glow { 0% { box-shadow: 0 0 0 0 rgba(245, 165, 36, 0.7), 0 6px 16px rgba(222, 138, 0, 0.38); } 100% { box-shadow: 0 0 0 14px rgba(245, 165, 36, 0), 0 6px 16px rgba(222, 138, 0, 0.38); } }
+@keyframes dl-glow { 0% { box-shadow: 0 0 0 0 rgba(249, 141, 108, 0.7), 0 6px 16px rgba(249, 141, 108, 0.38); } 100% { box-shadow: 0 0 0 14px rgba(249, 141, 108, 0), 0 6px 16px rgba(249, 141, 108, 0.38); } }
 
 /* Inputs */
 body.draftly-ui .form-control, body.draftly-ui .input-with-feedback { border-radius: 8px; border: 1px solid var(--border-color); transition: box-shadow 0.16s, border-color 0.16s; }
-body.draftly-ui .form-control:focus { border-color: var(--dl-blue); box-shadow: 0 0 0 3px rgba(24, 30, 217, 0.16); background: var(--control-bg); }
+body.draftly-ui .form-control:focus { border-color: var(--dl-blue); box-shadow: 0 0 0 3px rgba(114, 89, 187, 0.16); background: var(--control-bg); }
 body.draftly-ui .frappe-control .control-label, body.draftly-ui .form-section .section-head { font-weight: 700; color: var(--dl-ink); }
 
 /* Cards, sections, tables */
@@ -183,22 +184,22 @@ body.draftly-ui .indicator-pill, body.draftly-ui .indicator-pill-right, body.dra
 	border-radius: 999px; font-weight: 700; letter-spacing: 0.01em; padding: 3px 10px;
 }
 body.draftly-ui .indicator-pill.green, body.draftly-ui .indicator-pill-right.green { background: #dff5e8; color: #0b6b3a; }
-body.draftly-ui .indicator-pill.orange, body.draftly-ui .indicator-pill-right.orange { background: #fff0d1; color: #7a4a00; }
-body.draftly-ui .indicator-pill.red, body.draftly-ui .indicator-pill-right.red { background: #fde1e1; color: #a11b1b; }
-body.draftly-ui .indicator-pill.blue, body.draftly-ui .indicator-pill-right.blue { background: #dfe0ff; color: var(--dl-indigo); }
-body.draftly-ui .indicator-pill.gray, body.draftly-ui .indicator-pill-right.gray { background: var(--dl-lav); color: #4a4c7a; }
+body.draftly-ui .indicator-pill.orange, body.draftly-ui .indicator-pill-right.orange { background: #fbac93; color: #ffffff; }
+body.draftly-ui .indicator-pill.red, body.draftly-ui .indicator-pill-right.red { background: #fee7e0; color: #f98d6c; }
+body.draftly-ui .indicator-pill.blue, body.draftly-ui .indicator-pill-right.blue { background: #ebe6f8; color: var(--dl-indigo); }
+body.draftly-ui .indicator-pill.gray, body.draftly-ui .indicator-pill-right.gray { background: var(--dl-lav); color: #5c43a5; }
 [data-theme="dark"] body.draftly-ui .indicator-pill.green { background: #123a28; color: #7be0a8; }
-[data-theme="dark"] body.draftly-ui .indicator-pill.orange { background: #3d2c0b; color: #ffd27a; }
-[data-theme="dark"] body.draftly-ui .indicator-pill.red { background: #3f1717; color: #ff9c9c; }
-[data-theme="dark"] body.draftly-ui .indicator-pill.blue { background: #23265f; color: #b3b7ff; }
-[data-theme="dark"] body.draftly-ui .indicator-pill.gray { background: #26285a; color: #c5c8f0; }
+[data-theme="dark"] body.draftly-ui .indicator-pill.orange { background: #ffffff; color: #fbac93; }
+[data-theme="dark"] body.draftly-ui .indicator-pill.red { background: #f98d6c; color: #fbb5a0; }
+[data-theme="dark"] body.draftly-ui .indicator-pill.blue { background: #413076; color: #ccbef4; }
+[data-theme="dark"] body.draftly-ui .indicator-pill.gray { background: #412f74; color: #d1c7ee; }
 
 /* Draftly dialogs (the app adds .draftly-dialog to its own dialogs) */
-.draftly-dialog .modal-content { border: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(20, 20, 58, 0.35); font-family: "Manrope", system-ui, sans-serif; }
-.draftly-dialog .modal-header { background: linear-gradient(135deg, #181c9d 0%, #181ed9 100%); border: 0; padding: 14px 20px; }
+.draftly-dialog .modal-content { border: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(32, 27, 51, 0.35); font-family: "Manrope", system-ui, sans-serif; }
+.draftly-dialog .modal-header { background: linear-gradient(135deg, #563f9a 0%, #7259bb 100%); border: 0; padding: 14px 20px; }
 .draftly-dialog .modal-header .modal-title { color: #fff; font-family: "Playfair Display", Georgia, serif; font-weight: 600; letter-spacing: 0.01em; }
 .draftly-dialog .modal-header .btn-modal-close, .draftly-dialog .modal-header .btn-modal-minimize { color: #fff; opacity: 0.85; }
-.draftly-dialog .modal-footer { background: #f3f3fa; border-top: 1px solid #dcdcef; }
+.draftly-dialog .modal-footer { background: #f5f2fb; border-top: 1px solid #e0d7f4; }
 
 @media (prefers-reduced-motion: reduce) {
 	body.draftly-ui .btn, .draftly-dialog .btn, body.draftly-ui .btn.draftly-print-send, body.draftly-ui .btn.draftly-print-send .ds-icon { transition: none; animation: none; }
@@ -212,7 +213,7 @@ body.draftly-ui .indicator-pill.gray, body.draftly-ui .indicator-pill-right.gray
 
 /* Primary buttons win over Frappe's black default wherever Frappe uses its dark variant */
 html body.draftly-ui .btn-primary, html body.draftly-ui .btn-primary-dark, html body.draftly-ui .primary-action {
-	background: linear-gradient(135deg, #181c9d 0%, #181ed9 100%) !important; background-size: 160% 100% !important; color: #fff !important; border: 0 !important;
+	background: linear-gradient(135deg, #563f9a 0%, #7259bb 100%) !important; background-size: 160% 100% !important; color: #fff !important; border: 0 !important;
 }
 html body.draftly-ui .btn-primary:hover, html body.draftly-ui .btn-primary-dark:hover, html body.draftly-ui .primary-action:hover { background-position: 100% 0 !important; }
 
@@ -235,7 +236,7 @@ body.draftly-ui .standard-filter-section .form-control, body.draftly-ui .filter-
 body.draftly-ui .list-page-form .btn { background: var(--dl-surface); border: 1px solid var(--dl-lav-2); border-radius: 10px; font-weight: 600; color: var(--dl-ink); }
 body.draftly-ui .filter-selector .btn:hover, body.draftly-ui .sort-selector .btn:hover { border-color: var(--dl-blue); background: var(--dl-lav); }
 body.draftly-ui .filter-selector .filter-button.btn-primary-light, body.draftly-ui .filter-selector .btn.btn-primary-light {
-	background: #dfe0ff; color: var(--dl-indigo); border-color: #c5c8f6;
+	background: #ebe6f8; color: var(--dl-indigo); border-color: #d6cbf0;
 }
 
 /* List rows: roomy rounded rows with a brand accent on hover */
@@ -258,7 +259,7 @@ body.draftly-ui .form-sidebar .sidebar-section { border-color: var(--dl-lav-2); 
 body.draftly-ui .form-sidebar .sidebar-label, body.draftly-ui .form-sidebar .sidebar-section-title { font-weight: 700; color: var(--dl-indigo); }
 
 /* Left navigation (app header, search, items, user) */
-body.draftly-ui .body-sidebar { background: linear-gradient(180deg, #f3f3fa 0%, #e6e6f1 100%); border-right: 1px solid var(--dl-lav-2); }
+body.draftly-ui .body-sidebar { background: linear-gradient(180deg, #f5f2fb 0%, #e7e1f6 100%); border-right: 1px solid var(--dl-lav-2); }
 body.draftly-ui .body-sidebar .sidebar-header { border-radius: 12px; background: var(--dl-surface); border: 1px solid var(--dl-lav-2); box-shadow: var(--dl-shadow-1); margin: 8px; padding: 8px 10px; }
 body.draftly-ui .body-sidebar .header-title { font-family: var(--dl-font-display); font-weight: 600; color: var(--dl-indigo); }
 body.draftly-ui .body-sidebar .standard-items-band .item-anchor, body.draftly-ui .body-sidebar .standard-sidebar-item .item-anchor {
@@ -266,21 +267,21 @@ body.draftly-ui .body-sidebar .standard-items-band .item-anchor, body.draftly-ui
 }
 body.draftly-ui .body-sidebar .standard-items-band .item-anchor:hover, body.draftly-ui .body-sidebar .standard-sidebar-item .item-anchor:hover { background: var(--dl-surface); color: var(--dl-indigo); transform: translateX(2px); }
 body.draftly-ui .body-sidebar .active-sidebar .item-anchor, body.draftly-ui .body-sidebar .standard-sidebar-item.active-sidebar .item-anchor {
-	background: linear-gradient(135deg, #181c9d 0%, #181ed9 100%); color: #fff; box-shadow: 0 6px 14px rgba(24, 30, 217, 0.28);
+	background: linear-gradient(135deg, #563f9a 0%, #7259bb 100%); color: #fff; box-shadow: 0 6px 14px rgba(114, 89, 187, 0.28);
 }
 body.draftly-ui .body-sidebar .active-sidebar .sidebar-item-icon svg { stroke: #fff; }
 body.draftly-ui .body-sidebar .sidebar-user-button { border-radius: 12px; background: var(--dl-surface); border: 1px solid var(--dl-lav-2); padding: 6px 8px; }
 body.draftly-ui .body-sidebar .sidebar-user-button .avatar-name-email span:first-child { font-weight: 700; color: var(--dl-indigo); }
 
-[data-theme="dark"] body.draftly-ui .body-sidebar { background: linear-gradient(180deg, #14143a 0%, #101030 100%); border-color: #26285a; }
-[data-theme="dark"] body.draftly-ui .body-sidebar .sidebar-header, [data-theme="dark"] body.draftly-ui .body-sidebar .sidebar-user-button { background: #1b1b4a; border-color: #2c2f6a; }
-[data-theme="dark"] body.draftly-ui .body-sidebar .item-anchor { color: #dcdcf5; }
-[data-theme="dark"] body.draftly-ui .body-sidebar .item-anchor:hover { background: #23265f; color: #fff; }
+[data-theme="dark"] body.draftly-ui .body-sidebar { background: linear-gradient(180deg, #201b33 0%, #1b162a 100%); border-color: #412f74; }
+[data-theme="dark"] body.draftly-ui .body-sidebar .sidebar-header, [data-theme="dark"] body.draftly-ui .body-sidebar .sidebar-user-button { background: #2a2243; border-color: #493684; }
+[data-theme="dark"] body.draftly-ui .body-sidebar .item-anchor { color: #e4dcf5; }
+[data-theme="dark"] body.draftly-ui .body-sidebar .item-anchor:hover { background: #413076; color: #fff; }
 [data-theme="dark"] body.draftly-ui .page-head .page-actions .prev-doc, [data-theme="dark"] body.draftly-ui .page-head .page-actions .next-doc,
-[data-theme="dark"] body.draftly-ui .page-head .page-actions .menu-btn-group .btn { background: #1b1b4a; border-color: #2c2f6a; color: #b3b7ff; }
-[data-theme="dark"] body.draftly-ui .form-sidebar .sidebar-meta-details { background: #1b1b4a; border-color: #2c2f6a; }
-[data-theme="dark"] body.draftly-ui .form-sidebar .form-title-edit, [data-theme="dark"] body.draftly-ui .form-sidebar .form-print, [data-theme="dark"] body.draftly-ui .form-sidebar .like-action { background: #14143a; border-color: #2c2f6a; color: #b3b7ff; }
-[data-theme="dark"] body.draftly-ui .standard-filter-section .form-control, [data-theme="dark"] body.draftly-ui .filter-selector .btn, [data-theme="dark"] body.draftly-ui .sort-selector .btn { background: #1b1b4a; border-color: #2c2f6a; color: #dcdcf5; }
+[data-theme="dark"] body.draftly-ui .page-head .page-actions .menu-btn-group .btn { background: #2a2243; border-color: #493684; color: #ccbef4; }
+[data-theme="dark"] body.draftly-ui .form-sidebar .sidebar-meta-details { background: #2a2243; border-color: #493684; }
+[data-theme="dark"] body.draftly-ui .form-sidebar .form-title-edit, [data-theme="dark"] body.draftly-ui .form-sidebar .form-print, [data-theme="dark"] body.draftly-ui .form-sidebar .like-action { background: #201b33; border-color: #493684; color: #ccbef4; }
+[data-theme="dark"] body.draftly-ui .standard-filter-section .form-control, [data-theme="dark"] body.draftly-ui .filter-selector .btn, [data-theme="dark"] body.draftly-ui .sort-selector .btn { background: #2a2243; border-color: #493684; color: #e4dcf5; }
 
 /* ---- One shared "chip" style for every secondary control: round, near-white, soft indigo edge ---- */
 html body.draftly-ui .btn-default, html body.draftly-ui .btn-secondary, html body.draftly-ui .btn-light,
@@ -289,7 +290,7 @@ html body.draftly-ui .filter-selector .btn, html body.draftly-ui .sort-selector 
 html body.draftly-ui .menu-btn-group .btn, html body.draftly-ui .view-switcher .btn, html body.draftly-ui .list-paging-area .btn,
 html body.draftly-ui .form-sidebar .btn, html body.draftly-ui .actions-btn-group .btn:not(.btn-primary) {
 	background: linear-gradient(180deg, var(--dl-surface) 0%, var(--dl-surface-2) 100%); color: var(--dl-indigo);
-	border: 1.5px solid var(--dl-edge); border-radius: 999px; box-shadow: 0 1px 2px rgba(24, 28, 157, 0.08);
+	border: 1.5px solid var(--dl-edge); border-radius: 999px; box-shadow: 0 1px 2px rgba(86, 63, 154, 0.08);
 	font-weight: 600; transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 html body.draftly-ui .btn-default:hover, html body.draftly-ui .btn-secondary:hover, html body.draftly-ui .btn-light:hover,
@@ -297,7 +298,7 @@ html body.draftly-ui .btn-primary-light:hover, html body.draftly-ui .page-action
 html body.draftly-ui .filter-selector .btn:hover, html body.draftly-ui .sort-selector .btn:hover, html body.draftly-ui .list-page-form .btn:not(.btn-primary):hover,
 html body.draftly-ui .menu-btn-group .btn:hover, html body.draftly-ui .view-switcher .btn:hover, html body.draftly-ui .list-paging-area .btn:hover,
 html body.draftly-ui .form-sidebar .btn:hover {
-	background: var(--dl-hover); border-color: var(--dl-blue); color: var(--dl-indigo); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(24, 30, 217, 0.14);
+	background: var(--dl-hover); border-color: var(--dl-blue); color: var(--dl-indigo); transform: translateY(-1px); box-shadow: 0 4px 10px rgba(114, 89, 187, 0.14);
 }
 /* icon-only controls are perfect circles; the "..." menu, refresh, arrows, settings gear */
 html body.draftly-ui .btn-icon, html body.draftly-ui .icon-btn, html body.draftly-ui .menu-btn-group .btn,
@@ -313,9 +314,9 @@ html body.draftly-ui .filter-chip, html body.draftly-ui .filter-pill, html body.
 [data-theme="dark"] html body.draftly-ui .btn-default, [data-theme="dark"] body.draftly-ui .btn-default,
 [data-theme="dark"] body.draftly-ui .filter-selector .btn, [data-theme="dark"] body.draftly-ui .sort-selector .btn,
 [data-theme="dark"] body.draftly-ui .menu-btn-group .btn, [data-theme="dark"] body.draftly-ui .page-actions .btn:not(.btn-primary):not(.draftly-print-send) {
-	background: linear-gradient(180deg, #1f2058 0%, #181a4a 100%); color: #c5c8ff; border-color: #4a4fb0;
+	background: linear-gradient(180deg, #31284f 0%, #292141 100%); color: #dcd2f2; border-color: #7760be;
 }
-[data-theme="dark"] body.draftly-ui .dropdown-menu { background: #14143a; border-color: #4a4fb0; }
+[data-theme="dark"] body.draftly-ui .dropdown-menu { background: #201b33; border-color: #7760be; }
 
 /* ---- Phase 4: dialogs and micro-interactions ---- */
 @keyframes dl-pop { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
@@ -329,32 +330,32 @@ html body.draftly-ui .filter-chip, html body.draftly-ui .filter-pill, html body.
 .draftly-dialog .form-control, .draftly-dialog select.form-control, .draftly-dialog textarea.form-control {
 	border: 1.5px solid var(--dl-edge); border-radius: 10px; background: var(--dl-surface); transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.draftly-dialog .form-control:focus { border-color: var(--dl-blue, #181ed9); box-shadow: 0 0 0 3px rgba(24, 30, 217, 0.15); }
-.draftly-dialog .control-label { font-weight: 700; color: #181c9d; }
-.draftly-dialog .help-box, .draftly-dialog .small.text-muted { color: #5b5e8f !important; }
-.draftly-dialog .alert { border-radius: 12px; border: 1.5px solid var(--dl-edge); background: #f3f3fa; color: #14143a; }
-.draftly-dialog .card { border: 1.5px solid var(--dl-edge); border-radius: 12px; box-shadow: 0 2px 6px rgba(24, 28, 157, 0.08); animation: dl-rise 0.25s ease-out both; transition: transform 0.15s ease, box-shadow 0.15s ease; }
-.draftly-dialog .card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(24, 30, 217, 0.16); }
-.draftly-dialog a.dl-refresh, .draftly-dialog a.dl-refresh:visited { color: #181ed9; font-weight: 600; cursor: pointer; }
+.draftly-dialog .form-control:focus { border-color: var(--dl-blue, #7259bb); box-shadow: 0 0 0 3px rgba(114, 89, 187, 0.15); }
+.draftly-dialog .control-label { font-weight: 700; color: #563f9a; }
+.draftly-dialog .help-box, .draftly-dialog .small.text-muted { color: #6e54b9 !important; }
+.draftly-dialog .alert { border-radius: 12px; border: 1.5px solid var(--dl-edge); background: #f5f2fb; color: #201b33; }
+.draftly-dialog .card { border: 1.5px solid var(--dl-edge); border-radius: 12px; box-shadow: 0 2px 6px rgba(86, 63, 154, 0.08); animation: dl-rise 0.25s ease-out both; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.draftly-dialog .card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(114, 89, 187, 0.16); }
+.draftly-dialog a.dl-refresh, .draftly-dialog a.dl-refresh:visited { color: #7259bb; font-weight: 600; cursor: pointer; }
 
 /* design chooser cards: lift on hover, clear selected state, loading shimmer under thumbnails */
 .draftly-dialog .dl-card {
-	border: 2px solid #dcdcef !important; border-radius: 14px !important; background: var(--dl-surface); padding: 8px !important;
+	border: 2px solid #e0d7f4 !important; border-radius: 14px !important; background: var(--dl-surface); padding: 8px !important;
 	transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; animation: dl-rise 0.28s ease-out both;
 }
-.draftly-dialog .dl-card:hover { transform: translateY(-3px); border-color: var(--dl-edge) !important; box-shadow: 0 14px 28px rgba(24, 30, 217, 0.16); }
-.draftly-dialog .dl-card:focus-visible { outline: 3px solid rgba(24, 30, 217, 0.35); outline-offset: 2px; }
-.draftly-dialog .dl-card.dl-selected { border-color: #181ed9 !important; background: linear-gradient(180deg, var(--dl-lav-1), var(--dl-surface)); box-shadow: 0 0 0 3px rgba(24, 30, 217, 0.18), 0 14px 28px rgba(24, 30, 217, 0.18); position: relative; }
+.draftly-dialog .dl-card:hover { transform: translateY(-3px); border-color: var(--dl-edge) !important; box-shadow: 0 14px 28px rgba(114, 89, 187, 0.16); }
+.draftly-dialog .dl-card:focus-visible { outline: 3px solid rgba(114, 89, 187, 0.35); outline-offset: 2px; }
+.draftly-dialog .dl-card.dl-selected { border-color: #7259bb !important; background: linear-gradient(180deg, var(--dl-lav-1), var(--dl-surface)); box-shadow: 0 0 0 3px rgba(114, 89, 187, 0.18), 0 14px 28px rgba(114, 89, 187, 0.18); position: relative; }
 .draftly-dialog .dl-card.dl-selected::after {
 	content: "\2713"; position: absolute; top: -9px; right: -9px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-	background: linear-gradient(135deg, #181c9d, #181ed9); color: #fff; font-size: 13px; font-weight: 800; box-shadow: 0 4px 10px rgba(24, 30, 217, 0.4);
+	background: linear-gradient(135deg, #563f9a, #7259bb); color: #fff; font-size: 13px; font-weight: 800; box-shadow: 0 4px 10px rgba(114, 89, 187, 0.4);
 }
 .draftly-dialog .dl-card:nth-child(2) { animation-delay: 0.04s; } .draftly-dialog .dl-card:nth-child(3) { animation-delay: 0.08s; }
 .draftly-dialog .dl-card:nth-child(4) { animation-delay: 0.12s; } .draftly-dialog .dl-card:nth-child(5) { animation-delay: 0.16s; }
-.draftly-dialog .dl-card > div:first-child { color: #181c9d; font-family: "Manrope", sans-serif; }
+.draftly-dialog .dl-card > div:first-child { color: #563f9a; font-family: "Manrope", sans-serif; }
 .draftly-dialog .dl-frame {
-	border-radius: 10px; border: 1px solid #e3e3f3;
-	background: linear-gradient(90deg, #f3f3fa 0%, #e6e6f1 50%, #f3f3fa 100%) !important; background-size: 600px 100% !important; animation: dl-shimmer 1.4s linear infinite;
+	border-radius: 10px; border: 1px solid #e7e0f6;
+	background: linear-gradient(90deg, #f5f2fb 0%, #e7e1f6 50%, #f5f2fb 100%) !important; background-size: 600px 100% !important; animation: dl-shimmer 1.4s linear infinite;
 }
 .draftly-dialog .dl-frame img { position: relative; background: var(--dl-surface); }
 .draftly-dialog .dl-status { font-weight: 600; }
@@ -363,14 +364,14 @@ html body.draftly-ui .filter-chip, html body.draftly-ui .filter-pill, html body.
 /* send / share buttons in the dialog footer */
 .draftly-dialog .modal-footer .custom-actions .btn { min-width: 150px; }
 
-[data-theme="dark"] .draftly-dialog .modal-body { background: #14143a; color: #dcdcf5; }
-[data-theme="dark"] .draftly-dialog .modal-footer { background: #101030; border-color: #26285a; }
-[data-theme="dark"] .draftly-dialog .form-control { background: #1b1b4a; border-color: #4a4fb0; color: #fff; }
-[data-theme="dark"] .draftly-dialog .control-label, [data-theme="dark"] .draftly-dialog .dl-card > div:first-child { color: #b3b7ff; }
-[data-theme="dark"] .draftly-dialog .dl-card, [data-theme="dark"] .draftly-dialog .card { background: #1b1b4a; border-color: #2c2f6a !important; }
-[data-theme="dark"] .draftly-dialog .dl-card.dl-selected { background: #23265f; border-color: #7a80ff !important; }
-[data-theme="dark"] .draftly-dialog .alert { background: #1b1b4a; border-color: #4a4fb0; color: #dcdcf5; }
-[data-theme="dark"] .draftly-dialog .dl-frame { background: linear-gradient(90deg, #1b1b4a, #26285a, #1b1b4a) !important; background-size: 600px 100% !important; }
+[data-theme="dark"] .draftly-dialog .modal-body { background: #201b33; color: #e4dcf5; }
+[data-theme="dark"] .draftly-dialog .modal-footer { background: #1b162a; border-color: #412f74; }
+[data-theme="dark"] .draftly-dialog .form-control { background: #2a2243; border-color: #7760be; color: #fff; }
+[data-theme="dark"] .draftly-dialog .control-label, [data-theme="dark"] .draftly-dialog .dl-card > div:first-child { color: #ccbef4; }
+[data-theme="dark"] .draftly-dialog .dl-card, [data-theme="dark"] .draftly-dialog .card { background: #2a2243; border-color: #493684 !important; }
+[data-theme="dark"] .draftly-dialog .dl-card.dl-selected { background: #413076; border-color: #a58eeb !important; }
+[data-theme="dark"] .draftly-dialog .alert { background: #2a2243; border-color: #7760be; color: #e4dcf5; }
+[data-theme="dark"] .draftly-dialog .dl-frame { background: linear-gradient(90deg, #2a2243, #412f74, #2a2243) !important; background-size: 600px 100% !important; }
 
 @media (max-width: 767px) {
 	.draftly-dialog .modal-dialog { margin: 8px; max-width: none; }
@@ -400,11 +401,11 @@ html body.draftly-ui .filter-chip, html body.draftly-ui .filter-pill, html body.
 /* ---- v16 "es-button" controls (List View, Filter, X, sort, "...") get the same round chip as the refresh button ---- */
 html body.draftly-ui :is(.page-head, .page-form, .list-page-form, .filter-selector, .sort-selector, .view-switcher, .custom-btn-group, .menu-btn-group, .standard-filter-section, .list-paging-area, .form-sidebar) .es-button:not([data-variant="solid"]) {
 	background: linear-gradient(180deg, var(--dl-surface) 0%, var(--dl-surface-2) 100%) !important; color: var(--dl-indigo) !important;
-	border: 1.5px solid var(--dl-edge) !important; border-radius: 999px !important; box-shadow: 0 1px 2px rgba(24, 28, 157, 0.08) !important;
+	border: 1.5px solid var(--dl-edge) !important; border-radius: 999px !important; box-shadow: 0 1px 2px rgba(86, 63, 154, 0.08) !important;
 	font-weight: 600; min-height: 34px; transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 html body.draftly-ui :is(.page-head, .page-form, .list-page-form, .filter-selector, .sort-selector, .view-switcher, .custom-btn-group, .menu-btn-group, .standard-filter-section, .list-paging-area, .form-sidebar) .es-button:not([data-variant="solid"]):hover {
-	background: var(--dl-hover) !important; border-color: var(--dl-blue) !important; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(24, 30, 217, 0.14) !important;
+	background: var(--dl-hover) !important; border-color: var(--dl-blue) !important; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(114, 89, 187, 0.14) !important;
 }
 html body.draftly-ui :is(.page-head, .page-form, .list-page-form, .filter-selector, .sort-selector, .view-switcher, .custom-btn-group, .menu-btn-group, .standard-filter-section) .es-button[data-icon-button="true"] {
 	width: 34px; height: 34px; padding: 0 !important; border-radius: 50% !important; justify-content: center;
@@ -415,30 +416,30 @@ html body.draftly-ui .filter-selector .es-button, html body.draftly-ui .sort-sel
 html body.draftly-ui .es-button .icon, html body.draftly-ui .es-button svg { stroke: currentColor; }
 /* an active filter count keeps a visible badge */
 html body.draftly-ui .filter-selector .filter-label { background: var(--dl-indigo); color: #fff; border-radius: 999px; padding: 0 7px; margin-left: 6px; font-weight: 700; }
-[data-theme="dark"] html body.draftly-ui .filter-selector .filter-label, [data-theme="dark"] body.draftly-ui .filter-selector .filter-label { color: #14143a; }
+[data-theme="dark"] html body.draftly-ui .filter-selector .filter-label, [data-theme="dark"] body.draftly-ui .filter-selector .filter-label { color: #201b33; }
 
 /* ---- es-button in dialogs and primary (solid) es-buttons everywhere on Draftly screens ---- */
 html body.draftly-ui .es-button[data-variant="solid"], .draftly-dialog .es-button[data-variant="solid"],
 .draftly-dialog .modal-footer .es-button:not([data-variant]):last-child, .draftly-dialog .modal-footer .btn-primary {
-	background: linear-gradient(135deg, #181c9d 0%, #181ed9 100%) !important; color: #fff !important; border: 0 !important; border-radius: 10px !important;
+	background: linear-gradient(135deg, #563f9a 0%, #7259bb 100%) !important; color: #fff !important; border: 0 !important; border-radius: 10px !important;
 	font-weight: 700; min-height: 34px; padding: 0 20px;
-	box-shadow: 0 6px 14px rgba(24, 30, 217, 0.28), 0 1px 2px rgba(24, 28, 157, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+	box-shadow: 0 6px 14px rgba(114, 89, 187, 0.28), 0 1px 2px rgba(86, 63, 154, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 	transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 html body.draftly-ui .es-button[data-variant="solid"]:hover, .draftly-dialog .es-button[data-variant="solid"]:hover, .draftly-dialog .modal-footer .btn-primary:hover {
-	transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 12px 24px rgba(24, 30, 217, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+	transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 12px 24px rgba(114, 89, 187, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
 }
 html body.draftly-ui .es-button[data-variant="solid"]:active, .draftly-dialog .es-button[data-variant="solid"]:active { transform: translateY(0) scale(0.97); }
 .draftly-dialog .es-button:not([data-variant="solid"]) {
-	background: linear-gradient(180deg, #ffffff 0%, #f6f6fb 100%) !important; color: #181c9d !important; border: 1.5px solid #b9bcf0 !important;
-	border-radius: 999px !important; font-weight: 600; min-height: 34px; box-shadow: 0 1px 2px rgba(24, 28, 157, 0.08) !important;
+	background: linear-gradient(180deg, #ffffff 0%, #f7f5fc 100%) !important; color: #563f9a !important; border: 1.5px solid #c8bced !important;
+	border-radius: 999px !important; font-weight: 600; min-height: 34px; box-shadow: 0 1px 2px rgba(86, 63, 154, 0.08) !important;
 	transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
-.draftly-dialog .es-button:not([data-variant="solid"]):hover { background: #eef0ff !important; border-color: #181ed9 !important; transform: translateY(-1px); }
+.draftly-dialog .es-button:not([data-variant="solid"]):hover { background: #f5f2fb !important; border-color: #7259bb !important; transform: translateY(-1px); }
 .draftly-dialog .modal-header .es-button { background: rgba(255, 255, 255, 0.14) !important; color: #fff !important; border: 0 !important; box-shadow: none !important; }
 .draftly-dialog .modal-header .es-button:hover { background: rgba(255, 255, 255, 0.28) !important; transform: none; }
 .draftly-dialog .es-button svg, .draftly-dialog .es-button .icon { stroke: currentColor; }
-[data-theme="dark"] .draftly-dialog .es-button:not([data-variant="solid"]) { background: linear-gradient(180deg, #1f2058, #181a4a) !important; color: #c5c8ff !important; border-color: #4a4fb0 !important; }
+[data-theme="dark"] .draftly-dialog .es-button:not([data-variant="solid"]) { background: linear-gradient(180deg, #31284f, #292141) !important; color: #dcd2f2 !important; border-color: #7760be !important; }
 
 /* ---- buttons inside Draftly dialog bodies (small action buttons on cards, editor and colour step) ---- */
 .draftly-dialog .modal-body .btn, .draftly-dialog .modal-body .es-button {
@@ -446,19 +447,195 @@ html body.draftly-ui .es-button[data-variant="solid"]:active, .draftly-dialog .e
 	display: inline-flex; align-items: center; justify-content: center; gap: 7px;
 }
 .draftly-dialog .modal-body .btn-primary, .draftly-dialog .modal-body .es-button[data-variant="solid"] {
-	background: linear-gradient(135deg, #181c9d 0%, #181ed9 100%) !important; color: #fff !important; border: 0 !important; border-radius: 10px !important;
-	box-shadow: 0 6px 14px rgba(24, 30, 217, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+	background: linear-gradient(135deg, #563f9a 0%, #7259bb 100%) !important; color: #fff !important; border: 0 !important; border-radius: 10px !important;
+	box-shadow: 0 6px 14px rgba(114, 89, 187, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
-.draftly-dialog .modal-body .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 12px 24px rgba(24, 30, 217, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important; }
+.draftly-dialog .modal-body .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 12px 24px rgba(114, 89, 187, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important; }
 .draftly-dialog .modal-body .btn-default, .draftly-dialog .modal-body .btn-secondary {
-	background: linear-gradient(180deg, #ffffff, #f6f6fb) !important; color: #181c9d !important; border: 1.5px solid #b9bcf0 !important; border-radius: 999px !important;
-	box-shadow: 0 1px 2px rgba(24, 28, 157, 0.08) !important;
+	background: linear-gradient(180deg, #ffffff, #f7f5fc) !important; color: #563f9a !important; border: 1.5px solid #c8bced !important; border-radius: 999px !important;
+	box-shadow: 0 1px 2px rgba(86, 63, 154, 0.08) !important;
 }
-.draftly-dialog .modal-body .btn-default:hover { background: #eef0ff !important; border-color: #181ed9 !important; transform: translateY(-1px); box-shadow: 0 6px 14px rgba(24, 30, 217, 0.16) !important; }
+.draftly-dialog .modal-body .btn-default:hover { background: #f5f2fb !important; border-color: #7259bb !important; transform: translateY(-1px); box-shadow: 0 6px 14px rgba(114, 89, 187, 0.16) !important; }
 /* a small glyph gives each action a clear meaning */
 .draftly-dialog .btn.dl-edit::before { content: "\270E"; font-size: 15px; }
-.draftly-dialog .btn.dl-suggest::before { content: "\2726"; font-size: 14px; color: #f5a524; }
+.draftly-dialog .btn.dl-suggest::before { content: "\2726"; font-size: 14px; color: #f98d6c; }
 .draftly-dialog .btn.dl-apply::before { content: "\2713"; font-size: 14px; }
 .draftly-dialog .card .btn-primary::before { content: "\2713"; font-size: 14px; }
 .draftly-dialog .btn.dl-edit { width: 100%; }
-[data-theme="dark"] .draftly-dialog .modal-body .btn-default { background: linear-gradient(180deg, #1f2058, #181a4a) !important; color: #c5c8ff !important; border-color: #4a4fb0 !important; }
+[data-theme="dark"] .draftly-dialog .modal-body .btn-default { background: linear-gradient(180deg, #31284f, #292141) !important; color: #dcd2f2 !important; border-color: #7760be !important; }
+
+/* ==== Glass layer: frosted, translucent surfaces over a soft brand-coloured backdrop ====
+   Cards use translucency only. Real blur is kept to the header and overlays, because a blurred
+   card traps its own dropdowns behind the next card. */
+body.draftly-ui {
+	--dl-glass: rgba(255, 255, 255, 0.58);
+	--dl-glass-strong: rgba(255, 255, 255, 0.8);
+	--dl-glass-edge: rgba(255, 255, 255, 0.9);
+	--dl-glass-shadow: 0 10px 32px rgba(86, 63, 154, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+	--dl-rule: rgba(32, 27, 51, 0.22);
+	background:
+		radial-gradient(52vw 52vw at 8% 0%, rgba(114, 89, 187, 0.2), transparent 62%),
+		radial-gradient(46vw 46vw at 100% 18%, rgba(148, 120, 231, 0.2), transparent 62%),
+		radial-gradient(44vw 44vw at 55% 108%, rgba(249, 141, 108, 0.16), transparent 62%),
+		#f2effa;
+	background-attachment: fixed;
+}
+[data-theme="dark"] body.draftly-ui {
+	--dl-glass: rgba(43, 35, 69, 0.55);
+	--dl-glass-strong: rgba(35, 29, 55, 0.84);
+	--dl-glass-edge: rgba(215, 205, 240, 0.16);
+	--dl-glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+	--dl-rule: rgba(243, 240, 251, 0.22);
+	background:
+		radial-gradient(52vw 52vw at 8% 0%, rgba(133, 101, 228, 0.3), transparent 62%),
+		radial-gradient(46vw 46vw at 100% 18%, rgba(144, 115, 230, 0.22), transparent 62%),
+		radial-gradient(44vw 44vw at 55% 108%, rgba(249, 141, 108, 0.12), transparent 62%),
+		#151122;
+	background-attachment: fixed;
+}
+/* let the backdrop show through Frappe's solid wrappers */
+body.draftly-ui .main-section, body.draftly-ui .page-container, body.draftly-ui .page-body,
+body.draftly-ui .layout-main, body.draftly-ui .layout-main-section-wrapper, body.draftly-ui .layout-main-section,
+body.draftly-ui .form-page, body.draftly-ui .form-layout, body.draftly-ui .std-form-layout, body.draftly-ui .editor-js-container { background: transparent !important; }
+
+body.draftly-ui .page-head {
+	background: var(--dl-glass) !important; border-bottom: 1px solid var(--dl-glass-edge);
+	-webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+}
+body.draftly-ui .page-head .page-head-content { background: transparent; }
+
+body.draftly-ui .form-layout .form-section, body.draftly-ui .form-layout .form-dashboard-section,
+body.draftly-ui .frappe-card, body.draftly-ui .widget, body.draftly-ui .frappe-list, body.draftly-ui .form-sidebar .sidebar-meta-details {
+	background: var(--dl-glass) !important; border: 1px solid var(--dl-glass-edge) !important;
+	border-radius: 16px; box-shadow: var(--dl-glass-shadow);
+}
+body.draftly-ui .frappe-list { padding: 4px 8px; }
+body.draftly-ui .list-row, body.draftly-ui .list-row-container { background: transparent; }
+body.draftly-ui .list-row:hover { background: var(--dl-glass-strong); }
+body.draftly-ui .list-row-head { background: var(--dl-glass-strong) !important; }
+
+body.draftly-ui .body-sidebar { background: var(--dl-glass) !important; border-right: 1px solid var(--dl-glass-edge); }
+body.draftly-ui .body-sidebar .sidebar-header, body.draftly-ui .body-sidebar .sidebar-user-button {
+	background: var(--dl-glass-strong); border-color: var(--dl-glass-edge);
+}
+
+body.draftly-ui .form-control, body.draftly-ui .ql-container, body.draftly-ui .ql-toolbar { background-color: var(--dl-glass-strong); }
+body.draftly-ui .dropdown-menu, body.draftly-ui .awesomplete > ul { background: var(--dl-surface); border: 1px solid var(--dl-lav-2); box-shadow: var(--dl-glass-shadow); }
+
+/* dialogs: the page behind is frosted, the panel itself stays readable */
+.modal.draftly-dialog { -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); }
+.draftly-dialog .modal-content { background: rgba(255, 255, 255, 0.86); border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 18px; }
+.draftly-dialog .modal-header { background: linear-gradient(135deg, rgba(86, 63, 154, 0.92), rgba(114, 89, 187, 0.84)); }
+.draftly-dialog .modal-body { background: transparent; }
+.draftly-dialog .modal-footer { background: rgba(245, 242, 251, 0.6); }
+.draftly-dialog .dl-card, .draftly-dialog .card { background: rgba(255, 255, 255, 0.6); box-shadow: 0 8px 22px rgba(86, 63, 154, 0.1); }
+[data-theme="dark"] .draftly-dialog .modal-content { background: rgba(32, 27, 51, 0.9); border-color: rgba(215, 205, 240, 0.16); }
+[data-theme="dark"] .draftly-dialog .modal-body { background: transparent; }
+[data-theme="dark"] .draftly-dialog .modal-footer { background: rgba(27, 22, 42, 0.6); }
+
+/* ==== Swiss accents: flush-left, small tracked capitals, hairline rules, aligned figures ==== */
+body.draftly-ui { font-variant-numeric: tabular-nums lining-nums; }
+body.draftly-ui .form-section .section-head, body.draftly-ui .widget .widget-head .widget-title {
+	font-family: var(--dl-font); font-weight: 800; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; text-align: left;
+}
+body.draftly-ui .form-section .section-head { width: 100%; padding-top: 10px; border-top: 1px solid var(--dl-rule); position: relative; }
+body.draftly-ui .form-section .section-head::before {
+	content: ""; position: absolute; top: -2px; left: 0; width: 32px; height: 3px; background: var(--dl-indigo);
+}
+body.draftly-ui .list-row-head { border-bottom: 2px solid var(--dl-ink); border-radius: 0; letter-spacing: 0.12em; }
+body.draftly-ui .number-widget-box .number { font-family: var(--dl-font); font-weight: 800; letter-spacing: -0.03em; font-size: 34px; text-align: left; }
+
+@media (prefers-reduced-transparency: reduce) {
+	body.draftly-ui { --dl-glass: var(--dl-surface); --dl-glass-strong: var(--dl-surface); }
+	body.draftly-ui .page-head, .modal.draftly-dialog { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ==== Glass, stronger: more see-through panels with a light sheen, over soft paper-and-ink shapes ==== */
+body.draftly-ui {
+	--dl-glass: linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.28));
+	--dl-glass-strong: rgba(255, 255, 255, 0.66);
+	--dl-glass-shadow: 0 14px 40px rgba(49, 40, 77, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+	--dl-seal: #f8a98f;
+	background:
+		radial-gradient(circle at 12% 16%, rgba(90, 66, 162, 0.34) 0 11vw, transparent 24vw),
+		radial-gradient(circle at 92% 12%, rgba(249, 141, 108, 0.24) 0 8vw, transparent 21vw),
+		radial-gradient(circle at 74% 86%, rgba(90, 66, 162, 0.24) 0 12vw, transparent 27vw),
+		radial-gradient(circle at 22% 94%, rgba(248, 161, 129, 0.32) 0 10vw, transparent 24vw),
+		#e8e2f6;
+	background-attachment: fixed;
+}
+[data-theme="dark"] body.draftly-ui {
+	--dl-glass: linear-gradient(145deg, rgba(87, 64, 156, 0.52), rgba(40, 33, 63, 0.3));
+	--dl-glass-strong: rgba(47, 39, 75, 0.72);
+	--dl-glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+	--dl-seal: #f8a98f;
+	background:
+		radial-gradient(circle at 12% 16%, rgba(134, 113, 197, 0.42) 0 11vw, transparent 25vw),
+		radial-gradient(circle at 92% 12%, rgba(249, 141, 108, 0.3) 0 8vw, transparent 22vw),
+		radial-gradient(circle at 74% 86%, rgba(134, 113, 197, 0.26) 0 12vw, transparent 28vw),
+		radial-gradient(circle at 22% 94%, rgba(248, 161, 129, 0.18) 0 10vw, transparent 25vw),
+		#13101f;
+	background-attachment: fixed;
+}
+body.draftly-ui .btn-default, body.draftly-ui .btn-secondary {
+	background-color: var(--dl-glass-strong); border: 1px solid var(--dl-glass-edge);
+}
+body.draftly-ui .number-widget-box { border-top: 1px solid var(--dl-glass-edge) !important; }
+
+/* ==== Swiss, stronger: grotesque headlines, red rules, a strict flush-left grid ==== */
+body.draftly-ui .page-title .title-text, body.draftly-ui .page-title h1 {
+	font-family: var(--dl-font); font-weight: 800; font-size: 22px; letter-spacing: -0.025em;
+}
+body.draftly-ui .page-head .title-area { border-left: 5px solid var(--dl-seal); padding-left: 12px; }
+body.draftly-ui .form-section .section-head::before { background: var(--dl-seal); width: 48px; }
+body.draftly-ui .form-column .control-label, body.draftly-ui .widget .widget-head .widget-subtitle {
+	font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+body.draftly-ui .number-widget-box { border-left: 4px solid var(--dl-seal) !important; }
+body.draftly-ui .number-widget-box .number { font-size: 40px; line-height: 1.1; }
+body.draftly-ui .btn { border-radius: 4px; }
+@media (prefers-reduced-transparency: reduce) {
+	body.draftly-ui { --dl-glass: var(--dl-surface); --dl-glass-strong: var(--dl-surface); }
+}
+
+/* ---- Collapsed rail: logo centred on the same axis as the menu icons ---- */
+body.draftly-ui .body-sidebar-container:not(.expanded) .body-sidebar .sidebar-header {
+	width: var(--sidebar-collapsed-width, 48px); box-sizing: border-box; margin: 6px 0; padding: 4px 0; gap: 0; min-height: 40px;
+	display: flex; justify-content: center; align-items: center; overflow: visible; border: 0; box-shadow: none; background: transparent;
+}
+body.draftly-ui .body-sidebar-container:not(.expanded) .body-sidebar .sidebar-header .header-logo { margin: 0 auto; }
+body.draftly-ui .body-sidebar-container:not(.expanded) .body-sidebar .sidebar-header .title-container,
+body.draftly-ui .body-sidebar-container:not(.expanded) .body-sidebar .sidebar-header .dropdown-icon { display: none; }
+body.draftly-ui .body-sidebar-container:not(.expanded) .body-sidebar .sidebar-user-button {
+	margin: 0 auto; padding: 2px; width: 40px; border: 0; box-shadow: none; background: transparent; overflow: visible;
+}
+
+/* ==== Fixes: Frappe's solid blocks showing through the glass ==== */
+/* list right-hand column (age, comments, likes): no box; blur only matters when scrolled sideways */
+body.draftly-ui .frappe-list .level-right, body.draftly-ui .frappe-list .list-row:hover .level-right,
+body.draftly-ui .frappe-list .list-row-head .level-right {
+	background: transparent !important; border-left: 0 !important;
+	-webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+/* filter bar */
+body.draftly-ui .page-form, body.draftly-ui .list-page-form { background: var(--dl-glass-strong) !important; }
+/* empty title-edit / print slots were drawn as blank circles */
+body.draftly-ui .form-sidebar .form-stats-likes > :empty { display: none !important; }
+/* comment box and "Activity" heading */
+body.draftly-ui .comment-input-wrapper .ql-container { background: transparent !important; border: 0 !important; }
+body.draftly-ui .comment-input-wrapper .ql-editor {
+	background: var(--dl-glass-strong); border: 1px solid var(--dl-lav-2); border-radius: 10px;
+}
+body.draftly-ui .new-timeline .activity-title, body.draftly-ui .new-timeline .timeline-actions { background: transparent !important; }
+/* refresh and other header icon buttons: keep the icon full size and centred */
+html body.draftly-ui .page-icon-group .icon-btn { display: inline-flex; align-items: center; justify-content: center; color: var(--dl-indigo) !important; }
+html body.draftly-ui .page-icon-group .icon-btn .icon { width: 16px; height: 16px; flex: none; margin: 0; stroke: currentColor; }
+/* Settings is read-only, so it has no attachments to add */
+body.draftly-ui .draftly-no-attach .form-attachments { display: none; }
+/* targets the page itself, so it does not depend on the (cached) form script */
+body.draftly-ui [data-page-route*="Draftly Settings"] .form-attachments { display: none !important; }
+
+/* unticked checkboxes vanished into the glass */
+body.draftly-ui input[type="checkbox"]:not(:checked), .draftly-dialog input[type="checkbox"]:not(:checked) {
+	border: 1.5px solid var(--dl-blue, #7259bb) !important; background-color: var(--dl-surface, #fff) !important;
+}

@@ -43,22 +43,22 @@ HERO_HTML = """<div class="dl-hero">
 </div>"""
 
 HERO_STYLE = """.dl-hero{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
- padding:26px 30px;border-radius:16px;color:#fff;font-family:Manrope,Inter,system-ui,sans-serif;
- background:linear-gradient(135deg,#181c9d 0%,#181ed9 100%);box-shadow:0 14px 32px rgba(24,30,217,.28)}
+ padding:26px 30px;border-radius:16px;border-left:6px solid #f8a98f;color:#fff;font-family:Manrope,Inter,system-ui,sans-serif;
+ background:linear-gradient(135deg,#563f9a 0%,#7259bb 100%);box-shadow:0 14px 32px rgba(114, 89, 187,.28)}
 .dl-hero:before,.dl-hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.dl-hero:before{width:260px;height:260px;right:-60px;top:-110px;background:rgba(255,255,255,.08)}
-.dl-hero:after{width:150px;height:150px;right:150px;bottom:-90px;background:rgba(245,165,36,.22)}
+.dl-hero:before{width:260px;height:260px;right:-60px;top:-110px;background:rgba(255, 255, 255,.08)}
+.dl-hero:after{width:150px;height:150px;right:150px;bottom:-90px;background:rgba(249, 141, 108,.22)}
 .dl-hero-text{position:relative;z-index:1;max-width:560px}
-.dl-eyebrow{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.24em;color:#ffd27a}
-.dl-title{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:28px;line-height:1.2;color:#fff}
+.dl-eyebrow{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.24em;color:#fbac93}
+.dl-title{margin:0;font-weight:800;letter-spacing:-.025em;font-size:30px;line-height:1.2;color:#fff}
 .dl-sub{margin:8px 0 0;font-size:14px;opacity:.88;line-height:1.5}
 .dl-actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px}
-.dl-btn{height:38px;padding:0 18px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;
+.dl-btn{height:38px;padding:0 18px;border-radius:10px;border:1px solid rgba(255, 255, 255,.4);background:rgba(255, 255, 255,.12);color:#fff;
  font:700 13px Manrope,Inter,system-ui,sans-serif;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
-.dl-btn:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
-.dl-btn:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
-.dl-primary{border:0;background:linear-gradient(135deg,#ffd27a,#f5a524 60%,#de8a00);color:#5c3a00;box-shadow:0 6px 16px rgba(222,138,0,.4)}
-.dl-primary:hover{background:linear-gradient(135deg,#ffd27a,#f5a524 60%,#de8a00);box-shadow:0 10px 22px rgba(222,138,0,.5)}
+.dl-btn:hover{background:rgba(255, 255, 255,.24);transform:translateY(-2px)}
+.dl-btn:focus-visible{outline:2px solid #fbac93;outline-offset:2px}
+.dl-primary{border:0;background:linear-gradient(135deg,#fbac93,#f98d6c 60%,#f98d6c);color:#4a2414;box-shadow:0 6px 16px rgba(249, 141, 108,.4)}
+.dl-primary:hover{background:linear-gradient(135deg,#fbac93,#f98d6c 60%,#f98d6c);box-shadow:0 10px 22px rgba(249, 141, 108,.5)}
 @media (prefers-reduced-motion:reduce){.dl-btn{transition:none}.dl-btn:hover{transform:none}}"""
 
 HERO_SCRIPT = """const h = new Date().getHours();

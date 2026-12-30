@@ -6,13 +6,16 @@ import requests
 from frappe import _
 from frappe.utils.html_utils import sanitize_html
 
-# The API key is never stored in this repo. Set it on each site with:
+# The API key is never stored in this repo. Enter it in Draftly Settings, or set it in site config:
 #   bench --site <site> set-config draftly_ai_api_key "<key>"
 MODEL = "deepseek/deepseek-v4-flash-0731"  # OpenRouter model id
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 def api_key():
-	return frappe.conf.get("draftly_ai_api_key")
+	"""The key saved in Draftly Settings, else the one in site config."""
+	from draftly.draftly.doctype.draftly_settings.draftly_settings import stored_api_key
+
+	return stored_api_key() or frappe.conf.get("draftly_ai_api_key")
 
 
 PLACEHOLDERS = (
@@ -36,7 +39,7 @@ def generate_drafts(prompt, count=3):
 	frappe.only_for(["System Manager", "Draftly Manager"])
 	key = api_key()
 	if not key:
-		frappe.throw(_("AI key is not set. Add draftly_ai_api_key to the site config."))
+		frappe.throw(_("AI key is not set. Add it in Draftly Settings."))
 	prompt = (prompt or "").strip()
 	if not prompt:
 		frappe.throw(_("Describe the letter you want."))

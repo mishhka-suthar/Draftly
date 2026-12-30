@@ -39,6 +39,7 @@ draftly.open_editor = function (frm, data, start, on_done) {
 		{
 			layout: "minimal",
 			density: "normal",
+			font: "default",
 			rule: "medium",
 			ornament: "line",
 			closing_strip: "on",
@@ -66,6 +67,21 @@ draftly.open_editor = function (frm, data, start, on_done) {
 			default: c.secondary,
 		},
 		{ fieldname: "accent", fieldtype: "Color", label: __("Accent"), default: c.accent },
+		{
+			fieldname: "font",
+			fieldtype: "Select",
+			label: __("Font"),
+			default: p.font,
+			options: [
+				{ value: "default", label: __("Layout default") },
+				{ value: "inter", label: __("Inter (clean sans)") },
+				{ value: "manrope", label: __("Manrope (modern sans)") },
+				{ value: "lora", label: __("Lora (classic serif)") },
+				{ value: "cormorant", label: __("Cormorant Garamond (refined serif)") },
+				{ value: "playfair", label: __("Playfair + Lora (elegant)") },
+				{ value: "editorial", label: __("Playfair + Inter (editorial)") },
+			],
+		},
 		sel("text_size", "Text size", [["small"], ["normal"], ["large"]], p.text_size),
 		sel("density", "Spacing", [["compact"], ["normal"], ["airy"]], p.density),
 		sel("margins", "Side margins", [["narrow"], ["normal"], ["wide"]], p.margins),
@@ -149,6 +165,7 @@ draftly.open_editor = function (frm, data, start, on_done) {
 		const v = d.get_values(true) || {};
 		const params = {
 			density: v.density,
+			font: v.font,
 			rule: v.rule,
 			ornament: v.ornament,
 			text_size: v.text_size,

@@ -2,7 +2,7 @@ import frappe
 
 from draftly.patches.set_sidebar_icons_v2 import ICONS
 
-LOGO = "/assets/draftly/images/draftly-logo.png"
+LOGO = "/assets/draftly/images/draftly-envelope.svg"
 
 
 def execute():

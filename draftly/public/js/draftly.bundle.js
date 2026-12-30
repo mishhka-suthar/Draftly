@@ -1,7 +1,7 @@
 // Draftly desk bundle: switches the Draftly design system on for Draftly screens only, and dresses
 // the Letter form's "Print & Send" button. The styles live in scss/draftly.bundle.scss.
 (function () {
-	const DOCTYPES = ["Letter", "Letter Category", "Letter Theme", "Template"];
+	const DOCTYPES = ["Letter", "Letter Category", "Letter Theme", "Template", "Draftly Settings"];
 	function sync() {
 		const r = (frappe.get_route && frappe.get_route()) || [];
 		const on = (r[0] === "Workspaces" && /^draftly$/i.test(r[1] || "")) ||

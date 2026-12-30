@@ -38,7 +38,7 @@ CACHE_VERSION = "2"
 
 
 def _system():
-	opts = "; ".join(f"{k}: {'|'.join(v)}" for k, v in VOCAB.items())
+	opts = "; ".join(f"{k}: {'|'.join(v)}" for k, v in VOCAB.items() if k != "font")
 	return (
 		"You choose print design settings for HR letters. Reply with ONLY a JSON object with keys "
 		'"minimal", "modern", "elegant". Each value is an object using exactly these keys and only these '

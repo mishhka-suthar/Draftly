@@ -10,13 +10,13 @@ app_license = "mit"
 
 required_apps = ["erpnext"]
 
-app_logo_url = "/assets/draftly/images/draftly-logo.png"
+app_logo_url = "/assets/draftly/images/draftly-envelope.svg"
 
 
 add_to_apps_screen = [
 	{
 		"name": "draftly",
-		"logo": "/assets/draftly/images/draftly-logo.png",
+		"logo": "/assets/draftly/images/draftly-envelope.svg",
 		"title": "Draftly",
 		"route": "/app/draftly",
 	}

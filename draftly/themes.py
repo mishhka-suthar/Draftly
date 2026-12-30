@@ -194,7 +194,27 @@ FAMILY_FONTS = {
 		"label": "'Cormorant Garamond', Georgia, serif",
 	},
 }
+# Fonts a custom design may pick. All are shipped with the app, so preview and PDF match.
+# key: (label shown to users, heading, body, label)
+_SANS, _SERIF = "Arial, sans-serif", "Georgia, serif"
+FONT_CHOICES = {
+	"default": ("Layout default", None, None, None),
+	"inter": ("Inter (clean sans)", "Inter", "Inter", "Inter"),
+	"manrope": ("Manrope (modern sans)", "Manrope", "Manrope", "Manrope"),
+	"lora": ("Lora (classic serif)", "Lora", "Lora", "Lora"),
+	"cormorant": ("Cormorant Garamond (refined serif)", "Cormorant Garamond", "Cormorant Garamond", "Cormorant Garamond"),
+	"playfair": ("Playfair + Lora (elegant)", "Playfair Display", "Lora", "Cormorant Garamond"),
+	"editorial": ("Playfair + Inter (editorial)", "Playfair Display", "Inter", "Inter"),
+}
+_SERIFS = ("Lora", "Cormorant Garamond", "Playfair Display")
+
+
+def _stack(family):
+	return f"'{family}', {_SERIF if family in _SERIFS else _SANS}"
+
+
 VOCAB = {
+	"font": tuple(FONT_CHOICES),
 	"density": ("compact", "normal", "airy"),
 	"rule": ("thin", "medium", "bold"),
 	"ornament": ("none", "line", "square", "diamond"),
@@ -214,6 +234,7 @@ RULE_MM = {"thin": 0.35, "medium": 0.7, "bold": 1.2}
 
 PRESETS = {
 	"minimal": {
+		"font": "default",
 		"density": "normal",
 		"rule": "medium",
 		"ornament": "line",
@@ -223,6 +244,7 @@ PRESETS = {
 		"logo": "show",
 	},
 	"modern": {
+		"font": "default",
 		"density": "normal",
 		"rule": "bold",
 		"ornament": "square",
@@ -232,6 +254,7 @@ PRESETS = {
 		"logo": "show",
 	},
 	"elegant": {
+		"font": "default",
 		"density": "normal",
 		"rule": "thin",
 		"ornament": "diamond",
@@ -303,6 +326,9 @@ def resolve_theme(layout, params=None, colours=None):
 	}
 	if layout != "classic":
 		fonts = FAMILY_FONTS[layout]
+		if clean["font"] != "default":
+			_name, *families = FONT_CHOICES[clean["font"]]
+			fonts = dict(zip(("heading", "body", "label"), map(_stack, families), strict=True))
 		size, leading, gap = DENSITY[clean["density"]]
 		size += TEXT_SIZE_PT[clean["text_size"]]
 		theme.update(
@@ -377,7 +403,7 @@ def get_design_dialog_data(letter):
 	company = doc.company or frappe.db.get_default("company")
 	custom = frappe.get_all(
 		"Letter Theme",
-		filters={"company": company, "theme_type": "Custom"},
+		filters={"company": company},
 		fields=["name", "theme_name", "layout", "config"],
 		order_by="theme_name",
 	)

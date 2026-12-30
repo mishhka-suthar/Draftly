@@ -1,0 +1,46 @@
+{
+ "actions": [],
+ "creation": "2026-12-30 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "issingle": 1,
+ "track_changes": 0,
+ "field_order": [
+  "ai_section",
+  "ai_key_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "ai_section",
+   "fieldtype": "Section Break",
+   "label": "AI Drafting"
+  },
+  {
+   "default": "No key set",
+   "fieldname": "ai_key_status",
+   "fieldtype": "Data",
+   "label": "API Key",
+   "read_only": 1,
+   "description": "The key is stored encrypted and is never shown. Use the buttons above to set, change or remove it."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-30 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Draftly",
+ "name": "Draftly Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  },
+  {
+   "role": "Draftly Manager",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
