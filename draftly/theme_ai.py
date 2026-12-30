@@ -89,7 +89,7 @@ def design_options(company=None, letter_type=None, refresh=0):
 	colours = get_brand_colours(company)
 	letter_type = (letter_type or "")[:60]
 	digest = hashlib.sha256(
-		json.dumps([colours, letter_type, ai.MODEL, CACHE_VERSION], sort_keys=True).encode()
+		json.dumps([colours, letter_type, ai.service()[0], ai.service()[2], CACHE_VERSION], sort_keys=True).encode()
 	).hexdigest()[:24]
 	key = f"draftly_theme_opts:{digest}"
 	cache = frappe.cache()

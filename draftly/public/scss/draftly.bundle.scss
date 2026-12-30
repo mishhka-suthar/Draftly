@@ -639,3 +639,6 @@ body.draftly-ui [data-page-route*="Draftly Settings"] .form-attachments { displa
 body.draftly-ui input[type="checkbox"]:not(:checked), .draftly-dialog input[type="checkbox"]:not(:checked) {
 	border: 1.5px solid var(--dl-blue, #7259bb) !important; background-color: var(--dl-surface, #fff) !important;
 }
+
+/* No scroll-to-top button on Draftly forms. */
+body.draftly-ui .scroll-to-top { display: none !important; }

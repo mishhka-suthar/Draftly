@@ -17,3 +17,4 @@ draftly.patches.add_sidebar_entries
 draftly.patches.clear_chart_currency
 draftly.patches.sync_icons
 draftly.patches.apply_soft_theme
+draftly.patches.apply_soft_theme #hero-light

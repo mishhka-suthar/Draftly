@@ -7,6 +7,8 @@
  "track_changes": 0,
  "field_order": [
   "ai_section",
+  "ai_provider",
+  "ai_model",
   "ai_key_status"
  ],
  "fields": [
@@ -14,6 +16,20 @@
    "fieldname": "ai_section",
    "fieldtype": "Section Break",
    "label": "AI Drafting"
+  },
+  {
+   "fieldname": "ai_provider",
+   "fieldtype": "Data",
+   "label": "Provider",
+   "read_only": 1,
+   "description": "Chosen when the API key is set."
+  },
+  {
+   "fieldname": "ai_model",
+   "fieldtype": "Data",
+   "label": "Model",
+   "read_only": 1,
+   "description": "Use Choose Model to pick from the models this key can use."
   },
   {
    "default": "No key set",
@@ -25,7 +41,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-30 12:00:00.000000",
+ "modified": "2026-12-30 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "Draftly",
  "name": "Draftly Settings",
